@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /mirra/admin
+Disallow: /mirra/order
+Disallow: /mirra/buy
 
 Sitemap: https://www.esystemlk.com/sitemap.xml

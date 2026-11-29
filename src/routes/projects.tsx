@@ -50,7 +50,7 @@ function ProjectsPage() {
       <main className="pt-24 pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
-            <span className="inline-block px-3 py-1 rounded-full bg-[#f0f9ff] border border-neon/30 text-neon text-xs font-bold uppercase tracking-widest mb-4">
+            <span className="inline-block px-3 py-1 rounded-full bg-[#f4f6ff] border border-neon/30 text-neon text-xs font-bold uppercase tracking-widest mb-4">
               Our Work
             </span>
             <h1 className="font-display font-black text-4xl lg:text-5xl tracking-tight text-foreground">

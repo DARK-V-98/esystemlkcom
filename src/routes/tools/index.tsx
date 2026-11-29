@@ -180,14 +180,14 @@ function ToolsIndex() {
       <main className="pt-24 pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-12 text-center">
-            <span className="inline-block px-3 py-1 rounded-full bg-[#f0f9ff] border border-neon/30 text-neon text-xs font-bold uppercase tracking-widest mb-4">
+            <span className="inline-block px-3 py-1 rounded-full bg-[#f4f6ff] border border-neon/30 text-neon text-xs font-bold uppercase tracking-widest mb-4">
               Free Tools
             </span>
             <h1 className="font-display font-black text-4xl lg:text-5xl tracking-tight text-foreground">
               Tools that actually{" "}
               <span
                 style={{
-                  background: "linear-gradient(90deg,#00bfff,#0077ff)",
+                  background: "linear-gradient(90deg,#2563ff,#7c5cff)",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                   backgroundClip: "text",
@@ -209,7 +209,7 @@ function ToolsIndex() {
                 <a
                   key={t.slug}
                   href={`/tools/${t.slug}`}
-                  className="card-neon rounded-2xl p-6 flex flex-col group hover:-translate-y-1 transition-all duration-200 hover:shadow-[0_8px_30px_rgba(0,191,255,0.15)]"
+                  className="card-neon rounded-2xl p-6 flex flex-col group hover:-translate-y-1 transition-all duration-200 hover:shadow-[0_8px_30px_rgba(37,99,255,0.15)]"
                 >
                   <span className="icon-circle">
                     <Icon className="w-5 h-5" />

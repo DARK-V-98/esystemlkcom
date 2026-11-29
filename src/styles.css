@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "lenis/dist/lenis.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -33,48 +34,52 @@
   --color-neon-light: var(--neon-blue-light);
   --color-bg-blue: var(--bg-secondary);
   --color-navy: var(--navy);
+  --color-violet: var(--brand-violet);
+  --color-cyan: var(--brand-cyan);
   --color-text-secondary: var(--text-secondary);
   --color-text-muted: var(--text-muted);
 
   --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
 
-  --shadow-card: 0 4px 24px rgba(0, 191, 255, 0.10), 0 1px 4px rgba(0, 0, 0, 0.06);
-  --shadow-hover: 0 8px 40px rgba(0, 191, 255, 0.22), 0 2px 8px rgba(0, 0, 0, 0.08);
-  --shadow-neon: 0 0 24px rgba(0, 191, 255, 0.35);
+  --shadow-card: 0 4px 24px rgba(37,99,255, 0.10), 0 1px 4px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 8px 40px rgba(37,99,255, 0.22), 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-neon: 0 0 24px rgba(37,99,255, 0.35);
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.75rem;
 
   --background: #ffffff;
-  --foreground: #0a0f1e;
+  --foreground: #0b1020;
   --card: #ffffff;
-  --card-foreground: #0a0f1e;
+  --card-foreground: #0b1020;
   --popover: #ffffff;
-  --popover-foreground: #0a0f1e;
-  --primary: #00bfff;
+  --popover-foreground: #0b1020;
+  --primary: #2563ff;
   --primary-foreground: #ffffff;
-  --secondary: #f0f7ff;
-  --secondary-foreground: #0a0f1e;
-  --muted: #f0f7ff;
-  --muted-foreground: #3d4d6a;
-  --accent: #f0f7ff;
-  --accent-foreground: #0a0f1e;
+  --secondary: #f4f6ff;
+  --secondary-foreground: #0b1020;
+  --muted: #f4f6ff;
+  --muted-foreground: #4a5470;
+  --accent: #f4f6ff;
+  --accent-foreground: #0b1020;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: #ffffff;
-  --border: #e0eeff;
-  --input: #e0eeff;
-  --ring: #00bfff;
+  --border: #e7eaf5;
+  --input: #e7eaf5;
+  --ring: #2563ff;
 
-  --neon-blue: #00bfff;
-  --neon-blue-light: #7dd8ff;
-  --neon-blue-glow: rgba(0, 191, 255, 0.18);
-  --neon-blue-border: rgba(0, 191, 255, 0.35);
-  --bg-secondary: #f0f7ff;
-  --text-secondary: #3d4d6a;
-  --text-muted: #8a9bb8;
-  --navy: #0a0f1e;
+  --neon-blue: #2563ff;
+  --neon-blue-light: #8ea8ff;
+  --neon-blue-glow: rgba(37,99,255, 0.18);
+  --neon-blue-border: rgba(37,99,255, 0.35);
+  --bg-secondary: #f6f7fe;
+  --text-secondary: #4a5470;
+  --text-muted: #8b93ab;
+  --navy: #0b1020;
+  --brand-violet: #7c5cff;
+  --brand-cyan: #0ea5e9;
 }
 
 @layer base {
@@ -97,71 +102,97 @@
 }
 
 @utility gradient-hero-text {
-  background: linear-gradient(135deg, #00bfff 0%, #7dd8ff 100%);
+  background: linear-gradient(100deg, #0ea5e9 0%, #2563ff 45%, #7c5cff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 @utility btn-primary {
-  background: linear-gradient(90deg, #00bfff, #0077ff);
+  background: linear-gradient(100deg, #2563ff 0%, #7c5cff 50%, #2563ff 100%);
+  background-size: 200% 100%;
   color: #ffffff;
-  box-shadow: 0 8px 24px rgba(0, 191, 255, 0.35);
-  transition: all 0.2s ease;
+  box-shadow: 0 8px 24px -6px rgba(37,99,255, 0.55), inset 0 1px 0 rgba(255,255,255,0.25);
+  transition: background-position 0.5s ease, box-shadow 0.3s ease, transform 0.2s ease;
   &:hover {
-    transform: scale(1.02);
-    box-shadow: 0 12px 32px rgba(0, 191, 255, 0.5);
+    background-position: 100% 0;
+    box-shadow: 0 14px 34px -8px rgba(124,92,255, 0.6), inset 0 1px 0 rgba(255,255,255,0.25);
   }
+  &:active { transform: scale(0.98); }
 }
 
 @utility btn-outline-neon {
   background: #ffffff;
-  color: #00bfff;
-  border: 1.5px solid #00bfff;
+  color: #2563ff;
+  border: 1.5px solid #2563ff;
   transition: all 0.2s ease;
   &:hover {
-    background: linear-gradient(90deg, #00bfff, #0077ff);
+    background: linear-gradient(100deg, #2563ff, #7c5cff);
     color: #ffffff;
     border-color: transparent;
   }
 }
 
 @utility card-neon {
+  position: relative;
+  isolation: isolate;
   background: #ffffff;
-  border: 1px solid rgba(0, 191, 255, 0.18);
-  box-shadow: var(--shadow-card);
-  transition: all 0.3s ease;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px -18px rgba(15, 23, 42, 0.12);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  /* cursor spotlight: --x/--y are set by the pointer listener in __root.tsx */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(380px circle at var(--x, 50%) var(--y, 50%), rgba(37, 99, 255, 0.08), transparent 65%);
+  }
   &:hover {
     transform: translateY(-4px);
-    border-color: #00bfff;
-    box-shadow: var(--shadow-hover);
+    border-color: rgba(37, 99, 255, 0.35);
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.04), 0 28px 50px -24px rgba(37, 99, 255, 0.4);
   }
+  &:hover::before { opacity: 1; }
 }
 
 @utility badge-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.9rem;
-  background: #f0f7ff;
-  color: #00bfff;
-  border: 1px solid rgba(0, 191, 255, 0.35);
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem 0.35rem 0.7rem;
+  background: rgba(255, 255, 255, 0.8);
+  color: #2563ff;
+  border: 1px solid rgba(37, 99, 255, 0.2);
   border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #2563ff, #7c5cff);
+  }
 }
 
 @utility icon-circle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 3rem;
-  height: 3rem;
-  background: #e8f6ff;
-  color: #00bfff;
-  border-radius: 999px;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: linear-gradient(135deg, #eef1ff, #f3eeff);
+  color: #2563ff;
+  border: 1px solid rgba(37, 99, 255, 0.12);
+  border-radius: 0.8rem;
 }
 
 @keyframes marquee {
@@ -186,4 +217,90 @@
   filter: blur(80px);
   opacity: 0.5;
   pointer-events: none;
+}
+
+/* ── Hero motion graphics ── */
+@keyframes rise {
+  from { transform: translateY(18px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes rise-soft {
+  from { transform: translateY(14px); }
+  to { transform: none; }
+}
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes grow-bar {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes draw-line {
+  from { stroke-dashoffset: 600; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+/* CSS (not JS) entrances: content shows before hydration */
+.rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+/* transform-only so the headline (LCP element) paints immediately */
+.rise-soft { animation: rise-soft 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.text-shimmer {
+  background: linear-gradient(100deg, #0ea5e9 0%, #2563ff 25%, #7c5cff 50%, #2563ff 75%, #0ea5e9 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+.float-y { animation: float-y 6s ease-in-out infinite; }
+.grow-bar { transform-origin: bottom; animation: grow-bar 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.draw-line { stroke-dasharray: 600; animation: draw-line 2s ease-out 0.6s both; }
+.ping-soft { animation: ping-soft 1.8s ease-out infinite; }
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, black 30%, transparent 100%);
+}
+.hero-spotlight {
+  background: radial-gradient(520px circle at var(--mx, 70%) var(--my, 30%), rgba(37, 99, 255, 0.09), transparent 60%);
+}
+.marquee-pause:hover .animate-marquee { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes dash-flow { to { stroke-dashoffset: -40; } }
+.dash-flow { stroke-dasharray: 4 6; animation: dash-flow 1.6s linear infinite; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 24s linear infinite; }
+
+/* ── Dark hero ── */
+@keyframes hex-drift { to { transform: translate(56px, 96px); } }
+.hex-drift { animation: hex-drift 30s linear infinite; }
+.halftone {
+  background-image: radial-gradient(circle, rgba(148, 163, 255, 0.35) 1.6px, transparent 2px);
+  background-size: 18px 18px;
+}
+.hero-gradient-text {
+  background: linear-gradient(100deg, #67e8f9 0%, #8ea8ff 35%, #c4b5fd 65%, #67e8f9 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
 }

@@ -20,6 +20,8 @@ import { Route as MirraIndexRouteImport } from './routes/mirra/index'
 import { Route as MirraAdminRouteImport } from './routes/mirra/admin'
 import { Route as MirraBuyRouteImport } from './routes/mirra/buy'
 import { Route as MirraOrderRouteImport } from './routes/mirra/order'
+import { Route as ServicesIndexRouteImport } from './routes/services/index'
+import { Route as ServicesSlugRouteImport } from './routes/services/$slug'
 import { Route as ToolsIndexRouteImport } from './routes/tools/index'
 import { Route as ToolsAgeCalculatorRouteImport } from './routes/tools/age-calculator'
 import { Route as ToolsBase64RouteImport } from './routes/tools/base64'
@@ -102,6 +104,16 @@ const MirraBuyRoute = MirraBuyRouteImport.update({
 const MirraOrderRoute = MirraOrderRouteImport.update({
   id: '/mirra/order',
   path: '/mirra/order',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services/$slug',
+  path: '/services/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ToolsIndexRoute = ToolsIndexRouteImport.update({
@@ -257,6 +269,7 @@ export interface FileRoutesByFullPath {
   '/mirra/admin': typeof MirraAdminRoute
   '/mirra/buy': typeof MirraBuyRoute
   '/mirra/order': typeof MirraOrderRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/tools/age-calculator': typeof ToolsAgeCalculatorRoute
   '/tools/base64': typeof ToolsBase64Route
   '/tools/bmi-calculator': typeof ToolsBmiCalculatorRoute
@@ -284,6 +297,7 @@ export interface FileRoutesByFullPath {
   '/tools/uuid-generator': typeof ToolsUuidGeneratorRoute
   '/tools/word-counter': typeof ToolsWordCounterRoute
   '/mirra/': typeof MirraIndexRoute
+  '/services/': typeof ServicesIndexRoute
   '/tools/': typeof ToolsIndexRoute
   '/api/mirra/$': typeof ApiMirraSplatRoute
 }
@@ -297,6 +311,7 @@ export interface FileRoutesByTo {
   '/mirra/admin': typeof MirraAdminRoute
   '/mirra/buy': typeof MirraBuyRoute
   '/mirra/order': typeof MirraOrderRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/tools/age-calculator': typeof ToolsAgeCalculatorRoute
   '/tools/base64': typeof ToolsBase64Route
   '/tools/bmi-calculator': typeof ToolsBmiCalculatorRoute
@@ -324,6 +339,7 @@ export interface FileRoutesByTo {
   '/tools/uuid-generator': typeof ToolsUuidGeneratorRoute
   '/tools/word-counter': typeof ToolsWordCounterRoute
   '/mirra': typeof MirraIndexRoute
+  '/services': typeof ServicesIndexRoute
   '/tools': typeof ToolsIndexRoute
   '/api/mirra/$': typeof ApiMirraSplatRoute
 }
@@ -339,6 +355,7 @@ export interface FileRoutesById {
   '/mirra/admin': typeof MirraAdminRoute
   '/mirra/buy': typeof MirraBuyRoute
   '/mirra/order': typeof MirraOrderRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/tools/age-calculator': typeof ToolsAgeCalculatorRoute
   '/tools/base64': typeof ToolsBase64Route
   '/tools/bmi-calculator': typeof ToolsBmiCalculatorRoute
@@ -366,6 +383,7 @@ export interface FileRoutesById {
   '/tools/uuid-generator': typeof ToolsUuidGeneratorRoute
   '/tools/word-counter': typeof ToolsWordCounterRoute
   '/mirra/': typeof MirraIndexRoute
+  '/services/': typeof ServicesIndexRoute
   '/tools/': typeof ToolsIndexRoute
   '/api/mirra/$': typeof ApiMirraSplatRoute
 }
@@ -382,6 +400,7 @@ export interface FileRouteTypes {
     | '/mirra/admin'
     | '/mirra/buy'
     | '/mirra/order'
+    | '/services/$slug'
     | '/tools/age-calculator'
     | '/tools/base64'
     | '/tools/bmi-calculator'
@@ -409,6 +428,7 @@ export interface FileRouteTypes {
     | '/tools/uuid-generator'
     | '/tools/word-counter'
     | '/mirra/'
+    | '/services/'
     | '/tools/'
     | '/api/mirra/$'
   fileRoutesByTo: FileRoutesByTo
@@ -422,6 +442,7 @@ export interface FileRouteTypes {
     | '/mirra/admin'
     | '/mirra/buy'
     | '/mirra/order'
+    | '/services/$slug'
     | '/tools/age-calculator'
     | '/tools/base64'
     | '/tools/bmi-calculator'
@@ -449,6 +470,7 @@ export interface FileRouteTypes {
     | '/tools/uuid-generator'
     | '/tools/word-counter'
     | '/mirra'
+    | '/services'
     | '/tools'
     | '/api/mirra/$'
   id:
@@ -463,6 +485,7 @@ export interface FileRouteTypes {
     | '/mirra/admin'
     | '/mirra/buy'
     | '/mirra/order'
+    | '/services/$slug'
     | '/tools/age-calculator'
     | '/tools/base64'
     | '/tools/bmi-calculator'
@@ -490,6 +513,7 @@ export interface FileRouteTypes {
     | '/tools/uuid-generator'
     | '/tools/word-counter'
     | '/mirra/'
+    | '/services/'
     | '/tools/'
     | '/api/mirra/$'
   fileRoutesById: FileRoutesById
@@ -505,7 +529,9 @@ export interface RootRouteChildren {
   MirraAdminRoute: typeof MirraAdminRoute
   MirraBuyRoute: typeof MirraBuyRoute
   MirraOrderRoute: typeof MirraOrderRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
   MirraIndexRoute: typeof MirraIndexRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
   ApiMirraSplatRoute: typeof ApiMirraSplatRoute
 }
 
@@ -586,6 +612,20 @@ declare module '@tanstack/react-router' {
       path: '/mirra/order'
       fullPath: '/mirra/order'
       preLoaderRoute: typeof MirraOrderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tools/': {
@@ -860,7 +900,9 @@ const rootRouteChildren: RootRouteChildren = {
   MirraAdminRoute: MirraAdminRoute,
   MirraBuyRoute: MirraBuyRoute,
   MirraOrderRoute: MirraOrderRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
   MirraIndexRoute: MirraIndexRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
   ApiMirraSplatRoute: ApiMirraSplatRoute,
 }
 export const routeTree = rootRouteImport

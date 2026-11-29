@@ -1,18 +1,39 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowRight, Menu, X, ChevronDown, MessageSquare, MonitorSmartphone, LayoutDashboard, Store, Wrench,
+  type LucideIcon,
+} from "lucide-react";
+import { SERVICES } from "@/data/services";
 
-const NAV_LINKS = [
-  { label: "Home",      href: "/"            },
-  { label: "Services",  href: "/#services"   },
-  { label: "Portfolio", href: "/projects"    },
-  { label: "Pricing",   href: "/#pricing"    },
-  { label: "Tools",     href: "/#tools"      },
-  { label: "Store",     href: "/store"       },
-  { label: "MIRRA",     href: "/mirra"       },
-  { label: "Why Us",    href: "/#why"        },
-  { label: "FAQ",       href: "/#faq"        },
-  { label: "Contact",   href: "/#contact"    },
+type MenuItem = { icon: LucideIcon; title: string; desc: string; href: string };
+
+const PRODUCTS: MenuItem[] = [
+  { icon: MessageSquare, title: "EBOT", desc: "WhatsApp automation for businesses", href: "/#ebot" },
+  { icon: MonitorSmartphone, title: "MIRRA", desc: "Android screen mirroring for streamers", href: "/mirra" },
+  { icon: LayoutDashboard, title: "ESYSTEMLK Hub", desc: "One dashboard for all your systems", href: "https://cs.esystemlk.com" },
+  { icon: Store, title: "Store", desc: "Software, apps & templates", href: "/store" },
+  { icon: Wrench, title: "Free tools", desc: "25+ free in-browser tools", href: "/tools" },
 ];
+
+const SERVICE_ITEMS: MenuItem[] = SERVICES.map((s) => ({
+  icon: s.icon, title: s.title, desc: s.points[0], href: `/services/${s.slug}`,
+}));
+
+const MENUS = { services: SERVICE_ITEMS, products: PRODUCTS } as const;
+type MenuKey = keyof typeof MENUS;
+
+const NAV: ({ label: string; menu: MenuKey } | { label: string; href: string })[] = [
+  { label: "Services", menu: "services" },
+  { label: "Products", menu: "products" },
+  { label: "Work", href: "/projects" },
+  { label: "Industries", href: "/#industries" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Contact", href: "/#contact" },
+];
+
+const isExternal = (href: string) => href.startsWith("http");
 
 /* ── Wordmark logotype — no icon, pure typography ── */
 export function Logotype({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
@@ -23,23 +44,29 @@ export function Logotype({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   };
   return (
     <a href="/" className={`font-display font-black ${sizes[size]} select-none`}>
-      <span className="text-foreground">E</span>
-      <span className="text-foreground">SYSTEM</span>
-      <span
-        className="relative"
-        style={{
-          background: "linear-gradient(90deg, #00bfff 0%, #0077ff 100%)",
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
-          backgroundClip: "text",
-        }}
-      >
-        LK
+      <span className="text-foreground">ESYSTEM</span>
+      <span className="bg-gradient-to-r from-[#2563ff] to-[#7c5cff] bg-clip-text text-transparent">LK</span>
+      <span className="ml-1 inline-block w-1.5 h-1.5 rounded-full align-middle mb-1 bg-gradient-to-br from-[#2563ff] to-[#7c5cff] shadow-[0_0_8px_rgba(124,92,255,0.6)]" />
+    </a>
+  );
+}
+
+function MenuLink({ item, onClick }: { item: MenuItem; onClick?: () => void }) {
+  return (
+    <a
+      href={item.href}
+      onClick={onClick}
+      target={isExternal(item.href) ? "_blank" : undefined}
+      rel={isExternal(item.href) ? "noopener noreferrer" : undefined}
+      className="group flex items-start gap-3 rounded-xl p-3 hover:bg-[#f4f6ff] transition"
+    >
+      <span className="icon-circle !w-10 !h-10 shrink-0 transition-transform group-hover:scale-110">
+        <item.icon className="w-[18px] h-[18px]" />
       </span>
-      <span
-        className="ml-1 inline-block w-1.5 h-1.5 rounded-full align-middle mb-1"
-        style={{ background: "#00bfff", boxShadow: "0 0 6px #00bfff" }}
-      />
+      <span>
+        <span className="block text-sm font-semibold text-foreground group-hover:text-neon transition">{item.title}</span>
+        <span className="block text-xs text-text-muted mt-0.5">{item.desc}</span>
+      </span>
     </a>
   );
 }
@@ -47,71 +74,146 @@ export function Logotype({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState<MenuKey | null>(null);
+  const [mobileMenu, setMobileMenu] = useState<MenuKey | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenu(null);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", onKey);
+    };
   }, []);
+
+  const close = () => {
+    setMenu(null);
+    setOpen(false);
+  };
 
   return (
     <header
+      onPointerLeave={() => setMenu(null)}
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/95 backdrop-blur-md border-b border-border shadow-[0_4px_24px_rgba(0,0,0,0.06)]"
-          : "bg-white border-b border-border"
+        scrolled || menu
+          ? "bg-white/85 backdrop-blur-xl backdrop-saturate-150 border-b border-border/80 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.12)]"
+          : "bg-white/70 backdrop-blur-md border-b border-transparent"
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <Logotype />
 
-        <nav className="hidden lg:flex items-center gap-7">
-          {NAV_LINKS.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              className="relative text-sm font-medium text-text-secondary hover:text-foreground transition-colors group"
-            >
-              {l.label}
-              <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-neon transition-all duration-300 group-hover:w-full" />
-            </a>
-          ))}
+        <nav aria-label="Main" className="hidden lg:flex items-center gap-1">
+          {NAV.map((l) =>
+            "menu" in l ? (
+              <button
+                key={l.label}
+                aria-expanded={menu === l.menu}
+                aria-haspopup="true"
+                onPointerEnter={() => setMenu(l.menu)}
+                onClick={() => setMenu(menu === l.menu ? null : l.menu)}
+                className={`inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${menu === l.menu ? "text-foreground bg-[#f4f6ff]" : "text-text-secondary hover:text-foreground"}`}
+              >
+                {l.label}
+                <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${menu === l.menu ? "rotate-180" : ""}`} />
+              </button>
+            ) : (
+              <a
+                key={l.label}
+                href={l.href}
+                onPointerEnter={() => setMenu(null)}
+                className="rounded-lg px-3.5 py-2 text-sm font-medium text-text-secondary hover:text-foreground transition-colors"
+              >
+                {l.label}
+              </a>
+            ),
+          )}
         </nav>
 
         <div className="flex items-center gap-3">
-          <a href="/#contact" className="hidden sm:inline-flex btn-primary rounded-lg px-5 py-2 text-sm font-semibold">
-            Get Started
+          <a href="/#estimate" className="group hidden sm:inline-flex items-center gap-1.5 btn-primary rounded-lg px-5 py-2 text-sm font-semibold">
+            Free estimate
+            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
           </a>
           <button
             className="lg:hidden p-2 rounded-md text-foreground"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
+            aria-expanded={open}
           >
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
+      {/* Desktop mega menu */}
+      <AnimatePresence>
+        {menu && (
+          <motion.div
+            key={menu}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.2, 0.7, 0.2, 1] }}
+            className="hidden lg:block absolute inset-x-0 top-full border-b border-border bg-white shadow-[0_30px_60px_-30px_rgba(15,23,42,0.25)]"
+          >
+            <div className="mx-auto max-w-7xl px-8 py-8 grid grid-cols-[1fr_280px] gap-8">
+              <div className={`grid gap-1 ${menu === "services" ? "grid-cols-3" : "grid-cols-2"}`}>
+                {MENUS[menu].map((item) => <MenuLink key={item.title} item={item} onClick={close} />)}
+              </div>
+              <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#2563ff] to-[#7c5cff] p-6 text-white">
+                <div aria-hidden className="absolute inset-0 halftone opacity-30" />
+                <div className="relative">
+                  <div className="text-xs font-semibold uppercase tracking-widest text-white/70">Free estimate</div>
+                  <div className="mt-2 font-display font-bold text-xl leading-snug">Not sure what you need?</div>
+                  <p className="mt-2 text-sm text-white/80">Tell us your goal — we'll recommend the right solution and a clear quote.</p>
+                  <a href="/#estimate" onClick={close} className="group mt-5 inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#2563ff]">
+                    Get started <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Mobile drawer */}
       {open && (
-        <div className="lg:hidden border-t border-border bg-white">
-          <div className="px-4 py-5 flex flex-col gap-1">
-            {NAV_LINKS.map((l) => (
-              <a
-                key={l.label}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary hover:bg-bg-blue hover:text-neon transition-colors"
-              >
-                {l.label}
-              </a>
-            ))}
-            <a
-              href="/#contact"
-              onClick={() => setOpen(false)}
-              className="mt-3 btn-primary rounded-lg px-4 py-2.5 text-sm font-semibold text-center"
-            >
-              Get Started
+        <div className="lg:hidden border-t border-border bg-white max-h-[calc(100vh-4rem)] overflow-y-auto">
+          <div className="px-4 py-4 flex flex-col gap-1">
+            {NAV.map((l) =>
+              "menu" in l ? (
+                <div key={l.label}>
+                  <button
+                    onClick={() => setMobileMenu(mobileMenu === l.menu ? null : l.menu)}
+                    aria-expanded={mobileMenu === l.menu}
+                    className="w-full flex items-center justify-between px-3 py-3 rounded-lg text-sm font-semibold text-foreground hover:bg-[#f4f6ff]"
+                  >
+                    {l.label}
+                    <ChevronDown className={`w-4 h-4 transition-transform ${mobileMenu === l.menu ? "rotate-180" : ""}`} />
+                  </button>
+                  {mobileMenu === l.menu && (
+                    <div className="pl-1 pb-2">
+                      {MENUS[l.menu].map((item) => <MenuLink key={item.title} item={item} onClick={close} />)}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <a
+                  key={l.label}
+                  href={l.href}
+                  onClick={close}
+                  className="px-3 py-3 rounded-lg text-sm font-semibold text-foreground hover:bg-[#f4f6ff] transition-colors"
+                >
+                  {l.label}
+                </a>
+              ),
+            )}
+            <a href="/#estimate" onClick={close} className="mt-3 btn-primary rounded-lg px-4 py-3 text-sm font-semibold text-center">
+              Get a free estimate
             </a>
           </div>
         </div>

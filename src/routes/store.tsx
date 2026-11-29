@@ -87,7 +87,7 @@ function StorePage() {
               Software, apps &{" "}
               <span
                 style={{
-                  background: "linear-gradient(90deg,#00bfff,#0077ff)",
+                  background: "linear-gradient(90deg,#2563ff,#7c5cff)",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                   backgroundClip: "text",
@@ -181,7 +181,7 @@ function FeaturedCard({ item }: { item: StoreItem }) {
       className="relative overflow-hidden rounded-3xl border border-neon/25 bg-navy text-white"
     >
       <div className="mesh-blob w-80 h-80 -top-20 -right-20 bg-neon animate-blob" />
-      <div className="mesh-blob w-72 h-72 -bottom-24 -left-16 bg-[#0077ff] animate-blob" />
+      <div className="mesh-blob w-72 h-72 -bottom-24 -left-16 bg-[#7c5cff] animate-blob" />
 
       <div className="relative grid lg:grid-cols-2 gap-10 p-8 lg:p-12">
         {/* Left — product info */}
@@ -278,7 +278,7 @@ function TierBox({
     <div
       className={`rounded-2xl p-6 border ${
         premium
-          ? "border-neon/50 bg-neon/10 shadow-[0_0_30px_rgba(0,191,255,0.15)]"
+          ? "border-neon/50 bg-neon/10 shadow-[0_0_30px_rgba(37,99,255,0.15)]"
           : "border-white/15 bg-white/5"
       }`}
     >
