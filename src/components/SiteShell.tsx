@@ -3,6 +3,7 @@
 import { useEffect, type ReactNode } from "react";
 import { MotionConfig } from "framer-motion";
 import Lenis from "lenis";
+import { prefersStill } from "@/lib/motion";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   // One listener drives the cursor spotlight on every .card-neon (see styles.css).
@@ -19,7 +20,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersStill()) return;
     // anchors: true keeps the "/#contact"-style nav links working with smooth scroll
     const lenis = new Lenis({ autoRaf: true, anchors: { offset: -72 }, lerp: 0.1 });
     return () => lenis.destroy();

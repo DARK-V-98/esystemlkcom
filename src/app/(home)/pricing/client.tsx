@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } fr
 import { animate } from "framer-motion";
 import { ArrowUpRight, Check } from "lucide-react";
 import { WHATSAPP } from "@/data/contact";
+import { prefersStill } from "@/lib/motion";
 import { NAV } from "@/data/nav";
 import { EXTRA_COSTS, PRICE_GROUPS, type Tier } from "@/data/pricing";
 import css from "./pricing.module.css";
@@ -28,7 +29,7 @@ function Price({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    if (!active || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!active || prefersStill()) return;
     const run = animate(value * 0.35, value, {
       duration: 0.9,
       ease: [0.16, 1, 0.3, 1],

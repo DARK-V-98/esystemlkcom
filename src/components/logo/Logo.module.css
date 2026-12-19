@@ -116,7 +116,7 @@ a:focus-visible > .logo .dot {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .logo * {
+  :global(html:not(.play)) .logo * {
     animation: none;
     transition: none;
   }

@@ -1,4 +1,5 @@
 import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
+import { prefersStill } from "@/lib/motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export function Section({
@@ -88,7 +89,7 @@ export function CountUp({
   const armed = useRef(false);
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || prefersStill()) return;
     if (el.getBoundingClientRect().top > window.innerHeight) {
       armed.current = true;
       setVal(0);

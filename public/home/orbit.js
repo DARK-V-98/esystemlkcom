@@ -15,7 +15,7 @@ for(const host of [$('.sky'),...document.querySelectorAll('.chapter'),$('#work')
  field.innerHTML=Array.from({length:host.matches('.sky')?70:46},()=>`<i style="left:${100*Math.random()}%;top:${100*Math.random()}%;scale:${.3+Math.random()*.7};animation-delay:-${Math.random()*10}s"></i>`).join('')
  host.append(field)
 }
-const globe=$('#globe'),ctx=globe.getContext('2d')
+const globeEl=$('#globe'),ctx=globeEl.getContext('2d')
 const calm=matchMedia('(prefers-reduced-motion: reduce)')
 // Build a geographic land mask once, then project its dots and coastline together.
 const rad=Math.PI/180
@@ -68,12 +68,12 @@ const pins=[
 ].map(([lat,lng,dx=0,dy=0])=>({point:vector(lat,lng),dx,dy}))
 // Each trip starts at the central Colombo pin. Follow a great circle and
 // lift the middle of the flight above the globe, keeping both endpoints fixed.
-const origin=pins[2]
+const tripOrigin=pins[2]
 const trips=[
  [7,72,19],[8,82,15],[14,97,22],[13,108,25],[15,49,30],
  [9,37,32],[10,27,35],[11,6,42],[12,-4,52]
 ].map(([id,lon,lat])=>{
- const end=pins[id],a=origin.point,b=end.point
+ const end=pins[id],a=tripOrigin.point,b=end.point
  const arc=Math.acos(a.reduce((sum,v,i)=>sum+v*b[i],0))
  const points=Array.from({length:121},(_,i)=>{
   const f=i/120
@@ -144,7 +144,7 @@ ocean.addColorStop(1,'#5742b2')
 function drawGlobe(t){
  loop=0
  if(!visible)return
- const playing=!calm.matches&&!document.body.classList.contains('stopped')
+ const playing=!document.body.classList.contains('stopped')
  if(!t||t-last>=40){
   const delta=t&&last?Math.min(90,t-last):0
   last=t
@@ -216,28 +216,32 @@ function drawGlobe(t){
  if(playing)loop=requestAnimationFrame(drawGlobe)
 }
 function redraw(){cancelAnimationFrame(loop);drawGlobe(0)}
-new IntersectionObserver(([e])=>{visible=e.isIntersecting;redraw()}).observe(globe)
-globe.addEventListener('pointerdown',e=>{
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;redraw()}).observe(globeEl)
+globeEl.addEventListener('pointerdown',e=>{
  drag={x:e.clientX,lon:longitude}
- globe.setPointerCapture(e.pointerId)
+ globeEl.setPointerCapture(e.pointerId)
 })
-globe.addEventListener('pointermove',e=>{
+globeEl.addEventListener('pointermove',e=>{
  if(!drag)return
- longitude=drag.lon-(e.clientX-drag.x)*170/globe.clientWidth
+ longitude=drag.lon-(e.clientX-drag.x)*170/globeEl.clientWidth
  redraw()
 })
-globe.onlostpointercapture=()=>{drag=null;hold=performance.now()+2200}
-globe.addEventListener('keydown',e=>{
+globeEl.onlostpointercapture=()=>{drag=null;hold=performance.now()+2200}
+globeEl.addEventListener('keydown',e=>{
  if(!['ArrowLeft','ArrowRight'].includes(e.key))return
  e.preventDefault()
  longitude+=e.key==='ArrowRight'?15:-15
  hold=performance.now()+2400
  redraw()
 })
-calm.onchange=redraw
-$('#pause').onclick=()=>{
- const stopped=document.body.classList.toggle('stopped')
+// Visitors whose device asks for less motion start paused; pressing play turns motion on and is remembered.
+function setStopped(stopped){
+ document.body.classList.toggle('stopped',stopped)
+ document.documentElement.classList.toggle('play',!stopped)
+ try{localStorage.setItem('motion',stopped?'off':'on')}catch{}
  $('#pause').setAttribute('aria-label',stopped?'Resume motion':'Pause motion')
  $('#pause path').setAttribute('d',stopped?'M8 5L19 12L8 19Z':'M9 6V18M15 6V18')
  redraw()
 }
+$('#pause').onclick=()=>setStopped(!document.body.classList.contains('stopped'))
+if(calm.matches&&!document.documentElement.classList.contains('play'))setStopped(true)

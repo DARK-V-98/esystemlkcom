@@ -1,5 +1,6 @@
 import type { Viewport } from "next";
 import type { ReactNode } from "react";
+import { MotionChoice } from "@/lib/motion";
 import { JsonLd, LD_ORGANIZATION, LD_WEBSITE, SITE, pageMeta } from "@/lib/seo";
 
 const TITLE = "ESYSTEMLK — Software, Mobile Apps & Digital Marketing";
@@ -20,8 +21,9 @@ export const viewport: Viewport = { themeColor: "#060717" };
 // The homepage has its own root layout so the Tailwind styles of the other pages never reach it.
 export default function HomeLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <MotionChoice />
         <link rel="stylesheet" href="/home/style.css" />
         <link rel="stylesheet" href="/home/experience.css" />
       </head>

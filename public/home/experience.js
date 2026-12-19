@@ -25,14 +25,14 @@ const stack=[
  ['swift','Swift','Native apps for iPhone and iPad.','iPhone හා iPad යෙදුම්.','iPhone மற்றும் iPad செயலிகள்.'],
  ['python','Python','Automation, data processing and backend tools.','ස්වයංක්‍රීයකරණය සහ දත්ත සැකසුම.','தானியக்கமும் தரவுச் செயலாக்கமும்.']
 ]
-const solar=$('#solar')
+const solarEl=$('#solar')
 let selectedTech=0,orbitPaused=false,orbitDrag=null,orbitWidth=0
 const tracks=[.199,.326,.457]
 tracks.forEach(radius=>{
  const track=document.createElement('div')
  track.className='track'
  track.style.width=radius*200+'%'
- solar.append(track)
+ solarEl.append(track)
 })
 const worlds=stack.map(([file,name],i)=>{
  const planet=document.createElement('button')
@@ -43,7 +43,7 @@ const worlds=stack.map(([file,name],i)=>{
  planet.style.setProperty('--tone',[256,201,16,209,286,222,185,217,178,125,142,207,38,202,30,334,205][i%17])
  planet.setAttribute('aria-haspopup','dialog')
  planet.onclick=()=>{if(!dragged)openPlanet(i)}
- solar.append(planet)
+ solarEl.append(planet)
  return planet
 })
 function chooseTech(i){
@@ -54,12 +54,12 @@ function chooseTech(i){
  $('.chosen-tech p').textContent=local(...description)
  $('#techCount').textContent=String(selectedTech+1).padStart(2,'0')+' / '+stack.length
  worlds.forEach((el,k)=>el.setAttribute('aria-pressed',k===selectedTech))
- if(!calm.matches&&!document.body.classList.contains('stopped'))$('.chosen-tech').animate([{opacity:.3,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:350})
+ if(!document.body.classList.contains('stopped'))$('.chosen-tech').animate([{opacity:.3,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:350})
 }
 // A counter-rotation keeps the SVGs upright. The browser interpolates
 // transforms between two keyframes, with no per-frame DOM or layout work.
 const flights=[]
-const universe=$('#universe')
+const universeEl=$('#universe')
 function rebuildOrbits(width){
  if(!width||Math.abs(width-orbitWidth)<1)return
  orbitWidth=width
@@ -79,22 +79,22 @@ function rebuildOrbits(width){
  kickOrbit()
 }
 function kickOrbit(){
- const run=universe.classList.contains('front')&&!orbitPaused&&!$('#techFocus').open&&!calm.matches&&!document.body.classList.contains('stopped')&&!orbitDrag&&!document.hidden
+ const run=universeEl.classList.contains('front')&&!orbitPaused&&!$('#techFocus').open&&!document.body.classList.contains('stopped')&&!orbitDrag&&!document.hidden
  for(const animation of flights){
   if(run && animation.playState!=='running')animation.play()
   if(!run && animation.playState!=='paused')animation.pause()
  }
 }
 let dragged=false
-solar.addEventListener('pointerdown',e=>{
+solarEl.addEventListener('pointerdown',e=>{
  dragged=false
  orbitDrag={start:e.clientX,time:flights[0]?.currentTime||0}
  kickOrbit()
 })
-solar.addEventListener('pointermove',e=>{
+solarEl.addEventListener('pointermove',e=>{
  if(!orbitDrag)return
  const d=e.clientX-orbitDrag.start
- if(Math.abs(d)>5){dragged=true;solar.setPointerCapture(e.pointerId)}
+ if(Math.abs(d)>5){dragged=true;solarEl.setPointerCapture(e.pointerId)}
  if(dragged){
   const time=orbitDrag.time+d*34000/Math.max(orbitWidth,300)
   const positive=time<0?time+3774000:time
@@ -104,7 +104,7 @@ solar.addEventListener('pointermove',e=>{
 function releaseOrbit(){if(orbitDrag){orbitDrag=null;kickOrbit();setTimeout(()=>dragged=false,50)}}
 window.addEventListener('pointerup',releaseOrbit)
 window.addEventListener('pointercancel',releaseOrbit)
-solar.onfocusout=kickOrbit
+solarEl.onfocusout=kickOrbit
 $('#prevTech').onclick=()=>chooseTech(selectedTech-1)
 $('#nextTech').onclick=()=>chooseTech(selectedTech+1)
 $('#orbitPlay').onclick=()=>{
@@ -113,11 +113,10 @@ $('#orbitPlay').onclick=()=>{
  $('#orbitPlay').setAttribute('aria-label',orbitPaused?'Play orbit':'Pause orbit')
  kickOrbit()
 }
-new ResizeObserver(([entry])=>rebuildOrbits(entry.contentRect.width)).observe(solar)
+new ResizeObserver(([entry])=>rebuildOrbits(entry.contentRect.width)).observe(solarEl)
 document.addEventListener('visibilitychange',kickOrbit)
-new MutationObserver(()=>{if(universe.classList.contains('front'))rebuildOrbits(solar.clientWidth);kickOrbit()}).observe($('#universe'),{attributes:true,attributeFilter:['class']})
+new MutationObserver(()=>{if(universeEl.classList.contains('front'))rebuildOrbits(solarEl.clientWidth);kickOrbit()}).observe($('#universe'),{attributes:true,attributeFilter:['class']})
 $('#pause').addEventListener('click',kickOrbit)
-calm.addEventListener('change',kickOrbit)
 chooseTech(0)
 
 const stages=[
@@ -138,7 +137,7 @@ function showStep(i){
  })
  $('#stepText').innerHTML='<h3>'+local(...stages[step][0])+'</h3><p>'+local(...stages[step][1])+'</p>'
  $('#stepNext').textContent=step===5?local('Start again ↻','නැවත බලන්න ↻','மீண்டும் பார்க்க ↻'):local('Next step →','ඊළඟ පියවර →','அடுத்த படி →')
- if(!calm.matches&&!document.body.classList.contains('stopped'))$('#stepText').animate([{opacity:0,translate:'0 15px'},{opacity:1,translate:'0'}],{duration:400})
+ if(!document.body.classList.contains('stopped'))$('#stepText').animate([{opacity:0,translate:'0 15px'},{opacity:1,translate:'0'}],{duration:400})
 }
 stages.forEach(([name],i)=>{
  const b=document.createElement('button')
@@ -186,7 +185,7 @@ function showCase(n){
  })
  if(storyIndex!==2)controls.firstChild.click()
  else out.textContent=local('Your cart is empty','කරත්තය හිස්','வண்டி காலியாக உள்ளது')
- if(!calm.matches&&!document.body.classList.contains('stopped'))$('.sample').animate([{opacity:.35,transform:'rotateY(14deg)'},{opacity:1,transform:'none'}],{duration:500})
+ if(!document.body.classList.contains('stopped'))$('.sample').animate([{opacity:.35,transform:'rotateY(14deg)'},{opacity:1,transform:'none'}],{duration:500})
 }
 $('#casePrev').onclick=()=>showCase(storyIndex-1)
 $('#caseNext').onclick=()=>showCase(storyIndex+1)
@@ -200,7 +199,7 @@ function resetCursor(){
  magnet=null
 }
 document.addEventListener('pointermove',e=>{
- if(e.pointerType!=='mouse'||calm.matches||document.body.classList.contains('stopped')||document.querySelector("dialog[open]")||e.target.closest('input,textarea,select'))return resetCursor()
+ if(e.pointerType!=='mouse'||document.body.classList.contains('stopped')||document.querySelector("dialog[open]")||e.target.closest('input,textarea,select'))return resetCursor()
  const hit=e.target.closest('a,button,summary,canvas')
  const button=hit?.matches('button:not(.world,.card,#menu),.btn')?hit:null
  if(button!==magnet)resetCursor()
@@ -223,7 +222,7 @@ function switchLanguage(code){
  showStep(step)
  showCase(storyIndex)
  document.fonts.ready.then(()=>{if(typeof alignLine==='function')alignLine()})
- if(!calm.matches&&!document.body.classList.contains('stopped'))$('main').animate([{opacity:.35},{opacity:1}],{duration:275})
+ if(!document.body.classList.contains('stopped'))$('main').animate([{opacity:.35},{opacity:1}],{duration:275})
 }
 $('#locale').onchange=e=>switchLanguage(e.target.value)
 switchLanguage(language)

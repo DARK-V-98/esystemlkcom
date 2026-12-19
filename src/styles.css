@@ -413,12 +413,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:not(.play) {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
+  html:not(.play) *,
+  html:not(.play) *::before,
+  html:not(.play) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

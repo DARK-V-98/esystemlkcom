@@ -1,7 +1,6 @@
-const motionPreference = matchMedia('(prefers-reduced-motion: reduce)')
 document.querySelectorAll('.grid').forEach(grid=>{
  grid.addEventListener('pointermove',event=>{
-  if(motionPreference.matches || event.pointerType!=='mouse')return
+  if(noMotion() || event.pointerType!=='mouse')return
   const card=event.target.closest('.card')
   if(!card)return
   const rect=card.getBoundingClientRect()
@@ -10,7 +9,7 @@ document.querySelectorAll('.grid').forEach(grid=>{
  })
 })
 new MutationObserver(()=>{
- if(!motionPreference.matches && !document.body.classList.contains('stopped') && dialog.open)
+ if(!document.body.classList.contains('stopped') && dialog.open)
   $('#detail').animate([{opacity:.2,translate:'0 14px'},{opacity:1,translate:'0 0'}],{duration:300,easing:'ease-out'})
 }).observe($('#detail'),{childList:true})
 
@@ -47,7 +46,7 @@ ring.setAttribute('aria-hidden','true')
 document.body.append(ring)
 const letters=[...document.querySelectorAll('#wordmark path')]
 const anchor=['.eclipse','.trace','.trace','.trace','.trace','#solar','.pathway','.planet','.sample','#globe','#contact button']
-const noMotion=()=>motionPreference.matches||document.body.classList.contains('stopped')
+const noMotion=()=>document.body.classList.contains('stopped')
 const ownMotion=new Set()
 function animateNode(el,frames,ms,delay=0,repeat=false){
  const a=el.animate(frames,{duration:ms,delay,easing:repeat?'ease-in-out':'cubic-bezier(.38,0,.19,1)',iterations:repeat?Infinity:1,direction:repeat?'alternate':'normal',fill:repeat?'none':'backwards'})
@@ -72,7 +71,7 @@ function circleFrame({x,y,d},opacity,turn){
  return {transform:'translate('+x+'px,'+y+'px) rotate('+turn+'deg) scale('+(d/300)+')',opacity}
 }
 // One continuous stroke changes shape in viewport coordinates.
-const thread=$('#thread'),stroke=thread.querySelector('path')
+const threadEl=$('#thread'),stroke=threadEl.querySelector('path')
 const curves=[
  [[0,.85],[.15,.63],[.3,.70],[.47,.31],[.62,.49],[.8,.24],[1,.04]],
  [[0,.48],[.37,.87],[1,.11]],
@@ -96,7 +95,7 @@ function connectLine(from,to,go){
  cancelAnimationFrame(morph)
  const target=serviceScene(to)?shape(to):null
  const start=serviceScene(from)?shape(from):null
- thread.style.display=target||start&&go?'block':'none'
+ threadEl.style.display=target||start&&go?'block':'none'
  if(!go){
   if(target)stroke.setAttribute('d',pathOf(target))
   stroke.style.opacity=1
@@ -115,7 +114,7 @@ function connectLine(from,to,go){
    })))
   }else stroke.setAttribute('d',pathOf(target||start))
   if(raw<1)morph=requestAnimationFrame(paint)
-  else if(!target)thread.style.display='none'
+  else if(!target)threadEl.style.display='none'
  }
  paint(now)
 }
@@ -165,7 +164,7 @@ function changeScene(next,historyMode='push'){
  if(next===0)playName()
 }
 function byLocation(){
- if(techFocus.open)closePlanet(true)
+ if(focusDialog.open)closePlanet(true)
  const n=panels.findIndex(panel=>'#'+panel.id===location.hash)
  changeScene(n<0?0:n,'none')
 }
@@ -177,7 +176,6 @@ function settle(){
  busy=false
  if(!noMotion()&&index===0)playName()
 }
-motionPreference.addEventListener('change',settle)
 $('#pause').addEventListener('click',settle)
 window.addEventListener('hashchange',byLocation)
 document.addEventListener('click',e=>{
@@ -206,14 +204,19 @@ window.addEventListener('wheel',e=>{
  if(Math.abs(pressure)>42){changeScene(index+dir,'replace');pressure=0}
 },{passive:false})
 let startTouch
+// iOS lets a panel bounce past its ends while the finger is down, so ignore that part.
+function scrollSpot(){
+ const panel=panels[index]
+ return Math.max(0,Math.min(panel.scrollTop,panel.scrollHeight-panel.clientHeight))
+}
 window.addEventListener('touchstart',e=>{
  if(document.querySelector("dialog[open]")||e.touches.length!==1||e.target.closest('input,textarea,select,#solar,#globe')){startTouch=null;return}
- startTouch={y:e.touches[0].clientY,top:panels[index].scrollTop}
+ startTouch={y:e.touches[0].clientY,top:scrollSpot()}
 },{passive:true})
 window.addEventListener('touchend',e=>{
  if(!startTouch||busy||document.querySelector("dialog[open]"))return
  const delta=startTouch.y-e.changedTouches[0].clientY,dir=Math.sign(delta)
- if(Math.abs(delta)>46&&Math.abs(startTouch.top-panels[index].scrollTop)<3&&!canReadMore(dir))changeScene(index+dir,'replace')
+ if(Math.abs(delta)>46&&Math.abs(startTouch.top-scrollSpot())<3&&!canReadMore(dir))changeScene(index+dir,'replace')
  startTouch=null
 },{passive:true})
 window.addEventListener('keydown',e=>{

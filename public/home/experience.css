@@ -21,7 +21,7 @@ header nav a{white-space:nowrap}
 .tools-nav span{font-size:13px;letter-spacing:2px;color:#cdc8ed}
 .tools-nav #orbitPlay{font-size:14px}
 .space{text-align:center;min-width:0;display:grid;justify-items:center}
-#solar{position:relative;width:min(99%,91dvh);aspect-ratio:1.23;perspective:1800px;transform-style:preserve-3d;touch-action:pan-y;cursor:grab;user-select:none}
+#solar{position:relative;width:min(99%,91dvh);aspect-ratio:1.23;perspective:1800px;transform-style:preserve-3d;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
 #solar:active{cursor:grabbing}
 #solar:before{content:"";position:absolute;inset:0;border-radius:100%;background:radial-gradient(closest-side,#a28cff66,transparent 45%),radial-gradient(closest-side,#4a13f22e,transparent)}
 .track,.world{position:absolute;top:50%;left:50%;border-radius:50%}
@@ -119,7 +119,7 @@ html:not([lang=en]) .script-copy p{font-size:16px}
  .space small{display:none}
  .tools-nav button{width:30px;height:30px}
 }
-@media(prefers-reduced-motion:reduce){#orbitPlay{display:none}}
+@media(prefers-reduced-motion:reduce){html:not(.play) #orbitPlay{display:none}}
 #solar .world:first-of-type{transform:translate(-50%,-50%);width:17.5%;background:radial-gradient(circle,#0c0c18 53%,#7144c6 62%,#e4c9ff 67%,#7433ff 71%);box-shadow:0 0 18px #a980ff,0 0 65px #622dff}
 #solar .world:first-of-type img{width:81%;height:81%}
 #solar .world:not(:first-of-type){will-change:transform}

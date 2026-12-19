@@ -11,7 +11,7 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;strok
 .up{rotate:-45deg}
 .wrap{width:min(86%,1180px);margin:auto}
 header{position:fixed;inset:20px 0 auto;z-index:20;pointer-events:none}
-header .wrap{display:flex;align-items:center;justify-content:space-between;background:#08091de0;backdrop-filter:blur(20px);border:1px solid var(--edge);border-radius:80px;padding:8px 9px 8px 26px;pointer-events:auto;box-shadow:0 5px 24px #02021b26}
+header .wrap{display:flex;align-items:center;justify-content:space-between;background:#08091de0;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--edge);border-radius:80px;padding:8px 9px 8px 26px;pointer-events:auto;box-shadow:0 5px 24px #02021b26}
 .brand,nav,footer{display:flex;align-items:center}
 .brand{font-weight:800;letter-spacing:-.8px;font-size:18px}
 .brand svg{width:29px;height:28px;fill:white;stroke:none;margin-right:7px}
@@ -106,7 +106,7 @@ input::placeholder,textarea::placeholder{color:#9697b2}
 #about .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%}
 .network{position:relative}
 #globe{width:100%;height:auto;display:block;filter:drop-shadow(0 0 14px #302cff77)}
-.stat{position:absolute;top:43%;left:0;background:#070820bd;padding:14px 24px;border:1px solid var(--edge);border-radius:20px;font-size:14px;color:var(--muted);backdrop-filter:blur(10px)}
+.stat{position:absolute;top:43%;left:0;background:#070820bd;padding:14px 24px;border:1px solid var(--edge);border-radius:20px;font-size:14px;color:var(--muted);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .stat strong{display:block;font-size:42px;font-weight:400;color:white}
 #contact{background:radial-gradient(ellipse at 50% 125%,#6531fd,transparent 53%);padding-bottom:65px}
 .contacts{display:grid;grid-template-columns:1.3fr 1.2fr 1fr .8fr;text-align:left;gap:26px;margin-top:85px;padding-top:46px;border-top:1px solid var(--edge)}
@@ -114,7 +114,7 @@ input::placeholder,textarea::placeholder{color:#9697b2}
 .contacts a:hover,footer a:hover,dialog a{color:#c8b3ff}
 footer{justify-content:space-between;padding:28px 0;color:#abaecc;font-size:14px}
 dialog{width:min(480px,92vw);border:1px solid #60568a;border-radius:24px;background:linear-gradient(145deg,#17163b,#08091c);padding:40px;color:white}
-dialog::backdrop{background:#030412bb;backdrop-filter:blur(8px)}
+dialog::backdrop{background:#030412bb;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 dialog h2{font-size:36px}
 .close,#menu{padding:0 10px;background:none;color:white;font-size:26px}
 .close{position:absolute;top:6px;right:9px}
@@ -174,16 +174,15 @@ textarea{display:block;width:100%;margin:12px 0 24px;border-radius:14px}
  dialog{padding:36px 24px}
 }
 @media(max-width:365px){.contacts{grid-template-columns:1fr}.feature{min-height:815px}.device{top:470px}}
-@media(prefers-reduced-motion:no-preference){
+@media all{
  .reveal.entered{animation:appear .65s cubic-bezier(.22,.65,.28,1) var(--wait) backwards}
  .reveal:focus-within{animation:none}
 }
 body.stopped * ,body.stopped *:after{animation-play-state:paused!important}
 body.stopped .reveal,body.stopped #wordmark path,body.stopped .intro,body.stopped nav.open,body.stopped .mini-orbit svg{animation:none}
 @media(prefers-reduced-motion:reduce){
- :root{scroll-behavior:auto}
- *,*:after,*:before{animation:none!important;transition:none!important}
- #pause{display:none}
+ html:not(.play){scroll-behavior:auto}
+ html:not(.play) *,html:not(.play) *:after,html:not(.play) *:before{animation:none!important;transition:none!important}
 }
 
 /* Scroll choreography */
@@ -193,7 +192,7 @@ main{overflow:clip}
 .scroll-halo{position:absolute;top:50%;left:50%;width:min(90vw,76vh);border:3px solid #fff;box-shadow:0 0 14px 3px #b08aff,0 0 85px 16px #4822ff,inset 0 0 38px #5624ff}
 .scroll-light{position:fixed;top:0;left:0;width:min(145vw,1120px);background:radial-gradient(closest-side,#33259388,#210f8522 66%,transparent);z-index:-1}
 .feature:focus-within,.feature-copy:focus-within,.intro:focus-within,.card:focus-visible,.projects a:focus-visible,.filters:focus-within,.contacts>div:focus-within{opacity:1!important}
-@media(prefers-reduced-motion:reduce){.scroll-halo,.scroll-light{display:none}}
+@media(prefers-reduced-motion:reduce){html:not(.play) :is(.scroll-halo,.scroll-light){display:none}}
 
 /* Full-viewport presentation. Only the active scene can receive input. */
 .cinema,.cinema body{overflow:hidden;scroll-behavior:auto}
@@ -202,7 +201,7 @@ main{overflow:clip}
  position:absolute;inset:0;width:100%;height:100%;display:none;
  margin:0;outline:none;transform-origin:center;scroll-padding-top:100px
 }
-.cinema main>section{padding:100px 0 32px;overflow:auto;scrollbar-width:thin;scrollbar-color:#554e8e transparent}
+.cinema main>section{padding:100px 0 32px;overflow:auto;overscroll-behavior:none;scrollbar-width:thin;scrollbar-color:#554e8e transparent}
 .cinema main>.front,.cinema main>.retiring{display:flex;flex-direction:column}
 .cinema main>.front{z-index:2}
 .cinema main>.retiring{z-index:1;pointer-events:none;overflow:hidden}
@@ -258,7 +257,7 @@ main{overflow:clip}
 }
 @media(max-width:820px){
  .cinema main>section{padding:83px 0 52px}
- .scene-control{top:auto;bottom:8px;right:50%;translate:50% 0;display:flex;background:#08091ddb;border-radius:60px;backdrop-filter:blur(12px)}
+ .scene-control{top:auto;bottom:8px;right:50%;translate:50% 0;display:flex;background:#08091ddb;border-radius:60px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
  .scene-control button{height:32px}
  .cinema .network{max-width:min(40dvh,90%)}
  .cinema .contacts{gap:14px}
@@ -470,7 +469,7 @@ input,select,textarea{border-color:#433873}
 .cinema main>.chapter .script-copy h2{margin-top:12px}
 #results .card i.pack,#results .card:hover i.pack{width:60px;margin:-10px 10px -8px -5px}
 summary .pack{width:60px}
-@media(prefers-reduced-motion:no-preference){
+@media all{
  .android:before,.android:after{
   content:"";position:absolute;width:14%;height:14%;top:59.4%;left:41%;
   background:linear-gradient(#270b6d,#4b1497 44%,#16063b 47% 57%,#6026bd 61%,#6231d1);
@@ -562,4 +561,10 @@ summary .pack{width:60px}
  .cinema #work .crescent{margin-bottom:2dvh}
  .cinema #contact .contacts{margin-top:10px;gap:7px}
  .cinema #contact .contacts a{margin:3px 0}
+}
+/* Motion is off because the device asks for less of it: make the play button easy to find. */
+@media(prefers-reduced-motion:reduce){
+ html:not(.play) #pause{width:auto;height:44px;padding:0 18px 0 12px;background:#602cca;color:white;gap:4px}
+ html:not(.play) #pause:after{content:"Play animations";font-size:14px}
+ .cinema:not(.play) #pause{bottom:44px}
 }

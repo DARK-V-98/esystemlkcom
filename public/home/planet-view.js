@@ -39,7 +39,7 @@ const builtWith={
  wordpress:'cms store pages', javascript:'forms motion live', html5:'site forms pages', css3:'motion ui pages',
  mysql:'records billing stock', laravel:'book portal api', kotlin:'android book track', swift:'ios alerts book', python:'reports data api'
 }
-const techFocus=$('#techFocus')
+const focusDialog=$('#techFocus')
 const focusWorld=$('.focus-world')
 let zoomAnimations=[],zoomClosing=false,returnPlanet
 function stopZoom(){
@@ -52,7 +52,7 @@ function zoomPlanet(out){
  const end=focusWorld.getBoundingClientRect()
  const x=start.left+start.width/2-end.left-end.width/2
  const y=start.top+start.height/2-end.top-end.height/2
- const origin='translate3d('+x+'px,'+y+'px,0) scale('+start.width/end.width+')'
+ const tripOrigin='translate3d('+x+'px,'+y+'px,0) scale('+start.width/end.width+')'
  const duration=out?640:850
  const move=(node,frames)=>{
   const a=node.animate(frames,{duration,easing:out?'cubic-bezier(.55,.04,.25,1)':'cubic-bezier(.2,.72,.19,1)',direction:out?'reverse':'normal',fill:'both'})
@@ -62,11 +62,11 @@ function zoomPlanet(out){
  move($('.veil'),[{opacity:0},{opacity:1}])
  move($('.cosmos'),[{transform:'none'},{transform:'scale(1.55)'}])
  move($('.focus-info'),[{opacity:0,transform:'translateY(20px)'},{opacity:0,offset:.32},{opacity:1,transform:'none'}])
- const last=move(focusWorld,[{transform:origin},{transform:'translate3d(0,0,0) scale(1)'}])
+ const last=move(focusWorld,[{transform:tripOrigin},{transform:'translate3d(0,0,0) scale(1)'}])
  if(out)last.onfinish=finishZoom
 }
 function openPlanet(i){
- if(techFocus.open)return
+ if(focusDialog.open)return
  chooseTech(i)
  returnPlanet=worlds[i]
  const [file,name,...description]=stack[i]
@@ -84,8 +84,8 @@ function openPlanet(i){
  }))
  $('#goBack').textContent=local('← Back to universe','← විශ්වයට ආපසු','← பிரபஞ்சத்திற்குத் திரும்பு')
  resetCursor()
- techFocus.showModal()
- techFocus.scrollTop=0
+ focusDialog.showModal()
+ focusDialog.scrollTop=0
  kickOrbit()
  returnPlanet.style.visibility='hidden'
  if(!noMotion())zoomPlanet(false)
@@ -93,13 +93,13 @@ function openPlanet(i){
 function finishZoom(){
  stopZoom()
  returnPlanet.style.visibility=''
- techFocus.close()
+ focusDialog.close()
  zoomClosing=false
  returnPlanet.focus({preventScroll:true})
  kickOrbit()
 }
 function closePlanet(immediate=false){
- if(!techFocus.open)return
+ if(!focusDialog.open)return
  if(immediate||noMotion())return finishZoom()
  if(zoomClosing)return
  zoomClosing=true
@@ -108,6 +108,6 @@ function closePlanet(immediate=false){
  zoomPlanet(true)
 }
 $('#goBack').onclick=()=>closePlanet()
-techFocus.oncancel=e=>{e.preventDefault();closePlanet()}
-techFocus.onclick=e=>{if(e.target===techFocus||e.target.matches('.veil,.focus-layout'))closePlanet()}
-window.addEventListener('resize',()=>{if(techFocus.open)closePlanet(true)})
+focusDialog.oncancel=e=>{e.preventDefault();closePlanet()}
+focusDialog.onclick=e=>{if(e.target===focusDialog||e.target.matches('.veil,.focus-layout'))closePlanet()}
+window.addEventListener('resize',()=>{if(focusDialog.open)closePlanet(true)})
