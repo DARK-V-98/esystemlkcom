@@ -51,24 +51,26 @@ const reel = [
     "josh",
   ],
 ];
-export default function Client() {
+export default function Client({ embedded = false }: { embedded?: boolean }) {
   const [index, set] = useState(0),
     [query, search] = useState("");
   const touch = useRef(0);
   useEffect(() => {
     function key(e: KeyboardEvent) {
-      if (e.target instanceof HTMLInputElement || e.altKey) return;
+      if (embedded && !document.querySelector("#portfolio.front")) return;
+      if ((e.target instanceof Element && e.target.closest("input,select,textarea")) || e.altKey)
+        return;
       if (["ArrowLeft", "ArrowRight"].includes(e.key))
         set((i) => (i + reel.length + (e.key === "ArrowLeft" ? -1 : 1)) % reel.length);
     }
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, []);
+  }, [embedded]);
   const [name, kind, copy, pic] = reel[index],
     site = PROJECTS.find((p) => p.name === name);
   const matches = PROJECTS.filter((p) => p.name.toLowerCase().includes(query.trim().toLowerCase()));
   return (
-    <Studio active="projects">
+    <Studio embedded={embedded} active="projects">
       <section
         aria-label="Selected projects"
         onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
@@ -77,7 +79,7 @@ export default function Client() {
           if (Math.abs(dx) > 65) set((index + reel.length + Math.sign(dx)) % reel.length);
         }}
       >
-        <div key={index} className={s.stage} aria-live="polite">
+        <div key={index} data-stage="" className={s.stage} aria-live="polite">
           <div>
             <small>
               0{index + 1} / 0{reel.length} {kind}
@@ -102,7 +104,7 @@ export default function Client() {
               >
                 <Image
                   unoptimized
-                  priority
+                  priority={!embedded}
                   width={1360}
                   height={860}
                   src={"/work/" + pic + ".jpg"}
@@ -133,22 +135,28 @@ export default function Client() {
           </button>
         </div>
       </section>
-      <section className={s.archive}>
-        <h2>Website archive</h2>
-        <input
-          placeholder="Find a project"
-          aria-label="Find a project"
-          value={query}
-          onChange={(e) => search(e.target.value)}
-        />
-        {matches.map((p) => (
-          <a key={p.url} href={p.url} target="_blank" rel="noreferrer">
-            {p.name}
-            <ArrowUpRight />
-          </a>
-        ))}
-        {!matches.length && <p>No matching projects</p>}
-      </section>
+      {embedded ? (
+        <a className={s.archiveLink} href="/projects#archive">
+          Search all websites ↗
+        </a>
+      ) : (
+        <section id="archive" className={s.archive}>
+          <h2>Website archive</h2>
+          <input
+            placeholder="Find a project"
+            aria-label="Find a project"
+            value={query}
+            onChange={(e) => search(e.target.value)}
+          />
+          {matches.map((p) => (
+            <a key={p.url} href={p.url} target="_blank" rel="noreferrer">
+              {p.name}
+              <ArrowUpRight />
+            </a>
+          ))}
+          {!matches.length && <p>No matching projects</p>}
+        </section>
+      )}
     </Studio>
   );
 }

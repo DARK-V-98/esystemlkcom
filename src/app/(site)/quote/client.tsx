@@ -5,7 +5,7 @@ import s from "@/components/studio/studio.module.css";
 import { PRICE_GROUPS } from "@/data/pricing";
 import { WHATSAPP } from "@/data/contact";
 const extras = ["Android app", "iOS app", "Digital marketing", "Custom integration"];
-export default function Client() {
+export default function Client({ embedded = false }: { embedded?: boolean }) {
   const [currency, set] = useState<"usd" | "lkr">("lkr"),
     [chosen, pick] = useState<Record<string, string>>({}),
     [extra, toggle] = useState<string[]>([]),
@@ -38,8 +38,8 @@ export default function Client() {
       .toString(36)
       .toUpperCase();
   return (
-    <Studio active="quote">
-      <div className={s.split}>
+    <Studio embedded={embedded} active="quote">
+      <div data-stage="" className={s.split}>
         <div>
           <small>Quotation builder</small>
           <h1>What are we building?</h1>

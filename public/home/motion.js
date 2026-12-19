@@ -27,7 +27,7 @@ const glyphMotion=[
  ['translateX(180px) scaleX(.1)','translateX(8px) scaleX(1.06)']
 ]
 const panels=[...document.querySelectorAll('main > div.hero,main > section')]
-const names=['Home','Software','Android apps','iOS apps','Digital marketing','Universe','Process','Systems','Portfolio','About','Contact']
+const names=['Home','Software','Android apps','iOS apps','Digital marketing','Universe','Process','Systems','Playground','Client stories','Portfolio','Build a quote','About','Contact']
 const controls=document.createElement('div')
 controls.className='scene-control'
 controls.setAttribute('role','navigation')
@@ -45,7 +45,7 @@ ring.className='link-ring'
 ring.setAttribute('aria-hidden','true')
 document.body.append(ring)
 const letters=[...document.querySelectorAll('#wordmark path')]
-const anchor=['.eclipse','.trace','.trace','.trace','.trace','#solar','.pathway','.planet','.sample','#globe','#contact button']
+const anchor=['.eclipse','.trace','.trace','.trace','.trace','#solar','.pathway','.planet','#playground [data-stage]','.sample','#portfolio [data-stage]','#quote article','#globe','#contact button']
 const noMotion=()=>document.body.classList.contains('stopped')
 const ownMotion=new Set()
 function animateNode(el,frames,ms,delay=0,repeat=false){
@@ -64,7 +64,7 @@ function playName(){
  })
 }
 function focalPoint(i){
- const r=panels[i].querySelector(anchor[i]).getBoundingClientRect()
+ const r=(panels[i].querySelector(anchor[i]) || panels[i]).getBoundingClientRect()
  return {x:r.left+r.width/2,y:i===0?r.bottom-12:r.top+r.height/2,d:i===0?r.width*.34:Math.min(r.width,innerHeight*.65)}
 }
 function circleFrame({x,y,d},opacity,turn){
@@ -142,6 +142,10 @@ function changeScene(next,historyMode='push'){
   el.classList.toggle('front',n===next)
   el.classList.toggle('retiring',moving&&n===previous)
  })
+ if(leaving?.id==='portfolio'){
+  leaving.querySelectorAll('audio').forEach(audio=>audio.pause())
+  leaving.dispatchEvent(new Event('leave-preview'))
+ }
  entering.scrollTop=0
  positions.forEach((button,n)=>button.setAttribute('aria-current',n===next?'step':'false'))
  links.forEach(link=>link.classList.toggle('active',link.hash===name||(next>=1&&next<=4&&link.hash==='#services')))
@@ -158,7 +162,7 @@ function changeScene(next,historyMode='push'){
   const intro=animateNode(entering,[{opacity:0,transform:'scale('+(backwards?1.65:.51)+') rotate('+(reverse*2)+'deg)'},{opacity:1,transform:'none'}],1000,185)
   intro.addEventListener('finish',()=>{busy=false;alignLine()})
   if(previous===0)letters.forEach((l,i)=>animateNode(l,[{transform:currentLetters[i],opacity:1},{transform:glyphMotion[i][0],opacity:0}],610,i*15))
-  const cards=entering.querySelectorAll('.card,.projects a,.contacts>div,.script-copy,.story,.network')
+  const cards=entering.querySelectorAll('.card,.projects a,.contacts>div,.script-copy,.story,.network,[data-stage] > div,[data-stage] > article')
   cards.forEach((el,i)=>animateNode(el,[{opacity:0,transform:'perspective(950px) translateZ(-190px) rotateY('+(i%2?16:-16)+'deg)'},{opacity:1,transform:'none'}],650,350+i*40))
  }
  if(next===0)playName()
@@ -192,7 +196,7 @@ function canReadMore(dir){
 }
 let pressure=0,lastWheel=0
 window.addEventListener('wheel',e=>{
- if(document.querySelector("dialog[open]")||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.target.closest('select,textarea'))return
+ if(document.querySelector("dialog[open]")||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.target.closest('select,textarea,[data-lenis-prevent]'))return
  const dir=Math.sign(e.deltaY)
  if(canReadMore(dir)&&!busy)return
  e.preventDefault()
@@ -210,7 +214,7 @@ function scrollSpot(){
  return Math.max(0,Math.min(panel.scrollTop,panel.scrollHeight-panel.clientHeight))
 }
 window.addEventListener('touchstart',e=>{
- if(document.querySelector("dialog[open]")||e.touches.length!==1||e.target.closest('input,textarea,select,#solar,#globe')){startTouch=null;return}
+ if(document.querySelector("dialog[open]")||e.touches.length!==1||e.target.closest('input,textarea,select,#solar,#globe,[data-lenis-prevent]')){startTouch=null;return}
  startTouch={y:e.touches[0].clientY,top:scrollSpot()}
 },{passive:true})
 window.addEventListener('touchend',e=>{

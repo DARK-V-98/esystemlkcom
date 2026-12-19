@@ -375,3 +375,139 @@
     max-width: none;
   }
 }
+
+/* The home scene owns scrolling, navigation and the full-screen background. */
+[data-studio] > .space {
+  flex: none;
+  margin: auto 0;
+  min-height: 0;
+  background: none;
+  overflow: visible;
+}
+[data-studio] .shell {
+  width: min(88%, 1220px);
+  padding: 0;
+}
+[data-studio] .shell section {
+  padding: 0;
+}
+[data-studio] .shell h1 {
+  position: static;
+  translate: none;
+  width: auto;
+  font-family: OrbitType, sans-serif;
+  font-size: clamp(40px, 5vw, 76px);
+}
+[data-studio] .shell button {
+  box-shadow: none;
+  letter-spacing: normal;
+}
+[data-studio] .shell button:hover {
+  translate: none;
+}
+[data-studio] .stage,
+[data-studio] .split {
+  min-height: 0;
+  padding: 12px 0;
+}
+[data-studio] .stage {
+  padding-bottom: 26px;
+}
+[data-studio] .controls button {
+  padding: 9px 11px;
+}
+[data-studio] .split article {
+  top: 0;
+}
+[data-studio] .split label {
+  margin: 12px 0 5px;
+}
+[data-studio] .shell :is(select, input, textarea) {
+  padding: 9px;
+}
+[data-studio] .shell label p {
+  font-size: 13px;
+}
+.archiveLink {
+  display: block;
+  width: fit-content;
+  margin: 12px auto 0;
+  color: var(--ice);
+  font-size: 14px;
+}
+.archive {
+  scroll-margin-top: 110px;
+}
+@media (max-width: 820px) {
+  [data-studio] .shell {
+    width: 88%;
+    margin-left: 4%;
+  }
+  [data-studio] .shell h1 {
+    font-size: 38px;
+  }
+  [data-studio] .split article {
+    position: static;
+  }
+  [data-studio] .orbit {
+    width: 100%;
+  }
+}
+@media print {
+  :global(body):has([data-studio] .split article) :global(main) {
+    position: static !important;
+    overflow: visible !important;
+  }
+  :global(body):has([data-studio] .split article) :global(main) > :not(:global(#quote)) {
+    display: none !important;
+  }
+  :global(body):has([data-studio] .split article) :global(main) > :global(#quote) {
+    display: block !important;
+    position: static !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    height: auto !important;
+    transform: none !important;
+    background: white !important;
+  }
+}
+[data-studio][id] .shell h2 {
+  font-size: clamp(26px, 3vw, 42px);
+  margin: 12px 0;
+}
+[data-studio] .shell select {
+  display: inline-block;
+  height: 44px;
+  font-size: 15px;
+}
+@media print {
+  :global(body):has([data-studio] .split article)::before {
+    display: none !important;
+  }
+}
+[data-studio] .orbit > a img {
+  display: block;
+  height: auto;
+}
+[data-studio] .shell select {
+  appearance: none;
+  background: #0c0f26
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='M1 2l6 6 6-6' stroke='%23a3caff' stroke-width='2' fill='none'/%3E%3C/svg%3E")
+    right 12px center no-repeat;
+  padding-right: 34px;
+}
+[data-studio] > .space {
+  overflow-x: clip;
+}
+@media (max-width: 820px) {
+  [data-studio] .orbit > a {
+    transform: none;
+  }
+  [data-studio] .shell {
+    padding-bottom: 42px;
+  }
+}
+[data-studio] .stage > div:first-child {
+  position: relative;
+  z-index: 1;
+}

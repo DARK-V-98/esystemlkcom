@@ -2,12 +2,20 @@
 import { Navbar } from "@/components/home/Navbar";
 import s from "./studio.module.css";
 export default function Studio({
+  embedded,
   children,
   active,
 }: {
+  embedded?: boolean;
   children: React.ReactNode;
   active: string;
 }) {
+  if (embedded)
+    return (
+      <div className={s.space}>
+        <div className={s.shell}>{children}</div>
+      </div>
+    );
   return (
     <div className={s.space}>
       <Navbar />

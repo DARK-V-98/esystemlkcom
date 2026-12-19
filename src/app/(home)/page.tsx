@@ -1,5 +1,8 @@
 /* eslint-disable no-irregular-whitespace -- the wide spaces are part of the design */
 import { Logo } from "@/components/logo/Logo";
+import Playground from "../(site)/playground/client";
+import Portfolio from "../(site)/projects/client";
+import Quote from "../(site)/quote/client";
 import { HomeScripts } from "./scripts";
 
 // Markup of the ESYSTEMLK homepage. Behaviour lives in public/home/*.js, styles in public/home/*.css.
@@ -35,8 +38,8 @@ export default function HomePage() {
             <a href="#journey">Process</a>
             <a href="#systems">Systems</a>
             <a href="/pricing">Pricing</a>
-            <a href="/quote">Quote</a>
-            <a href="#work">Work</a>
+            <a href="#quote">Quote</a>
+            <a href="#portfolio">Work</a>
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
           </nav>
@@ -293,7 +296,7 @@ export default function HomePage() {
               Our Systems<span>.</span>
             </h2>
             <p>
-              <a href="/playground">Try the software playground ↗</a>
+              <a href="#playground">Try the software playground ↗</a>
             </p>
             <div className="filters">
               <input type="search" placeholder="Search systems" aria-label="Search systems" />
@@ -303,6 +306,9 @@ export default function HomePage() {
             </div>
             <div className="grid" id="results" aria-live="polite" />
           </div>
+        </section>
+        <section id="playground" aria-label="Software playground" data-studio="">
+          <Playground embedded />
         </section>
         <section id="work">
           <div className="wrap case-layout">
@@ -318,7 +324,7 @@ export default function HomePage() {
                   →
                 </button>
               </div>
-              <a href="/projects" className="visit">
+              <a href="#portfolio" className="visit">
                 Full portfolio ↗
               </a>
             </div>
@@ -335,6 +341,12 @@ export default function HomePage() {
               </a>
             </div>
           </div>
+        </section>
+        <section id="portfolio" aria-label="Project portfolio" data-studio="">
+          <Portfolio embedded />
+        </section>
+        <section id="quote" aria-label="Quotation builder" data-studio="">
+          <Quote embedded />
         </section>
         <section id="about">
           <div className="wrap">

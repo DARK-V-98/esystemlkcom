@@ -170,11 +170,11 @@ function Desk() {
     </>
   );
 }
-export default function Client() {
+export default function Client({ embedded = false }: { embedded?: boolean }) {
   const [session, reset] = useState(0);
   return (
-    <Studio active="playground">
-      <div className={s.split}>
+    <Studio embedded={embedded} active="playground">
+      <div data-stage="" className={s.split}>
         <div>
           <small>Software playground</small>
           <h1>Run the counter.</h1>
@@ -187,7 +187,7 @@ export default function Client() {
         </div>
         <div>
           <Desk key={session} />
-          <a className={s.primary} href="/quote">
+          <a className={s.primary} href={embedded ? "#quote" : "/quote"}>
             Plan your system ↗
           </a>
         </div>

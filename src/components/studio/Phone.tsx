@@ -67,9 +67,15 @@ function Recorder({ save }: { save: () => void }) {
       void start();
     }
     node.addEventListener("click", toggle);
+    const panel = node.closest("#portfolio");
+    function stop() {
+      if (rec.current?.state === "recording") rec.current.stop();
+    }
+    panel?.addEventListener("leave-preview", stop);
     return () => {
       active = false;
       node.removeEventListener("click", toggle);
+      panel?.removeEventListener("leave-preview", stop);
       window.clearTimeout(timer);
       if (rec.current?.state === "recording") rec.current.stop();
       stream?.getTracks().forEach((t) => t.stop());
