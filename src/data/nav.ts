@@ -1,10 +1,11 @@
 /** Main menu of every page except the homepage, which scrolls to its own sections. */
 export const NAV = [
   ["Services", "/#services"],
+  ["Playground", "/playground"],
   ["Process", "/#journey"],
   ["Systems", "/#systems"],
   ["Pricing", "/pricing"],
-  ["Work", "/#work"],
+  ["Work", "/projects"],
   ["About", "/#about"],
   ["Contact", "/#contact"],
 ];

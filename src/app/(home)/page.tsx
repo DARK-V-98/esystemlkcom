@@ -35,6 +35,7 @@ export default function HomePage() {
             <a href="#journey">Process</a>
             <a href="#systems">Systems</a>
             <a href="/pricing">Pricing</a>
+            <a href="/quote">Quote</a>
             <a href="#work">Work</a>
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
@@ -291,7 +292,9 @@ export default function HomePage() {
             <h2>
               Our Systems<span>.</span>
             </h2>
-            <p>Explore our desktop software, business platforms and web tools.</p>
+            <p>
+              <a href="/playground">Try the software playground ↗</a>
+            </p>
             <div className="filters">
               <input type="search" placeholder="Search systems" aria-label="Search systems" />
               <select aria-label="Category">

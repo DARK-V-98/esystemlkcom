@@ -1,11 +1,12 @@
 export const PROJECTS = [
   { name: "ESYSTEMLK",             url: "https://www.esystemlk.com" },
   { name: "SmartLabs",             url: "https://www.smartlabs.lk" },
+  { name: "SmartLabs IELTS", url: "https://ielts.smartlabs.lk" },
   { name: "BigCosta Constructions", url: "https://www.bigcosta.lk" },
   { name: "Josh Tours",            url: "https://www.joshtours.lk" },
   { name: "Aaryahardware",         url: "https://www.aaryahardware.lk" },
   { name: "FlyCargo Lanka",        url: "https://www.flycargolanka.lk" },
-  { name: "Needlyy",               url: "https://www.needlyy.lk" },
+  { name: "Needlyy",               url: "https://www.needlyy.com" },
   { name: "Tourism Export",        url: "https://tourismexport.com" },
   { name: "Oshadi Vidarshana",     url: "https://www.oshadividarshana.online" },
   { name: "Mega Sic Bopathum",     url: "https://megasicbopathum.com" },

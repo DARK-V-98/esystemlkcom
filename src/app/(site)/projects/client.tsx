@@ -1,48 +1,154 @@
 "use client";
-
-import { Navbar } from "@/components/home/Navbar";
-import { Footer } from "@/components/home/Sections";
-import { ProjectCard } from "@/components/home/Sections";
+import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
-import { FadeIn } from "@/components/home/Section";
+import Phone from "@/components/studio/Phone";
+import Studio from "@/components/studio/Studio";
+import s from "@/components/studio/studio.module.css";
 
-export default function ProjectsPage() {
+const reel = [
+  [
+    "SmartLabs",
+    "Education / Web",
+    "A student choosing between IELTS and PTE can explore classes, find mock tests and sign in to practise.",
+    "smartlabs",
+  ],
+  [
+    "SmartLabs IELTS",
+    "Exam practice / Web",
+    "A separate home for IELTS practice. Learners can compare plans, work through listening and reading tests and see their results.",
+    "ielts",
+  ],
+  [
+    "SmartLabs IELTS",
+    "Mobile / IELTS",
+    "Try a reading question, write a response or take a two-part mini mock test. Review your answers in My results.",
+    "",
+  ],
+  [
+    "SmartLabs PTE",
+    "Mobile / PTE",
+    "Try Listening to test your dictation accuracy, or open Speaking to record and replay a Read Aloud response.",
+    "",
+  ],
+  [
+    "Needlyy",
+    "Marketplace / Web",
+    "A customer can browse local professionals or post a job. Providers can list their services on the same platform.",
+    "needlyy",
+  ],
+  [
+    "FlyCargo Lanka",
+    "Logistics / Web",
+    "From checking the delivery fee to booking a courier and tracking a parcel, the whole journey starts on one screen.",
+    "flycargo",
+  ],
+  [
+    "Josh Tours",
+    "Travel / Web",
+    "Travellers can explore the fleet and request a quote for their trip.",
+    "josh",
+  ],
+];
+export default function Client() {
+  const [index, set] = useState(0),
+    [query, search] = useState("");
+  const touch = useRef(0);
+  useEffect(() => {
+    function key(e: KeyboardEvent) {
+      if (e.target instanceof HTMLInputElement || e.altKey) return;
+      if (["ArrowLeft", "ArrowRight"].includes(e.key))
+        set((i) => (i + reel.length + (e.key === "ArrowLeft" ? -1 : 1)) % reel.length);
+    }
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, []);
+  const [name, kind, copy, pic] = reel[index],
+    site = PROJECTS.find((p) => p.name === name);
+  const matches = PROJECTS.filter((p) => p.name.toLowerCase().includes(query.trim().toLowerCase()));
   return (
-    <div className="site-bg text-foreground min-h-screen">
-      <Navbar />
-      <main className="pt-36 pb-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-12">
-            <span className="inline-block px-3 py-1 rounded-full bg-secondary border border-neon/30 text-neon text-xs font-bold uppercase tracking-widest mb-4">
-              Our Work
-            </span>
-            <h1 className="font-display font-black text-4xl lg:text-5xl tracking-tight text-foreground">
-              A bit of our work
-            </h1>
-            <p className="mt-3 text-text-secondary max-w-xl">
-              Not everything — just some of the sites and systems we've put out there.
-            </p>
+    <Studio active="projects">
+      <section
+        aria-label="Selected projects"
+        onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
+        onTouchEnd={(e) => {
+          const dx = touch.current - e.changedTouches[0].clientX;
+          if (Math.abs(dx) > 65) set((index + reel.length + Math.sign(dx)) % reel.length);
+        }}
+      >
+        <div key={index} className={s.stage} aria-live="polite">
+          <div>
+            <small>
+              0{index + 1} / 0{reel.length} {kind}
+            </small>
+            <h1>{name}</h1>
+            <p>{copy}</p>
+            {pic && site ? (
+              <a className={s.primary} target="_blank" rel="noreferrer" href={site.url}>
+                Visit website <ArrowUpRight />
+              </a>
+            ) : (
+              <em>Live sample · resets on exit</em>
+            )}
           </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {PROJECTS.map((p) => (
-              <FadeIn key={p.url}>
-                <ProjectCard name={p.name} url={p.url} />
-              </FadeIn>
-            ))}
-          </div>
-
-          <div className="mt-14 text-center">
-            <a
-              href="/#contact"
-              className="btn-primary inline-flex items-center gap-2 rounded-xl px-7 py-3 font-semibold"
-            >
-              Start your project →
-            </a>
+          <div className={s.orbit}>
+            {pic ? (
+              <a
+                href={"/work/" + pic + ".jpg"}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={"Expand " + name}
+              >
+                <Image
+                  unoptimized
+                  priority
+                  width={1360}
+                  height={860}
+                  src={"/work/" + pic + ".jpg"}
+                  alt={name + " website preview"}
+                />
+              </a>
+            ) : (
+              <Phone app={kind.endsWith("PTE") ? "pte" : "ielts"} />
+            )}
           </div>
         </div>
-      </main>
-      <Footer />
-    </div>
+        <div className={s.controls}>
+          <button
+            aria-label="Previous project"
+            onClick={() => set((index + reel.length - 1) % reel.length)}
+          >
+            <ArrowLeft />
+          </button>
+          <div>
+            {reel.map(([n, k, , img], i) => (
+              <button key={k} aria-pressed={index === i} onClick={() => set(i)}>
+                {img ? n : k.split(" / ")[1] + " app"}
+              </button>
+            ))}
+          </div>
+          <button aria-label="Next project" onClick={() => set((index + 1) % reel.length)}>
+            <ArrowRight />
+          </button>
+        </div>
+      </section>
+      <section className={s.archive}>
+        <h2>Website archive</h2>
+        <input
+          placeholder="Find a project"
+          aria-label="Find a project"
+          value={query}
+          onChange={(e) => search(e.target.value)}
+        />
+        {matches.map((p) => (
+          <a key={p.url} href={p.url} target="_blank" rel="noreferrer">
+            {p.name}
+            <ArrowUpRight />
+          </a>
+        ))}
+        {!matches.length && <p>No matching projects</p>}
+      </section>
+    </Studio>
   );
 }

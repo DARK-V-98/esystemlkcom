@@ -20,14 +20,14 @@ const LD_PORTFOLIO = JSON.stringify({
 export const metadata = pageMeta({
   title: "Our Work — Projects by ESYSTEMLK | Sri Lanka Software Company",
   description:
-    "Browse websites, web apps and software systems built by ESYSTEMLK. Over 19 live projects for businesses across Sri Lanka — SmartLabs, BigCosta, Josh Tours, FlyCargo Lanka and more.",
+    "Browse websites, web apps and software systems built by ESYSTEMLK. Selected projects for businesses across Sri Lanka — SmartLabs, BigCosta, Josh Tours, FlyCargo Lanka and more.",
   keywords:
     "ESYSTEMLK portfolio, web development projects Sri Lanka, websites built Sri Lanka, software projects Sri Lanka, web design portfolio Colombo, best websites Sri Lanka, Sri Lanka developer portfolio",
   ogTitle: "Our Work — Projects by ESYSTEMLK",
   ogDescription:
-    "19 live websites and systems built for real Sri Lankan businesses. Browse our full portfolio.",
+    "Websites and systems built for real Sri Lankan businesses. Browse our full portfolio.",
   image: "https://www.esystemlk.com/og-image.png",
-  twitterDescription: "19 live websites and systems built for real Sri Lankan businesses.",
+  twitterDescription: "Websites and systems built for real Sri Lankan businesses.",
   url: "https://www.esystemlk.com/projects",
 });
 

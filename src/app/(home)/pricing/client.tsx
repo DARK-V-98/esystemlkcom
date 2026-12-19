@@ -175,11 +175,11 @@ export default function PricingPage() {
           </nav>
           <a
             className="btn talk"
-            href={whatsapp("Hi ESYSTEMLK, I would like to start a project.")}
+            href="/quote"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Start a project <ArrowUpRight aria-hidden />
+            Build a quote <ArrowUpRight aria-hidden />
           </a>
           <button
             id="menu"

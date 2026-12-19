@@ -1,0 +1,207 @@
+@font-face {
+  font-family: JakartaDemo;
+  src: url(/work/practice/400Regular.ttf);
+}
+@font-face {
+  font-family: JakartaDemo;
+  font-weight: 700;
+  src: url(/work/practice/700Bold.ttf);
+}
+@font-face {
+  font-family: JakartaDemo;
+  font-weight: 800;
+  src: url(/work/practice/800ExtraBold.ttf);
+}
+.device {
+  scroll-margin-top: 100px;
+  --accent: #a80c15;
+  --wash: #fdecec;
+  --bg: #f7f7f7;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: min(313px, 80vw);
+  height: clamp(450px, 65svh, 620px);
+  margin: auto;
+  border: 7px solid #090910;
+  border-radius: 38px;
+  background: var(--bg);
+  color: #101019;
+  color-scheme: light;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 2px #acabc0,
+    0 22px 60px #08071ccc;
+  font:
+    13px/1.5 JakartaDemo,
+    sans-serif;
+  letter-spacing: normal;
+}
+.device[data-app="pte"] {
+  --accent: #155cae;
+  --wash: #e0efff;
+  --bg: #f3f7fe;
+}
+.camera {
+  width: 10px;
+  height: 10px;
+  background: #090910;
+  margin: 7px auto;
+  border-radius: 50%;
+  flex: none;
+}
+.screen {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  flex: 1;
+  padding: 4px 13px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-wrap: anywhere;
+  animation: slide 0.2s ease-out;
+}
+.screen > * {
+  flex: none;
+}
+.head,
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.head strong {
+  font-size: 19px;
+  letter-spacing: -0.7px;
+}
+.device strong {
+  font-weight: 800;
+}
+.head b {
+  margin-left: auto;
+  color: var(--accent);
+  padding: 5px 8px;
+  border-radius: 15px;
+  background: var(--wash);
+  font-size: 10px;
+}
+.sub {
+  color: #565961;
+  margin-top: -10px;
+  font-size: 11px;
+}
+.device.device button,
+.device.device button:hover {
+  padding: 8px 4px;
+  font:
+    700 12px/1.4 JakartaDemo,
+    sans-serif;
+  letter-spacing: normal;
+  background: white;
+  border: 0;
+  color: #13151e;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px #1c27470c;
+  transition: background 0.16s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.device.device button:hover,
+.device.device button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--wash);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.device .tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.device .tiles button,
+.device .tiles button:hover {
+  font-size: 10px;
+  flex-direction: column;
+  padding: 12px 1px;
+}
+.device .card,
+.device.device button.card,
+.device.device button.progress {
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 18px;
+}
+.device.device button.progress {
+  background: var(--wash);
+  color: var(--accent);
+  gap: 5px;
+  font-size: 11px;
+}
+.device .progress b,
+.device .card strong {
+  font-size: 16px;
+}
+.device progress,
+.device audio {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.device audio {
+  height: 42px;
+}
+.device .card button {
+  background: var(--bg);
+  padding: 10px;
+}
+.device.device button.action,
+.device.device button.action:hover {
+  background: #11121a;
+  color: white;
+  padding: 12px;
+}
+.device.device textarea {
+  color: black;
+  background: var(--bg);
+  border: 1px solid #bcc5d2;
+  resize: vertical;
+  padding: 10px;
+  font:
+    16px/1.4 JakartaDemo,
+    sans-serif;
+}
+.bar {
+  background: white;
+  justify-content: space-around;
+  padding: 5px 6px 12px;
+}
+.device .bar button,
+.device .bar button:hover {
+  font-size: 10px;
+  flex: 1;
+  flex-direction: column;
+  box-shadow: none;
+  padding: 5px 0;
+  color: #595f6c;
+}
+.device .bar button[aria-current] {
+  color: var(--accent);
+  background: var(--wash);
+}
+@keyframes slide {
+  from {
+    opacity: 0.5;
+    transform: translateX(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen {
+    animation: none;
+  }
+}
