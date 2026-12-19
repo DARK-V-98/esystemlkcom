@@ -1,4 +1,4 @@
-// Bundles the MIRRA engine test with esbuild (already installed with Vite) and runs it.
+// Bundles the MIRRA engine test with esbuild and runs it.
 // Needs the Ed25519 key pair: MIRRA_TEST_PRIVATE_KEY_FILE and MIRRA_TEST_PUBLIC_KEY_FILE.
 import { build } from "esbuild";
 import { spawnSync } from "node:child_process";

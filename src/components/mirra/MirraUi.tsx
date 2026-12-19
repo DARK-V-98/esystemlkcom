@@ -31,9 +31,9 @@ export function MirraWordmark({ className = "" }: { className?: string }) {
 
 export function MirraShell({ children }: { children: ReactNode }) {
   return (
-    <div className="bg-background text-foreground min-h-screen flex flex-col">
+    <div className="site-bg text-foreground min-h-screen flex flex-col">
       <Navbar />
-      <main className="flex-1 pt-20">{children}</main>
+      <main className="flex-1 pt-28">{children}</main>
       <Footer />
     </div>
   );
@@ -55,17 +55,17 @@ export function MirraButton({ children, href, onClick, variant = "red", disabled
 }
 
 export const inputCls =
-  "w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#E10600] focus:ring-2 focus:ring-[#E10600]/15";
+  "w-full rounded-lg border border-border bg-card px-3.5 py-2.5 text-sm outline-none focus:border-[#E10600] focus:ring-2 focus:ring-[#E10600]/15";
 
 export const STATUS_LABEL: Record<string, { text: string; cls: string }> = {
-  awaiting_payment: { text: "Waiting for payment", cls: "bg-amber-100 text-amber-800" },
-  pending_review: { text: "Checking your slip", cls: "bg-blue-100 text-blue-800" },
-  paid: { text: "Paid", cls: "bg-green-100 text-green-800" },
-  rejected: { text: "Payment not confirmed", cls: "bg-red-100 text-red-800" },
+  awaiting_payment: { text: "Waiting for payment", cls: "bg-amber-500/15 text-amber-300" },
+  pending_review: { text: "Checking your slip", cls: "bg-blue-500/15 text-blue-300" },
+  paid: { text: "Paid", cls: "bg-green-500/15 text-green-300" },
+  rejected: { text: "Payment not confirmed", cls: "bg-red-500/15 text-red-300" },
 };
 
 export function StatusPill({ status }: { status: string }) {
-  const s = STATUS_LABEL[status] ?? { text: status, cls: "bg-gray-100 text-gray-700" };
+  const s = STATUS_LABEL[status] ?? { text: status, cls: "bg-white/10 text-white/80" };
   return <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${s.cls}`}>{s.text}</span>;
 }
 

@@ -11,6 +11,9 @@ node_modules
 dist
 dist-ssr
 .output
+.next
+next-env.d.ts
+*.tsbuildinfo
 .vinxi
 .tanstack/**
 .nitro

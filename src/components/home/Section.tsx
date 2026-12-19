@@ -15,7 +15,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={`relative overflow-x-clip py-20 lg:py-28 ${alt ? "bg-gradient-to-b from-[#f7f8fe] to-[#f4f6fd] border-y border-border/60" : "bg-background"} ${className}`}
+      className={`relative overflow-x-clip py-20 lg:py-28 ${alt ? "bg-gradient-to-b from-[#0d0c28] to-[#090a1f] border-y border-border/60" : ""} ${className}`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">{children}</div>
     </section>
@@ -50,7 +50,15 @@ export function SectionHeader({
   );
 }
 
-export function FadeIn({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
+export function FadeIn({
+  children,
+  delay = 0,
+  className = "",
+}: {
+  children: ReactNode;
+  delay?: number;
+  className?: string;
+}) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -64,7 +72,15 @@ export function FadeIn({ children, delay = 0, className = "" }: { children: Reac
   );
 }
 
-export function CountUp({ to, suffix = "+", duration = 1800 }: { to: number; suffix?: string; duration?: number }) {
+export function CountUp({
+  to,
+  suffix = "+",
+  duration = 1800,
+}: {
+  to: number;
+  suffix?: string;
+  duration?: number;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-50px" });
   // Server HTML carries the real number (crawlers, no-JS); only counters still off-screen get reset and animated.

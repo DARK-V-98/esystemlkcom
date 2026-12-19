@@ -54,3 +54,6 @@ export const MIRRA_SETUP_STEPS = [
 ];
 
 export const lkr = (n: number) => `Rs ${n.toLocaleString("en-LK")}`;
+
+export const MIRRA_DESCRIPTION =
+  "Mirror your Android phone to your PC over USB or Wi-Fi in up to 4K and 144 fps. Built for streamers: OBS output window, recording, key mapping. Free download, Premium keys from Rs 1,500.";

@@ -7,15 +7,15 @@ import { dirname, join } from "node:path";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://www.esystemlk.com";
 
-const STATIC = ["/", "/services", "/projects", "/tools", "/store", "/mirra", "/privacy-policy", "/terms", "/refund-policy"];
+const STATIC = ["/", "/services", "/projects", "/pricing", "/tools", "/store", "/mirra", "/privacy-policy", "/terms", "/refund-policy"];
 
 const services = [...readFileSync(join(root, "src/data/services.ts"), "utf8").matchAll(/slug: "([^"]+)"/g)].map(
   (m) => `/services/${m[1]}`,
 );
 
-const tools = readdirSync(join(root, "src/routes/tools"))
-  .filter((f) => f.endsWith(".tsx") && f !== "index.tsx")
-  .map((f) => `/tools/${f.replace(/\.tsx$/, "")}`);
+const tools = readdirSync(join(root, "src/app/(site)/tools"), { withFileTypes: true })
+  .filter((f) => f.isDirectory())
+  .map((f) => `/tools/${f.name}`);
 
 if (services.length === 0) throw new Error("sitemap: no services found in src/data/services.ts");
 

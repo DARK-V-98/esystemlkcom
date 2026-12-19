@@ -21,7 +21,7 @@ export type ServiceDetail = {
 export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
   websites: {
     seoTitle: "Website Development in Sri Lanka | ESYSTEMLK",
-    metaDescription: "Fast, mobile-first business websites built in Sri Lanka. SEO-ready, hosted and maintained for life at no extra cost. From Rs 35,000.",
+    metaDescription: "Fast, mobile-first business websites built in Sri Lanka. SEO-ready, with lifetime free maintenance. From Rs 35,000.",
     h1: "Business website development in Sri Lanka",
     intro: [
       "Your website is often the first thing a customer sees. We design and build fast, mobile-first websites that explain what you do clearly, build trust and turn visitors into calls, WhatsApp messages and enquiries.",

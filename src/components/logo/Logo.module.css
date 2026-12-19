@@ -1,0 +1,127 @@
+/* .logo.logo outranks the homepage's ".brand svg" rule. */
+.logo.logo {
+  flex: none;
+  width: 52px;
+  height: auto;
+  margin-right: 9px;
+  overflow: visible;
+}
+.logo > *,
+.logo path {
+  transition: translate 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+/* On load the pieces fly in and lock together. */
+.e {
+  animation: from-left 0.7s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
+}
+.e:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.e:nth-child(3) {
+  animation-delay: 0.2s;
+}
+.upper {
+  animation: from-top 0.7s 0.3s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
+}
+.lower {
+  animation: from-bottom 0.7s 0.4s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
+}
+.tail {
+  animation: fade 0.5s 0.8s backwards;
+}
+/* Then only the dot keeps moving: a small bounce every few seconds. */
+.dot {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation:
+    drop 0.7s 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) backwards,
+    bounce 5s 3s infinite;
+}
+@keyframes from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-420px);
+  }
+}
+@keyframes from-top {
+  from {
+    opacity: 0;
+    transform: translate(380px, -370px);
+  }
+}
+@keyframes from-bottom {
+  from {
+    opacity: 0;
+    transform: translate(350px, 370px);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-420px);
+  }
+}
+@keyframes bounce {
+  0%,
+  16%,
+  100% {
+    transform: none;
+  }
+  2% {
+    transform: scale(1.15, 0.8);
+  }
+  6% {
+    transform: translateY(-230px) scale(0.95, 1.06);
+  }
+  10% {
+    transform: scale(1.18, 0.78);
+  }
+  13% {
+    transform: translateY(-60px);
+  }
+}
+
+/* Pointing at the logo opens it up; letting go snaps it shut. */
+a:hover > .logo .e,
+a:focus-visible > .logo .e {
+  translate: -45px;
+}
+a:hover > .logo .e:nth-child(2),
+a:focus-visible > .logo .e:nth-child(2) {
+  translate: -85px;
+}
+a:hover > .logo .upper,
+a:focus-visible > .logo .upper {
+  translate: 45px -45px;
+}
+a:hover > .logo .lower,
+a:focus-visible > .logo .lower {
+  translate: 45px 45px;
+}
+a:hover > .logo .dot,
+a:focus-visible > .logo .dot {
+  translate: 70px;
+}
+
+@media (max-width: 640px) {
+  .logo.logo {
+    width: 38px;
+    margin-right: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo * {
+    animation: none;
+    transition: none;
+  }
+}
+/* The homepage's pause button. */
+:global(body.stopped) .logo * {
+  animation: none;
+}

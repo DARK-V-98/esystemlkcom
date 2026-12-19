@@ -90,7 +90,7 @@ export function ToolArticle({
           {data.useCases.map((u, i) => (
             <li
               key={i}
-              className="flex gap-2.5 text-text-secondary leading-relaxed bg-white border border-border rounded-xl p-4"
+              className="flex gap-2.5 text-text-secondary leading-relaxed bg-card border border-border rounded-xl p-4"
             >
               <span className="text-neon font-bold">→</span>
               <span>{u}</span>
@@ -119,7 +119,7 @@ export function ToolArticle({
         <SectionHeading icon={HelpCircle}>Frequently asked questions</SectionHeading>
         <dl className="space-y-4 max-w-3xl">
           {data.faq.map((f, i) => (
-            <div key={i} className="bg-white border border-border rounded-xl p-5">
+            <div key={i} className="bg-card border border-border rounded-xl p-5">
               <dt className="font-semibold text-foreground">{f.q}</dt>
               <dd className="mt-2 text-text-secondary leading-relaxed">{f.a}</dd>
             </div>

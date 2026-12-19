@@ -65,7 +65,7 @@ export function setMirraDb(db: MirraDb) {
 // and the import name is a variable so the production bundle doesn't include it).
 async function devDb(): Promise<MirraDb> {
   const name = "@electric-sql/pglite";
-  const { PGlite } = await import(/* @vite-ignore */ name);
+  const { PGlite } = await import(/* turbopackIgnore: true */ name);
   const pg = new PGlite(".mirra-dev-db");
   return { query: (t, p) => pg.query(t, p as any[]), exec: (t) => pg.exec(t) };
 }
