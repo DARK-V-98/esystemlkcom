@@ -8,4 +8,5 @@ export const NAV = [
   ["Work", "/projects"],
   ["About", "/#about"],
   ["Contact", "/#contact"],
+  ["Sign in", "/login"],
 ];

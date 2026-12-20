@@ -119,6 +119,14 @@ export default function Client({ embedded = false }: { embedded?: boolean }) {
               <p>{terms}</p>
               <p>www.esystemlk.com · +{WHATSAPP}</p>
               <div className={s.choices}>
+                <button
+                  onClick={() => {
+                    sessionStorage.setItem("es-brief", ref + "\n" + body);
+                    location.assign("/dashboard");
+                  }}
+                >
+                  Save to client hub
+                </button>
                 <button onClick={() => window.print()}>Print / Save PDF</button>
                 <a
                   className={s.primary}

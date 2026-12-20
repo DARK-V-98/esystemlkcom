@@ -1,0 +1,1 @@
+{"firestore":{"rules":"hub.rules"},"emulators":{"auth":{"port":9198},"firestore":{"port":8186},"ui":{"enabled":true,"port":4016},"singleProjectMode":true}}

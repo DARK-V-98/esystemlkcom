@@ -21,7 +21,7 @@ export function Navbar() {
         </a>
         <nav
           aria-label="Main"
-          className={`${open ? "flex" : "hidden"} absolute inset-x-[3%] top-[110%] flex-col gap-5 rounded-3xl border border-border bg-[#0c0d27fa] p-6 lg:static lg:flex lg:flex-row lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0`}
+          className={`${open ? "flex" : "hidden"} absolute inset-x-[3%] top-[110%] flex-col gap-5 rounded-3xl border border-border bg-[#0c0d27fa] p-6 lg:static lg:flex lg:flex-row lg:gap-3 xl:gap-6 lg:border-0 lg:bg-transparent lg:p-0`}
         >
           {NAV.map(([label, href]) => (
             <a

@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function verified(){return request.auth != null && request.auth.token.email_verified == true;}
+  function me(){return request.auth.uid;}
+  function admin(){return verified() && exists(/databases/$(database)/documents/hubAdmins/$(me()));}
+  function validText(v,n){return v is string && v.size()>0 && v.size()<=n;}
+  match /hubAdmins/{id}{allow get: if verified() && me()==id;}
+  match /hubUsers/{id}{
+   allow get: if verified() && (me()==id || admin());
+   allow list: if admin();
+   allow create,update: if verified() && me()==id && request.resource.data.keys().hasOnly(['email','name','company']) && request.resource.data.email==request.auth.token.email && validText(request.resource.data.name,80) && request.resource.data.company is string && request.resource.data.company.size()<=100;
+  }
+  match /hubWork/{id}{
+   function old(){return resource.data;}
+   function data(){return request.resource.data;}
+   function changed(fields){return data().diff(old()).affectedKeys().hasOnly(fields);}
+   function owner(){return verified() && old().owner==me();}
+   function invited(){return verified() && old().status=='Invited' && old().email==request.auth.token.email.lower();}
+   function basic(){return data().keys().hasOnly(['title','brief','email','owner','status','created']) && validText(data().title,100) && validText(data().brief,3500) && data().created==request.time;}
+   allow get: if admin() || owner() || invited();
+   allow list: if admin() || owner();
+   allow create: if verified() && basic() && (
+    (data().owner==me() && data().email==request.auth.token.email && data().status=='Submitted') ||
+    (admin() && ((data().owner=='' && data().status=='Invited' && validText(data().email,254)) ||
+     (data().status=='Active' && get(/databases/$(database)/documents/hubUsers/$(data().owner)).data.email==data().email))));
+   allow update: if verified() && (
+    (invited() && changed(['owner','status']) && data().owner==me() && data().status=='Active') ||
+    (owner() && old().status=='Offered' && changed(['status']) && data().status in ['Active','Revision']) ||
+    (admin() && old().status in ['Submitted','Revision'] && changed(['status','price','terms']) && data().status=='Offered' && validText(data().price,60) && validText(data().terms,1500)) ||
+    (admin() && old().status in ['Active','Complete'] && changed(['progress','update','status','milestones']) && data().progress is int && data().progress>=0 && data().progress<=100 && validText(data().update,1200) && data().status==(data().progress==100?'Complete':'Active')));
+   allow delete: if admin() && old().status=='Invited';
+  }
+ }
+}

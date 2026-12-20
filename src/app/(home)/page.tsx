@@ -42,6 +42,7 @@ export default function HomePage() {
             <a href="#portfolio">Work</a>
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
+            <a href="/login">Sign in</a>
           </nav>
           <select id="locale" aria-label="Language">
             <option value="en">EN</option>

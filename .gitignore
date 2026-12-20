@@ -38,3 +38,17 @@ next-env.d.ts
 .vercel/
 .mirra-dev-db/
 .env.mirra.local
+.env.local
+.firebase/
+*-debug.log
+
+# Credentials and local deployment settings
+.env
+.env.*
+*.env
+!.env.example
+*firebase-adminsdk*.json
+*service-account*.json
+serviceAccount*.json
+*.pem
+*.key
