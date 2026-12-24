@@ -8,8 +8,8 @@ export default function TermsPage() {
     <PolicyLayout title="Terms & Conditions" lastUpdated="December 19, 2026">
       <PolicySection title="Welcome">
         <p>
-          Welcome to ESYSTEMLK. These Terms and Conditions govern your use of our website (
-          <strong>www.esystemlk.com</strong>) and the purchase of our services, including website
+          These terms apply when you use our website (
+          <strong>www.esystemlk.com</strong>) or purchase our services, including website
           development, web applications, software systems, logo design, branding, hosting and
           maintenance. By accessing our website or placing an order, you agree to comply with these
           terms. Please read them carefully before proceeding with any transaction.

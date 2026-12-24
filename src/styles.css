@@ -464,3 +464,21 @@
   color: transparent;
   animation: shimmer 6s linear infinite;
 }
+
+html:is([data-quality="off"], [data-quality="eco"]) {
+  scroll-behavior: auto;
+}
+html:is([data-quality="off"], [data-quality="eco"]) *,
+html:is([data-quality="off"], [data-quality="eco"]) *::before,
+html:is([data-quality="off"], [data-quality="eco"]) *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+}
+:focus-visible {
+  outline: 2px solid #a290ff;
+  outline-offset: 4px;
+}
+
+html {scroll-padding-top:72px}
+@media (prefers-reduced-motion: reduce) {html {scroll-behavior:auto}}

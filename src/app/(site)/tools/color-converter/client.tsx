@@ -50,7 +50,7 @@ export default function ColorConverterPage() {
   return (
     <ToolLayout
       title="Color Converter"
-      description="Convert colors between HEX, RGB and HSL, and pick a color visually. Runs in your browser."
+      description="Pick a colour and copy its HEX, RGB or HSL value."
       article={<ToolArticle title="Color Converter" data={TOOL_ARTICLES["color-converter"]} />}
     >
       <div className="space-y-6">

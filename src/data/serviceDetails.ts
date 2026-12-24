@@ -24,8 +24,8 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     metaDescription: "Fast, mobile-first business websites built in Sri Lanka. SEO-ready, with lifetime free maintenance. From Rs 35,000.",
     h1: "Business website development in Sri Lanka",
     intro: [
-      "Your website is often the first thing a customer sees. We design and build fast, mobile-first websites that explain what you do clearly, build trust and turn visitors into calls, WhatsApp messages and enquiries.",
-      "Every site is built to load quickly, look right on every phone and be ready for Google from day one — and every package includes lifetime free maintenance, so you're never left with a site nobody looks after.",
+      "When someone finds your business on their phone, what do they need first? For a clinic it might be opening hours. For a builder it might be photos of recent work.",
+      "We put those answers up front, with a clear way to call, send a WhatsApp message or ask for a quote. Every package includes lifetime free maintenance.",
     ],
     includes: [
       { title: "Custom design", desc: "A layout designed around your brand and your customers, not a stock template." },
@@ -50,8 +50,8 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     metaDescription: "Online stores with payment gateways, product and order management, built in Sri Lanka. Lifetime free maintenance. From Rs 80,000.",
     h1: "E-commerce website development in Sri Lanka",
     intro: [
-      "Sell online with a store that's simple for customers and simple for you to run. We build e-commerce websites with online payments, product and stock management and order tracking in one place.",
-      "We integrate local payment gateways such as PayHere, set up your products and make sure checkout works smoothly on mobile — where most of your customers will buy.",
+      "A shopper wants to know whether the size they need is in stock, what delivery costs and how to pay. Your staff need to know which orders to pack next.",
+      "We build both sides of the shop, from the mobile checkout and PayHere payments to the screen where you manage stock and track orders.",
     ],
     includes: [
       { title: "Online store", desc: "Product pages, categories, search and a smooth mobile checkout." },
@@ -76,8 +76,8 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     metaDescription: "Custom web apps, portals and dashboards built in Sri Lanka with React and Node.js. User accounts, admin panels, real-time features. From Rs 120,000.",
     h1: "Custom web application development in Sri Lanka",
     intro: [
-      "When an off-the-shelf tool doesn't fit how your business works, we build one that does. Booking systems, client portals, internal tools and dashboards — designed around your real workflow.",
-      "We build with modern, proven technology such as React, Next.js and Node.js, so your app is fast, secure and easy to extend as your business grows.",
+      "A booking can start on a customer’s phone and end up on a receptionist’s calendar. Nobody should have to type it in twice.",
+      "We build booking tools, client portals and dashboards that share information with the systems you already use.",
     ],
     includes: [
       { title: "Custom web application", desc: "Built around your process instead of forcing you into someone else's." },
@@ -102,8 +102,8 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     metaDescription: "Custom business software and management systems built in Sri Lanka. Multi-user access, integrations and analytics, maintained for life. From Rs 260,000.",
     h1: "Custom software development in Sri Lanka",
     intro: [
-      "If your team runs the business on spreadsheets, paper and a handful of disconnected apps, a custom system can bring it all together. We build software that manages your operations, people and data in one place.",
-      "We start by understanding how your business actually works, then design a system around it — with the right access for every user, integrations with the tools you already use and reports that help you decide faster.",
+      "Show us what happens between taking an order and sending an invoice. The places where your team stops to copy figures or chase an approval are often the best places to start.",
+      "We build software around those steps. You decide who can see each record, who can change it and which figures belong in your reports.",
     ],
     includes: [
       { title: "Full system development", desc: "From planning and design to development, testing and launch." },
@@ -128,8 +128,8 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     metaDescription: "Mobile apps for customers and staff, built in Sri Lanka and connected to the same dashboard as your website and systems.",
     h1: "Mobile app development in Sri Lanka",
     intro: [
-      "Put your business in your customers' pockets. We build mobile apps for customers and staff that connect to the same data and dashboard as your website and business systems.",
-      "Whether it's ordering, bookings, a loyalty programme or a tool for your field team, we design apps that are simple to use and easy to keep up to date.",
+      "A driver can mark a delivery complete from the road. A customer can move an appointment without calling your front desk.",
+      "We build Android and iPhone apps that share data with your website and staff dashboard, so the office sees those changes too.",
     ],
     includes: [
       { title: "Customer apps", desc: "Ordering, bookings, accounts and notifications for your customers." },
@@ -153,8 +153,8 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     metaDescription: "EBOT WhatsApp automation: instant auto-replies, QR linking, a business dashboard, scheduling and analytics. Built by ESYSTEMLK in Sri Lanka.",
     h1: "WhatsApp automation for businesses in Sri Lanka",
     intro: [
-      "Your customers already message you on WhatsApp. EBOT, our WhatsApp automation system, answers them instantly — day or night — and hands the conversation to your team when a person is needed.",
-      "Link your number with a quick QR scan, set up replies and broadcasts from a simple dashboard and see every chat, lead and order in one place.",
+      "Which questions keep turning up in your WhatsApp inbox? EBOT can answer routine ones about opening times, prices and orders while your team handles the conversations that need a person.",
+      "Scan a QR code to connect your number. You can then edit replies, organise broadcasts and follow up on orders from one dashboard.",
     ],
     includes: [
       { title: "Instant auto-replies", desc: "Answer common questions in seconds, 24 hours a day." },
@@ -178,8 +178,8 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     metaDescription: "Logo design, brand identity and UI/UX design in Sri Lanka. Logo packages from Rs 5,000, full branding suites and app and website design.",
     h1: "Logo design, branding & UI/UX design in Sri Lanka",
     intro: [
-      "A strong brand makes a small business look established and a new product look trustworthy. We design logos, brand identities and the interfaces of websites and apps.",
-      "From a quick starter logo to a complete branding suite with guidelines, templates and social media kits, we give you files you can use everywhere.",
+      "Your logo might appear on a shop sign, a receipt and a tiny profile picture. We design for the places your customers will actually see it.",
+      "If you need more than a logo, we can also design your website or app interface, prepare social templates and write a guide to your colours and type.",
     ],
     includes: [
       { title: "Logo concepts", desc: "From one simple concept to five fully explored options." },
@@ -204,8 +204,8 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     metaDescription: "Domain, SSL and fast hosting set up for you, with lifetime free maintenance, uptime monitoring and backups. Based in Sri Lanka.",
     h1: "Web hosting & website maintenance in Sri Lanka",
     intro: [
-      "A website isn't finished when it launches. It needs secure hosting, updates, backups and someone to call when something goes wrong. That's what we provide — and maintenance is free for life on every package.",
-      "We handle your domain registration, SSL certificate and hosting end to end, monitor uptime and keep everything patched. Your hosting and domain stay yours and can be transferred any time.",
+      "We set up your domain, hosting and SSL certificate, then look after backups, updates and uptime monitoring.",
+      "You keep control of your domain and hosting and can transfer them at any time. Every package includes free lifetime maintenance.",
     ],
     includes: [
       { title: "Domain registration", desc: "We register and manage your domain for you." },
@@ -229,8 +229,8 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     metaDescription: "SEO and analytics in Sri Lanka: keyword research, on-page SEO, speed optimisation and Google Analytics setup to help customers find you.",
     h1: "SEO & analytics services in Sri Lanka",
     intro: [
-      "A great website only helps if people can find it. We improve how your site appears on Google with keyword research, on-page SEO and speed optimisation — then set up analytics so you can see what's working.",
-      "We focus on the searches your customers actually make, and we explain results in plain language rather than jargon.",
+      "Which searches bring people to your site? Which pages lead to calls or enquiries? We set up analytics so you can follow both.",
+      "We review search terms, page titles, content and loading times. Then we show you what changed and which pages could use more work.",
     ],
     includes: [
       { title: "Keyword research", desc: "Find the searches your customers make before they buy." },

@@ -7,7 +7,7 @@
   src: url(/home/fonts/space-grotesk.woff2);
 }
 .hub {
-  --blue: #1451db;
+  --blue: #5031b5;
   --ink: #0c1932;
   --rule: #d4dce7;
   --muted: #516079;
@@ -133,7 +133,7 @@
   background:
     radial-gradient(1.3px 1.3px at 25% 70%, #b6ceffbd, transparent) 0 0/73px 87px,
     radial-gradient(1.1px 1.1px at 68% 27%, white, transparent) 0 0/163px 135px,
-    radial-gradient(ellipse at 35% 45%, #133977, #03132d 70%);
+    radial-gradient(ellipse at 35% 45%, #302170, #060716 70%);
   color: white;
 }
 .sky {
@@ -149,10 +149,10 @@
   width: min(85%, 70svh);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 25% 22%, #3a93ff, #123fc2 37%, #081c51 71%, #030a20);
+  background: radial-gradient(circle at 25% 22%, #b8adff, #673be0 37%, #211451 71%, #060716);
   box-shadow:
     inset 3px 6px 10px #92dcff,
-    0 0 60px #175def75;
+    0 0 60px #7955ff75;
 }
 .map canvas {
   width: 100%;

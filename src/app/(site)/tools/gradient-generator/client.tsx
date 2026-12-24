@@ -29,7 +29,7 @@ export default function GradientGeneratorPage() {
   return (
     <ToolLayout
       title="CSS Gradient Generator"
-      description="Design a linear gradient visually and copy the ready-to-use CSS. Runs in your browser."
+      description="Adjust the colours and angle, then copy the CSS for your gradient."
       article={
         <ToolArticle title="CSS Gradient Generator" data={TOOL_ARTICLES["gradient-generator"]} />
       }

@@ -197,7 +197,7 @@ export default function PricingPage() {
       <main className="wrap">
         <div className={css.intro}>
           <h1>
-            Honest prices. <em>No surprises.</em>
+            What will <em>it cost?</em>
           </h1>
           <p>
             Starting prices for design and development only. Hosting, domains and enhanced security{" "}

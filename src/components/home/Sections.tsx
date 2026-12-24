@@ -87,12 +87,12 @@ export function ProjectCard({ name, url }: { name: string; url: string }) {
 
 /* ============ Process (scroll-driven timeline) ============ */
 const STEPS = [
-  { n: "01", t: "Discovery call", d: "Talk through your goals — free, no obligation." },
-  { n: "02", t: "Plan & proposal", d: "A clear plan, timeline and exact cost." },
-  { n: "03", t: "Design", d: "Mockups refined until it feels right." },
-  { n: "04", t: "Development", d: "Clean code with regular progress updates." },
-  { n: "05", t: "Testing", d: "Checked on real devices before launch." },
-  { n: "06", t: "Launch & care", d: "Go live — with free maintenance for life." },
+  { n: "01", t: "Discovery call", d: "Tell us what takes up too much of your day." },
+  { n: "02", t: "Plan & proposal", d: "We’ll put the work, dates and price in writing." },
+  { n: "03", t: "Design", d: "Review the screens and tell us what you’d change." },
+  { n: "04", t: "Development", d: "Try the features as we build them." },
+  { n: "05", t: "Testing", d: "We check the tasks your team will do every day." },
+  { n: "06", t: "Launch & care", d: "We’ll help you go live and maintain the software for life." },
 ];
 
 export function Process() {
@@ -271,8 +271,7 @@ export function Footer() {
               <span className="ml-1 inline-block w-2 h-2 rounded-full align-middle mb-1 bg-gradient-to-br from-[#aca1ff] to-[#a78bfa]" />
             </a>
             <p className="mt-4 text-white/60 text-sm leading-relaxed max-w-xs">
-              Websites, web apps and software for growing businesses — maintained for life. Based in
-              Sri Lanka, serving clients worldwide.
+              We build and maintain websites, apps and business software from Sri Lanka for clients around the world.
             </p>
             <div className="flex gap-3 mt-6">
               {[

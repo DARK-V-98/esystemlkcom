@@ -93,7 +93,7 @@ export default function MirraPage() {
               <MirraWordmark className="text-3xl" />
             </div>
             <h1 className="mt-6 font-display text-4xl font-black leading-tight sm:text-5xl">
-              Your phone on your PC.
+              See your Android screen on your PC.
               <br />
               <span style={{ color: MIRRA_RED }}>Stream-ready.</span>
             </h1>
@@ -187,7 +187,7 @@ export default function MirraPage() {
       <section id="pricing" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8">
         <h2 className="text-center font-display text-3xl font-black">Premium keys</h2>
         <p className="mt-2 text-center text-muted-foreground">
-          Pay by card (PayHere) or bank transfer. One key unlocks MIRRA Premium on your PC.
+          Choose a licence for your PC, then pay by card through PayHere or by bank transfer.
         </p>
         <div className="mx-auto mt-10 grid max-w-5xl gap-6 md:grid-cols-3">
           {MIRRA_PLANS.map((p) => (

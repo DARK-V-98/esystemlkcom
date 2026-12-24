@@ -60,7 +60,7 @@ export default function LoremIpsumPage() {
   return (
     <ToolLayout
       title="Lorem Ipsum Generator"
-      description="Generate placeholder text by paragraphs, sentences or words for your designs and mockups."
+      description="Fill a draft layout with a few words or several paragraphs of sample text."
       article={<ToolArticle title="Lorem Ipsum Generator" data={TOOL_ARTICLES["lorem-ipsum"]} />}
     >
       <div className="space-y-6">

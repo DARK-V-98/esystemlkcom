@@ -38,7 +38,7 @@ export default function SlugGeneratorPage() {
   return (
     <ToolLayout
       title="URL Slug Generator"
-      description="Turn any title into a clean, SEO-friendly URL slug. Handles accents and special characters."
+      description="Turn a page title into the part of a URL that follows the last slash."
       article={<ToolArticle title="URL Slug Generator" data={TOOL_ARTICLES["slug-generator"]} />}
     >
       <div className="space-y-6">

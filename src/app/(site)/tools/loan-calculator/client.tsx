@@ -28,7 +28,7 @@ export default function LoanCalculatorPage() {
   return (
     <ToolLayout
       title="Loan / EMI Calculator"
-      description="Calculate your monthly repayment (EMI), total interest and total cost of a loan."
+      description="Compare monthly payments, interest and the total cost of borrowing."
       article={
         <ToolArticle title="Loan / EMI Calculator" data={TOOL_ARTICLES["loan-calculator"]} />
       }

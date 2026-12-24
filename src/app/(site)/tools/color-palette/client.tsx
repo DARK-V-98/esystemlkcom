@@ -68,7 +68,7 @@ export default function ColorPalettePage() {
   return (
     <ToolLayout
       title="Color Palette Generator"
-      description="Generate a harmonious palette from a base color and copy the HEX codes. Runs in your browser."
+      description="Choose a starting colour and explore matching shades."
       article={
         <ToolArticle title="Color Palette Generator" data={TOOL_ARTICLES["color-palette"]} />
       }

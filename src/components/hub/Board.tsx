@@ -477,14 +477,14 @@ export default function Board({
               {!admin && job.status === "Offered" && (
                 <div className={s.row}>
                   <button disabled={busy} onClick={() => patch({ status: "Revision" })}>
-                    Request revision
+                    Ask for a change
                   </button>
                   <button
                     disabled={busy}
                     className={s.primary}
                     onClick={() => patch({ status: "Active" })}
                   >
-                    Accept & start project
+                    Accept and start the project
                   </button>
                 </div>
               )}
@@ -533,7 +533,7 @@ export default function Board({
                   }}
                 >
                   <label>
-                    Final amount and currency
+                    Agreed price and currency
                     <input
                       name="price"
                       required

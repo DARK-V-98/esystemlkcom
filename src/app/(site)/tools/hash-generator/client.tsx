@@ -58,7 +58,7 @@ export default function HashGeneratorPage() {
   return (
     <ToolLayout
       title="Hash Generator"
-      description="Generate SHA-256, SHA-512, SHA-384 and SHA-1 hashes from text or any file."
+      description="Calculate a SHA-256 or SHA-512 checksum for a file or text."
       article={<ToolArticle title="Hash Generator" data={TOOL_ARTICLES["hash-generator"]} />}
     >
       <div className="space-y-6">

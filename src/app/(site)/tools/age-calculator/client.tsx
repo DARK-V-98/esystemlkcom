@@ -41,7 +41,7 @@ export default function AgeCalculatorPage() {
   return (
     <ToolLayout
       title="Age Calculator"
-      description="Calculate exact age in years, months and days — plus total days lived."
+      description="Find the years, months and days since a date of birth."
       article={<ToolArticle title="Age Calculator" data={TOOL_ARTICLES["age-calculator"]} />}
     >
       <div className="space-y-6">

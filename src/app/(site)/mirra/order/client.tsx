@@ -82,7 +82,7 @@ export default function OrderPage({ id, t }: { id: string; t: string }) {
               {lkr(order.amount)} · {order.email}
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
-              Bookmark this page — it's how you get back to your order.
+              Bookmark this page so you can check your payment and find your licence key later.
             </p>
 
             <div className="mt-8">

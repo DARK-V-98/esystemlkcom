@@ -47,9 +47,9 @@ export const MIRRA_PREMIUM_FEATURES = [
 ];
 
 export const MIRRA_SETUP_STEPS = [
-  { title: "Install MIRRA", body: "Download the installer and run it. Everything MIRRA needs is included — nothing else to install." },
+  { title: "Install MIRRA", body: "Run the downloaded installer. It includes everything you need." },
   { title: "Turn on USB debugging", body: "On the phone: Settings → About phone → tap Build number 7 times. Then Developer options → USB debugging → On." },
-  { title: "Plug in and allow", body: "Connect the phone by USB and tap Allow on the phone. MIRRA shows it straight away." },
+  { title: "Plug in and allow", body: "Connect your phone by USB and tap Allow when prompted. Its screen will appear in MIRRA." },
   { title: "Go wireless (optional)", body: "Click Switch to Wi-Fi in MIRRA's Devices page, then unplug. PC and phone must be on the same Wi-Fi." },
 ];
 

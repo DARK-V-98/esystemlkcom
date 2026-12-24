@@ -66,7 +66,7 @@ export default function CaseConverterPage() {
   return (
     <ToolLayout
       title="Case Converter"
-      description="Convert text between UPPERCASE, lowercase, Title Case, camelCase, snake_case and more."
+      description="Change capitalisation or turn a phrase into a variable name."
       article={<ToolArticle title="Case Converter" data={TOOL_ARTICLES["case-converter"]} />}
     >
       <div className="space-y-6">

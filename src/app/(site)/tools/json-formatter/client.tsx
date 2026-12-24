@@ -34,7 +34,7 @@ export default function JsonFormatterPage() {
   return (
     <ToolLayout
       title="JSON Formatter / Validator"
-      description="Beautify, minify and validate JSON. Everything runs in your browser — nothing is uploaded."
+      description="Check JSON for mistakes, indent it for reading or fit it on one line."
       article={
         <ToolArticle title="JSON Formatter / Validator" data={TOOL_ARTICLES["json-formatter"]} />
       }

@@ -48,7 +48,7 @@ export default function StorePage() {
               <Package className="w-3.5 h-3.5" /> ESYSTEMLK Store
             </span>
             <h1 className="font-display font-black text-4xl lg:text-5xl tracking-tight text-foreground">
-              Software, apps &{" "}
+              Software, apps and{" "}
               <span
                 style={{
                   background: "linear-gradient(90deg,#7138e6,#aca1ff)",
@@ -57,12 +57,11 @@ export default function StorePage() {
                   backgroundClip: "text",
                 }}
               >
-                ready-to-ship code
+                source code
               </span>
             </h1>
             <p className="mt-4 text-text-secondary max-w-2xl mx-auto">
-              Everything we build, in one place. Download the free version, upgrade to premium when
-              you need more — or grab a template and build on top of it.
+              Try a free download, compare the paid features or pick a template for your next project.
             </p>
           </div>
 
@@ -109,7 +108,7 @@ export default function StorePage() {
           {/* ── Footer CTA ── */}
           <div className="mt-20 card-neon rounded-2xl p-8 lg:p-10 text-center">
             <h2 className="font-display font-black text-2xl lg:text-3xl">
-              Need something built for you?
+              Need a feature you can’t find here?
             </h2>
             <p className="mt-3 text-text-secondary max-w-xl mx-auto">
               We build custom software, web apps and websites — with lifetime free maintenance on

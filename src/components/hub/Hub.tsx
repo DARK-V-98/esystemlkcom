@@ -47,7 +47,7 @@ function Login({ service, user }: { service: Service; user: User | null }) {
       const code = (e as { code?: string }).code;
       tell(
         code === "auth/email-already-in-use"
-          ? "Try signing in or reset your password."
+          ? "Already have an account? Sign in or reset your password."
           : code === "auth/invalid-credential"
             ? "Check your email and password."
             : code === "auth/too-many-requests"
@@ -103,7 +103,7 @@ function Login({ service, user }: { service: Service; user: User | null }) {
           </>
         ) : (
           <>
-            <h2>{reset ? "Reset password" : signup ? "Create account" : "Client sign in"}</h2>
+            <h2>{reset ? "Reset password" : signup ? "Create account" : "Sign in to your client account"}</h2>
             <p>
               {location.search.includes("invite=")
                 ? "Use the email address on your invitation."
@@ -256,7 +256,7 @@ export default function Hub({ route }: { route: string }) {
       </div>
       {failed ? (
         <p>
-          Account services are not configured yet. <a href="/#contact">Contact ESYSTEMLK</a>
+          Sign-in isn’t available here yet. <a href="/#contact">Contact ESYSTEMLK</a>
         </p>
       ) : !session ? (
         <p>Connecting…</p>

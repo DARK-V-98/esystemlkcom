@@ -1,6 +1,9 @@
-@font-face{font-family:Sinhala;src:url(fonts/NotoSansSinhala.ttf)}
-@font-face{font-family:Tamil;src:url(fonts/NotoSansTamil.ttf)}
-:root{--face:DM,Sinhala,Tamil,sans-serif}
+@font-face{font-family:Sinhala;font-display:swap;unicode-range:U+0D80-0DFF;src:url(fonts/NotoSansSinhala.ttf)}
+@font-face{font-family:Tamil;font-display:swap;unicode-range:U+0B80-0BFF;src:url(fonts/NotoSansTamil.ttf)}
+:root{--face:DM,sans-serif}
+html[lang=si]{--face:DM,Sinhala,sans-serif}
+html[lang=ta]{--face:DM,Tamil,sans-serif}
+#locale{font-family:system-ui,sans-serif}
 body{font-family:var(--face)}
 header .wrap{width:min(94%,1380px);gap:12px}
 header nav{gap:clamp(13px,1.6vw,28px)}

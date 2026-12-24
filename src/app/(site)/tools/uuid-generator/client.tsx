@@ -40,7 +40,7 @@ export default function UuidGeneratorPage() {
   return (
     <ToolLayout
       title="UUID Generator"
-      description="Generate secure random version 4 UUIDs — one or many at a time. Runs in your browser."
+      description="Create one random UUID v4 or a whole batch."
       article={<ToolArticle title="UUID Generator" data={TOOL_ARTICLES["uuid-generator"]} />}
     >
       <div className="space-y-6">

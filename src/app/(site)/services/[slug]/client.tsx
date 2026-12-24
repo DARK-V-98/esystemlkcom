@@ -141,7 +141,7 @@ export default function ServicePage({ slug }: { slug: string }) {
             badge="What's included"
             title={
               <>
-                Everything you need, <span className="gradient-hero-text">done properly</span>
+                What’s <span className="gradient-hero-text">included</span>
               </>
             }
           />
@@ -207,7 +207,7 @@ export default function ServicePage({ slug }: { slug: string }) {
             badge="Related services"
             title={
               <>
-                Often combined <span className="gradient-hero-text">with this</span>
+                Related <span className="gradient-hero-text">services</span>
               </>
             }
           />

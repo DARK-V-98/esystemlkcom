@@ -49,7 +49,7 @@ export default function PdfWatermarkPage() {
       setResultBytes(out);
       setDone(true);
     } catch (e) {
-      alert("Failed to process PDF. Make sure the file is not password-protected.");
+      alert("We couldn’t add the watermark. Check that the PDF opens without a password and try a shorter label.");
     }
     setLoading(false);
   };
@@ -66,7 +66,7 @@ export default function PdfWatermarkPage() {
   return (
     <ToolLayout
       title="PDF Watermark"
-      description="Add a custom text watermark to every page of your PDF. Runs in your browser — nothing is uploaded."
+      description="Put your name or a short notice on the pages of a PDF."
       article={<ToolArticle title="PDF Watermark" data={TOOL_ARTICLES["pdf-watermark"]} />}
     >
       <div className="space-y-6">

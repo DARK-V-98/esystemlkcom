@@ -314,7 +314,7 @@ main{overflow:clip}
  .cinema #results .card h3{margin-top:3px}
 }
 
-@font-face{font-family:Grotesk;src:url(fonts/space-grotesk.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:Grotesk;src:url(fonts/space-grotesk.woff2) format('woff2');font-weight:300 700;font-display:optional}
 @font-face{font-family:DM;src:url(fonts/dm-sans.woff2) format('woff2');font-weight:100 1000;font-display:swap}
 @font-face{font-family:Hand;src:url(fonts/caveat.woff2) format('woff2');font-weight:400 700;font-display:swap}
 body{font-family:DM,Arial,sans-serif}
@@ -403,7 +403,7 @@ body:has(#marketing.front) #thread{mask-image:radial-gradient(ellipse at center,
 /* ESYSTEMLK glass icon sheet: three columns, three rows. */
 .pack,.card i.pack,.card:hover i.pack{
  display:inline-block;flex:none;width:66px;height:auto;aspect-ratio:1;
- background:transparent url(esystemlk-icons.png) var(--ix,0) var(--iy,0)/300% 300% no-repeat;
+ background:transparent url(esystemlk-icons.webp) var(--ix,0) var(--iy,0)/300% 300% no-repeat;
  border:0;border-radius:0;box-shadow:none;vertical-align:middle
 }
 .android,.business,.tools{--ix:50%}

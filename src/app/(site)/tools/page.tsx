@@ -19,12 +19,12 @@ const LD_TOOLS = JSON.stringify({
 export const metadata = pageMeta({
   title: "Free Online Tools — ESYSTEMLK | Image, PDF & Security Tools",
   description:
-    "Free browser-based tools by ESYSTEMLK: crop images, compress images, add PDF watermarks, encrypt files, generate QR codes, passwords and more. No upload, 100% private.",
+    "Free browser-based tools by ESYSTEMLK: crop images, compress images, add PDF watermarks, encrypt files, generate QR codes, passwords and more. Files stay in your browser.",
   keywords:
     "free online tools, image cropper online, image compressor, PDF watermark, file encryptor, QR code generator, password generator, base64 encoder, word counter, hash generator, free tools Sri Lanka",
   ogTitle: "Free Online Tools — ESYSTEMLK",
   ogDescription:
-    "Free browser-based tools for images, PDFs, security & productivity. No signup, no upload limits, 100% private.",
+    "Free browser-based tools for images, PDFs, security & productivity. No account needed.",
   url: "https://www.esystemlk.com/tools",
 });
 

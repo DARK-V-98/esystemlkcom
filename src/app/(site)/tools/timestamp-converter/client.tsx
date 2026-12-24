@@ -43,7 +43,7 @@ export default function TimestampConverterPage() {
   return (
     <ToolLayout
       title="Unix Timestamp Converter"
-      description="Convert Unix timestamps to readable dates and back. Seconds or milliseconds, UTC and local time."
+      description="Convert a date to Unix time or read a timestamp in seconds or milliseconds."
       article={
         <ToolArticle title="Unix Timestamp Converter" data={TOOL_ARTICLES["timestamp-converter"]} />
       }

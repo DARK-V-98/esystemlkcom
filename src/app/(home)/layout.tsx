@@ -24,8 +24,16 @@ export default function HomeLayout({ children }: { children: ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <MotionChoice />
+        <link
+          rel="preload"
+          href="/home/fonts/space-grotesk.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <link rel="stylesheet" href="/home/style.css" />
         <link rel="stylesheet" href="/home/experience.css" />
+        <link rel="stylesheet" href="/home/refine.css" />
       </head>
       <body>
         {children}

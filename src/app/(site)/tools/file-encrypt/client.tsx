@@ -89,7 +89,7 @@ export default function FileEncryptPage() {
   return (
     <ToolLayout
       title="File Encrypt / Decrypt"
-      description="AES-256-GCM encryption — the same standard used by banks. Your file never leaves your device."
+      description="Choose a file and a password to encrypt or decrypt it here in your browser using AES-256-GCM."
       article={<ToolArticle title="File Encrypt / Decrypt" data={TOOL_ARTICLES["file-encrypt"]} />}
     >
       <div className="space-y-6">

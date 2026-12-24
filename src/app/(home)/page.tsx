@@ -1,14 +1,23 @@
 /* eslint-disable no-irregular-whitespace -- the wide spaces are part of the design */
 import { Logo } from "@/components/logo/Logo";
-import Playground from "../(site)/playground/client";
-import Portfolio from "../(site)/projects/client";
-import Quote from "../(site)/quote/client";
+import { Tool } from "./tools";
 import { HomeScripts } from "./scripts";
 
 // Markup of the ESYSTEMLK homepage. Behaviour lives in public/home/*.js, styles in public/home/*.css.
+const glyphs: Record<string, string> = {
+  E: "M68 6H5V56H68M5 31H56",
+  S: "M68 6H18C0 6 0 31 18 31H53C72 31 72 56 53 56H3",
+  Y: "M2 4L35 33L68 4M35 33V60",
+  T: "M0 6H70M35 6V60",
+  M: "M4 60V6L37 41L70 6V60",
+  L: "M5 2V56H68",
+  K: "M6 2V60M68 3L31 31L68 59M5 31H31",
+};
+
 export default function HomePage() {
   return (
     <>
+      <link rel="preload" as="image" href="/home/rim.svg" />
       <svg style={{ position: "absolute", width: 0, height: 0 }} xmlns="http://www.w3.org/2000/svg">
         <defs>
           <symbol id="arrow" viewBox="0 0 24 24">
@@ -62,7 +71,7 @@ export default function HomePage() {
         <div className="reading" aria-hidden="true" />
       </header>
       <main>
-        <div className="hero" id="home">
+        <div className="hero front" id="home">
           <div className="sky" aria-hidden="true">
             <div className="eclipse">
               <div className="corona" />
@@ -75,18 +84,37 @@ export default function HomePage() {
             </div>
           </div>
           <h1 aria-label="ESYSTEMLK">
-            <svg id="wordmark" viewBox="0 0 1120 62" aria-hidden="true" />
+            <svg id="wordmark" viewBox="0 0 1120 62" aria-hidden="true">
+              {Array.from("ESYSTEMLK", (letter, i) => (
+                <g key={i} transform={`translate(${i * 131} 0)`}>
+                  <path d={glyphs[letter]} />
+                </g>
+              ))}
+            </svg>
           </h1>
           <div className="intro">
-            <p>Software · Android · iOS · Marketing</p>
-            <a className="btn" href="#services">
-              {"Explore our services "}
+            <p>We build websites, apps and software for everyday work.</p>
+            <a className="btn" href="#portfolio">
+              {"See our work "}
               <svg>
                 <use href="#arrow" />
               </svg>
             </a>{" "}
+            <a className="idea" href="#quote">
+              Tell us your idea
+            </a>
             <small>Remote team in Sri Lanka · Working worldwide</small>
           </div>
+          <label className="quality">
+            <span>Motion</span>
+            <select id="quality" aria-label="Animation quality">
+              <option value="auto">Automatic</option>
+              <option value="full">Full</option>
+              <option value="balanced">Balanced</option>
+              <option value="eco">Eco</option>
+              <option value="off">Off</option>
+            </select>
+          </label>
           <button id="pause" aria-label="Pause motion">
             <svg viewBox="0 0 24 24">
               <path d="M9 6V18M15 6V18" />
@@ -106,8 +134,12 @@ export default function HomePage() {
                 <em>One system.</em>
               </h2>
               <p>
-                Bring sales, stock and reporting together in a dashboard built around your team.
+                Ring up a sale and see what’s left on the shelf. Your stock and sales report update
+                together.
               </p>
+              <a className="try" href="#playground" data-demo="Counter">
+                Try a sale ↗
+              </a>{" "}
               <button data-service="0">
                 {"Explore software "}
                 <svg className="up">
@@ -151,7 +183,13 @@ export default function HomePage() {
                 <br />
                 <em>All set.</em>
               </h2>
-              <p>Let customers book a visit in seconds with a custom Android app.</p>
+              <p>
+                Let customers pick a time, book a visit and change their plans from their Android
+                phone.
+              </p>
+              <a className="try" href="#playground" data-demo="Appointments">
+                Book a visit ↗
+              </a>{" "}
               <button data-service="1">
                 {"Explore Android "}
                 <svg className="up">
@@ -190,7 +228,10 @@ export default function HomePage() {
                 <br />
                 <em>In sight.</em>
               </h2>
-              <p>Give iPhone customers live delivery updates, from checkout to their doorstep.</p>
+              <p>Show iPhone customers when their order leaves the shop and when to expect it.</p>
+              <a className="try" href="#playground" data-demo="Store">
+                Track an order ↗
+              </a>{" "}
               <button data-service="2">
                 {"Explore iOS "}
                 <svg className="up">
@@ -226,10 +267,10 @@ export default function HomePage() {
                 {"Get seen. "}
                 <em>Get inquiries.</em>
               </h2>
-              <p>
-                Reach new customers with search and social campaigns. Follow every click through to
-                an inquiry.
-              </p>
+              <p>Find out which ads lead to enquiries and how much each one costs.</p>
+              <a className="try" href="#playground" data-demo="Campaigns">
+                Try a budget ↗
+              </a>{" "}
               <button data-service="3">
                 {"Explore marketing "}
                 <svg className="up">
@@ -259,6 +300,7 @@ export default function HomePage() {
                 </div>
                 <p />
               </div>
+              <select id="techList" aria-label="Choose a technology" />
               <div className="tools-nav">
                 <button id="prevTech" aria-label="Previous technology">
                   ←
@@ -309,7 +351,7 @@ export default function HomePage() {
           </div>
         </section>
         <section id="playground" aria-label="Software playground" data-studio="">
-          <Playground embedded />
+          <Tool name="Playground" />
         </section>
         <section id="work">
           <div className="wrap case-layout">
@@ -344,22 +386,22 @@ export default function HomePage() {
           </div>
         </section>
         <section id="portfolio" aria-label="Project portfolio" data-studio="">
-          <Portfolio embedded />
+          <Tool name="Portfolio" />
         </section>
         <section id="quote" aria-label="Quotation builder" data-studio="">
-          <Quote embedded />
+          <Tool name="Quote" />
         </section>
         <section id="about">
           <div className="wrap">
             <div className="story">
               <div className="label">About ESYSTEMLK</div>
               <h2>
-                One team, many skills<span>.</span>
+                Meet ESYSTEMLK<span>.</span>
               </h2>
               <p>
-                Since 2018, ESYSTEMLK has worked with more than 25 businesses. Our developers,
-                designers and marketers work remotely from Sri Lanka with clients worldwide. We
-                offer a free initial consultation and ongoing support after launch.
+                We’re a remote team of developers, designers and marketers in Sri Lanka. Since 2018,
+                we’ve worked with more than 25 businesses here and overseas. Your first conversation
+                with us is free, and we’re here to help after launch.
               </p>
               <button data-contact="">
                 {"Let's Talk "}
@@ -396,6 +438,30 @@ export default function HomePage() {
                 <use href="#arrow" />
               </svg>
             </button>
+            <div className="questions">
+              <details>
+                <summary>How much will it cost?</summary>
+                <p>
+                  Compare our <a href="/pricing">packages</a> or{" "}
+                  <a href="#quote">build an estimate</a> in rupees or US dollars. If you need
+                  something custom, tell us how it should work.
+                </p>
+              </details>
+              <details>
+                <summary>Can we start with my current website?</summary>
+                <p>
+                  Send us the link and one thing you’d like to change. That gives us a starting
+                  point for your free consultation.
+                </p>
+              </details>
+              <details>
+                <summary>What happens after launch?</summary>
+                <p>
+                  We’ll show your team how to use the software. Ask us about ongoing support if
+                  you’d like help with updates.
+                </p>
+              </details>
+            </div>
             <div className="contacts">
               <div>
                 <strong>Call or email</strong>
@@ -441,6 +507,9 @@ export default function HomePage() {
             <div className="label" id="focusLabel" />
             <h2 id="focusName" />
             <p id="focusIntro" />
+            <a className="try" id="techDemo" href="#playground">
+              Try a demo ↗
+            </a>
             <h3 id="buildLabel" />
             <ul id="buildList" />
             <button id="goBack" autoFocus />

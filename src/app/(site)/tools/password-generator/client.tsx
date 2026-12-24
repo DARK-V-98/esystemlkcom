@@ -75,7 +75,7 @@ export default function PasswordGeneratorPage() {
   return (
     <ToolLayout
       title="Password Generator"
-      description="Generate cryptographically secure passwords using your browser's built-in crypto API."
+      description="Choose a length and the characters to include in a random password."
       article={
         <ToolArticle title="Password Generator" data={TOOL_ARTICLES["password-generator"]} />
       }

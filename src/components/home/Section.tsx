@@ -36,10 +36,10 @@ export function SectionHeader({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 1, y: 8 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 0.26 }}
       className={`${center ? "text-center mx-auto" : ""} max-w-3xl mb-14 lg:mb-16`}
     >
       {badge && <span className="badge-pill">{badge}</span>}
@@ -62,10 +62,10 @@ export function FadeIn({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 1, y: 8 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.5, delay }}
+      transition={{ duration: 0.26, delay }}
       className={className}
     >
       {children}
@@ -127,7 +127,7 @@ export function Magnetic({ children, strength = 0.3 }: { children: ReactNode; st
       style={{ x: sx, y: sy }}
       className="inline-block"
       onPointerMove={(e) => {
-        if (e.pointerType !== "mouse") return;
+        if (e.pointerType !== "mouse" || prefersStill()) return;
         const r = e.currentTarget.getBoundingClientRect();
         x.set((e.clientX - r.left - r.width / 2) * strength);
         y.set((e.clientY - r.top - r.height / 2) * strength);

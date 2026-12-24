@@ -40,7 +40,7 @@ export default function BuyPage({ initialPlan }: { initialPlan: string }) {
           <div>
             <h1 className="font-display text-3xl font-black">Buy MIRRA Premium</h1>
             <p className="mt-1 text-muted-foreground">
-              Your key is sent to your email and shown on your order page.
+              Once we confirm payment, you’ll find your key on your order page and in your inbox.
             </p>
           </div>
 
@@ -84,7 +84,7 @@ export default function BuyPage({ initialPlan }: { initialPlan: string }) {
             />
             <input
               className={inputCls}
-              placeholder="Email (your key is sent here)"
+              placeholder="Email for your licence key"
               type="email"
               required
               value={form.email}

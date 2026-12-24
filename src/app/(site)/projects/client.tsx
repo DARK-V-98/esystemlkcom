@@ -7,6 +7,36 @@ import Phone from "@/components/studio/Phone";
 import Studio from "@/components/studio/Studio";
 import s from "@/components/studio/studio.module.css";
 
+const stories = [
+  [
+    "Which exam should I prepare for?",
+    "Students can start with a class, try a mock test or go straight to practice.",
+  ],
+  [
+    "How did I do on my last test?",
+    "Learners can check their results in the same place they practise reading and listening.",
+  ],
+  [
+    "Can I fit practice into a short break?",
+    "The app offers a single question as well as a longer mock test.",
+  ],
+  [
+    "How does my answer sound?",
+    "Learners can record a response and play it back while the question is still fresh.",
+  ],
+  [
+    "What if I don’t know who to hire?",
+    "Customers can describe a job and let providers respond, or browse local listings themselves.",
+  ],
+  [
+    "What will it cost to send this parcel?",
+    "A sender can check the delivery fee before booking, then return to track the parcel.",
+  ],
+  [
+    "Which vehicle will fit our group?",
+    "Visitors can look through the fleet before asking for a trip price.",
+  ],
+];
 const reel = [
   [
     "SmartLabs",
@@ -55,17 +85,23 @@ export default function Client({ embedded = false }: { embedded?: boolean }) {
   const [index, set] = useState(0),
     [query, search] = useState("");
   const touch = useRef(0);
+  const [filter, category] = useState("All");
+  const available = reel
+    .map((_, i) => i)
+    .filter((i) => filter === "All" || reel[i][1].split(" / ").includes(filter));
+  function cycle(direction: number) {
+    set(available[(available.indexOf(index) + available.length + direction) % available.length]);
+  }
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if (embedded && !document.querySelector("#portfolio.front")) return;
       if ((e.target instanceof Element && e.target.closest("input,select,textarea")) || e.altKey)
         return;
-      if (["ArrowLeft", "ArrowRight"].includes(e.key))
-        set((i) => (i + reel.length + (e.key === "ArrowLeft" ? -1 : 1)) % reel.length);
+      if (["ArrowLeft", "ArrowRight"].includes(e.key)) cycle(e.key === "ArrowLeft" ? -1 : 1);
     }
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, [embedded]);
+  });
   const [name, kind, copy, pic] = reel[index],
     site = PROJECTS.find((p) => p.name === name);
   const matches = PROJECTS.filter((p) => p.name.toLowerCase().includes(query.trim().toLowerCase()));
@@ -76,16 +112,46 @@ export default function Client({ embedded = false }: { embedded?: boolean }) {
         onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
         onTouchEnd={(e) => {
           const dx = touch.current - e.changedTouches[0].clientX;
-          if (Math.abs(dx) > 65) set((index + reel.length + Math.sign(dx)) % reel.length);
+          if (Math.abs(dx) > 65) cycle(Math.sign(dx));
         }}
       >
         <div key={index} data-stage="" className={s.stage} aria-live="polite">
           <div>
             <small>
-              0{index + 1} / 0{reel.length} {kind}
+              0{available.indexOf(index) + 1} / 0{available.length} {kind}
             </small>
             <h1>{name}</h1>
+            <select
+              className={s.projectFilter}
+              aria-label="Filter projects"
+              value={filter}
+              onChange={(e) => {
+                const value = e.target.value;
+                category(value);
+                set(value === "All" ? 0 : reel.findIndex((r) => r[1].split(" / ").includes(value)));
+              }}
+            >
+              {[
+                "All",
+                "Web",
+                "Mobile",
+                "Education",
+                "Exam practice",
+                "Marketplace",
+                "Logistics",
+                "Travel",
+              ].map((v) => (
+                <option key={v} value={v}>
+                  {v === "All" ? "All projects" : v}
+                </option>
+              ))}
+            </select>
             <p>{copy}</p>
+            <details className={s.story}>
+              <summary>{stories[index][0]}</summary>
+              <p>{stories[index][1]}</p>
+              <a href={embedded ? "#quote" : "/quote"}>Tell us about your project ↗</a>
+            </details>
             {pic && site ? (
               <a className={s.primary} target="_blank" rel="noreferrer" href={site.url}>
                 Visit website <ArrowUpRight />
@@ -117,20 +183,20 @@ export default function Client({ embedded = false }: { embedded?: boolean }) {
           </div>
         </div>
         <div className={s.controls}>
-          <button
-            aria-label="Previous project"
-            onClick={() => set((index + reel.length - 1) % reel.length)}
-          >
+          <button aria-label="Previous project" onClick={() => cycle(-1)}>
             <ArrowLeft />
           </button>
           <div>
-            {reel.map(([n, k, , img], i) => (
-              <button key={k} aria-pressed={index === i} onClick={() => set(i)}>
-                {img ? n : k.split(" / ")[1] + " app"}
-              </button>
-            ))}
+            {reel.map(
+              ([n, k, , img], i) =>
+                available.includes(i) && (
+                  <button key={k} aria-pressed={index === i} onClick={() => set(i)}>
+                    {img ? n : k.split(" / ")[1] + " app"}
+                  </button>
+                ),
+            )}
           </div>
-          <button aria-label="Next project" onClick={() => set((index + 1) % reel.length)}>
+          <button aria-label="Next project" onClick={() => cycle(1)}>
             <ArrowRight />
           </button>
         </div>

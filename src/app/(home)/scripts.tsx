@@ -7,10 +7,10 @@ import { useEffect } from "react";
 export const HOME_SCRIPTS = [
   "languages",
   "app",
-  "world-map",
   "orbit",
   "experience",
   "planet-view",
+  "quality",
   "motion",
 ];
 

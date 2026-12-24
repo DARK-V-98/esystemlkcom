@@ -37,7 +37,7 @@ export default function UrlEncoderPage() {
   return (
     <ToolLayout
       title="URL Encoder / Decoder"
-      description="Percent-encode or decode URLs and query-string values. Runs in your browser — nothing is uploaded."
+      description="Prepare text for a URL or read an encoded query string."
       article={<ToolArticle title="URL Encoder / Decoder" data={TOOL_ARTICLES["url-encoder"]} />}
     >
       <div className="space-y-6">

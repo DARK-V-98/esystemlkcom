@@ -58,7 +58,7 @@ export default function ImageCompressorPage() {
   return (
     <ToolLayout
       title="Image Compressor"
-      description="Reduce image file size by adjusting quality. Preview the result before downloading."
+      description="Make a photo small enough to email or upload. Check the result before saving."
       article={<ToolArticle title="Image Compressor" data={TOOL_ARTICLES["image-compressor"]} />}
     >
       <div className="space-y-6">

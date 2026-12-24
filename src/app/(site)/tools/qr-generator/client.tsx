@@ -5,7 +5,7 @@ import { ToolLayout, ToolBtn } from "@/components/tools/ToolLayout";
 import { ToolArticle } from "@/components/tools/ToolArticle";
 import { TOOL_ARTICLES } from "@/data/toolArticles";
 import { Download } from "lucide-react";
-import QRCode from "qrcode";
+
 
 export default function QrGeneratorPage() {
   const [text, setText] = useState("");
@@ -17,6 +17,7 @@ export default function QrGeneratorPage() {
     if (!text.trim()) return;
     setLoading(true);
     try {
+      const { default: QRCode } = await import("qrcode");
       const url = await QRCode.toDataURL(text.trim(), {
         width: size,
         margin: 2,
@@ -24,7 +25,7 @@ export default function QrGeneratorPage() {
       });
       setQrUrl(url);
     } catch {
-      alert("Failed to generate QR code.");
+      alert("We couldn’t make a QR code. Try a shorter link or message.");
     }
     setLoading(false);
   };
@@ -47,7 +48,7 @@ export default function QrGeneratorPage() {
   return (
     <ToolLayout
       title="QR Code Generator"
-      description="Generate a QR code for any URL, text, email or phone number. Download as PNG, no watermark."
+      description="Enter a link, message, email address or phone number and save the QR code as a PNG."
       article={<ToolArticle title="QR Code Generator" data={TOOL_ARTICLES["qr-generator"]} />}
     >
       <div className="space-y-6">

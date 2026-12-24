@@ -15,8 +15,8 @@ export function ServicesDetailed() {
           badge="What we do"
           title={
             <>
-              A full range of services for{" "}
-              <span className="gradient-hero-text">every stage of your business</span>
+              What would you like{" "}
+              <span className="gradient-hero-text">to build?</span>
             </>
           }
           subtitle="From your first website to a complete business system — designed, built, hosted and maintained by one team in Sri Lanka."
@@ -105,12 +105,11 @@ export function EstimateBand() {
               Get a free estimate
             </span>
             <h2 className="mt-4 font-display font-extrabold text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.05] tracking-[-0.03em]">
-              Want to grow your business?{" "}
-              <span className="hero-gradient-text">Let's plan it together.</span>
+              Have a project in mind?{" "}
+              <span className="hero-gradient-text">Tell us about it.</span>
             </h2>
             <p className="mt-5 text-white/70 text-lg leading-relaxed max-w-xl">
-              Tell us what you need. We'll map out the right solution, timeline and a clear, fixed
-              quote — free and with no obligation.
+              Tell us who’ll use it and what they need to do. We’ll send you a timeline and a fixed quote. It’s free, and you can decide after you’ve seen it.
             </p>
             <ol className="mt-10 space-y-5">
               {[
@@ -200,7 +199,7 @@ export function EstimateBand() {
                 type="submit"
                 className="group mt-6 w-full btn-primary rounded-xl px-6 py-4 font-semibold inline-flex items-center justify-center gap-2"
               >
-                Get my free estimate{" "}
+                Review my WhatsApp message{" "}
                 <Send className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
               <p className="mt-3 text-center text-xs text-text-muted">

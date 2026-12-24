@@ -40,7 +40,7 @@ export default function ContrastCheckerPage() {
   return (
     <ToolLayout
       title="Color Contrast Checker"
-      description="Check text vs background contrast against WCAG AA and AAA accessibility standards."
+      description="Check whether your text is easy to read against a background using WCAG contrast thresholds."
       article={
         <ToolArticle title="Color Contrast Checker" data={TOOL_ARTICLES["contrast-checker"]} />
       }

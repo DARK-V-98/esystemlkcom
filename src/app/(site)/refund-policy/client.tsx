@@ -7,11 +7,9 @@ export default function RefundPolicyPage() {
     <PolicyLayout title="Refund Policy" lastUpdated="June 11, 2026">
       <PolicySection title="Overview">
         <p>
-          Thank you for choosing ESYSTEMLK. We provide digital services including website
+          This policy explains how cancellations and refunds work for website
           development, web applications, software systems, logo design, branding, hosting and
-          maintenance. We value your satisfaction and strive to deliver the best possible result on
-          every project. If, for any reason, you are not completely satisfied with a purchase, this
-          policy explains how cancellations and refunds are handled.
+          maintenance.
         </p>
       </PolicySection>
 

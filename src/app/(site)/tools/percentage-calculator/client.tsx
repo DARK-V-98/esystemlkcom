@@ -51,7 +51,7 @@ export default function PercentageCalculatorPage() {
   return (
     <ToolLayout
       title="Percentage Calculator"
-      description="Find a percentage of a number, what percent one number is of another, and percentage change."
+      description="Find a percentage of a number, compare two amounts or calculate how much a figure changed."
       article={
         <ToolArticle title="Percentage Calculator" data={TOOL_ARTICLES["percentage-calculator"]} />
       }

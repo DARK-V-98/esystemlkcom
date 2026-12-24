@@ -102,7 +102,7 @@ export function ToolArticle({
       {/* Tips */}
       {data.tips && data.tips.length > 0 && (
         <section className="space-y-4">
-          <SectionHeading icon={Lightbulb}>Tips &amp; good to know</SectionHeading>
+          <SectionHeading icon={Lightbulb}>Practical tips</SectionHeading>
           <ul className="space-y-2.5 max-w-3xl">
             {data.tips.map((t, i) => (
               <li key={i} className="flex gap-2.5 text-text-secondary leading-relaxed">
@@ -116,7 +116,7 @@ export function ToolArticle({
 
       {/* FAQ */}
       <section className="space-y-4">
-        <SectionHeading icon={HelpCircle}>Frequently asked questions</SectionHeading>
+        <SectionHeading icon={HelpCircle}>Questions people ask</SectionHeading>
         <dl className="space-y-4 max-w-3xl">
           {data.faq.map((f, i) => (
             <div key={i} className="bg-card border border-border rounded-xl p-5">

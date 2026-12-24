@@ -2,12 +2,12 @@
 
 import { useEffect, type ReactNode } from "react";
 import { MotionConfig } from "framer-motion";
-import Lenis from "lenis";
 import { prefersStill } from "@/lib/motion";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   // One listener drives the cursor spotlight on every .card-neon (see styles.css).
   useEffect(() => {
+    if (prefersStill() || !matchMedia("(pointer:fine)").matches) return;
     const onMove = (e: PointerEvent) => {
       const card = (e.target as Element | null)?.closest?.(".card-neon") as HTMLElement | null;
       if (!card) return;
@@ -17,13 +17,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
     };
     document.addEventListener("pointermove", onMove, { passive: true });
     return () => document.removeEventListener("pointermove", onMove);
-  }, []);
-
-  useEffect(() => {
-    if (prefersStill()) return;
-    // anchors: true keeps the "/#contact"-style nav links working with smooth scroll
-    const lenis = new Lenis({ autoRaf: true, anchors: { offset: -72 }, lerp: 0.1 });
-    return () => lenis.destroy();
   }, []);
 
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;

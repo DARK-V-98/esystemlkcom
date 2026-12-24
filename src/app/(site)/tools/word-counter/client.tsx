@@ -45,7 +45,7 @@ export default function WordCounterPage() {
   return (
     <ToolLayout
       title="Word Counter"
-      description="Paste or type any text — get live word count, character count, reading time and top words."
+      description="Paste a draft to check its length, estimated reading time and most frequent words."
       article={<ToolArticle title="Word Counter" data={TOOL_ARTICLES["word-counter"]} />}
     >
       <div className="space-y-6">

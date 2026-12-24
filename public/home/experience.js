@@ -39,7 +39,7 @@ const worlds=stack.map(([file,name],i)=>{
  planet.className='world'
  planet.setAttribute('aria-label',name)
  planet.title=name
- planet.innerHTML='<img draggable="false" alt="" src="tech/'+file+'.svg">'
+ planet.innerHTML='<img draggable="false" alt="" loading="lazy" decoding="async" src="tech/'+file+'.svg">'
  planet.style.setProperty('--tone',[256,201,16,209,286,222,185,217,178,125,142,207,38,202,30,334,205][i%17])
  planet.setAttribute('aria-haspopup','dialog')
  planet.onclick=()=>{if(!dragged)openPlanet(i)}
@@ -49,6 +49,8 @@ const worlds=stack.map(([file,name],i)=>{
 function chooseTech(i){
  selectedTech=(i+stack.length)%stack.length
  const [file,name,...description]=stack[selectedTech]
+ $('#techList').value=String(selectedTech)
+ $('#techDemo').dataset.demo=/flutter|android|swift|kotlin/.test(file)?'Appointments':/sql|mongo/.test(file)?'Inventory':/react|next|tailwind|html/.test(file)?'Website':'Store'
  $('.tech-name img').src='tech/'+file+'.svg'
  $('.tech-name strong').textContent=name
  $('.chosen-tech p').textContent=local(...description)
@@ -59,19 +61,41 @@ function chooseTech(i){
 // A counter-rotation keeps the SVGs upright. The browser interpolates
 // transforms between two keyframes, with no per-frame DOM or layout work.
 const flights=[]
+const periods=[34000,51000,74000]
+const flatOrbit=()=>['eco','off'].includes(document.documentElement.dataset.quality)
+let orbitTime=0,flatFrame=0
+// Project the same orbit onto the screen without a 3D layer per button.
+function placePlanets(){
+ flatFrame=0
+ if(!flatOrbit())return
+ worlds.slice(1).forEach((el,i)=>{
+  const band=i<4?0:i<12?1:2
+  const turns=(i-[0,4,12][band])/[4,8,12][band]+band*14/360
+  const angle=(turns+(band===1?-1:1)*orbitTime/periods[band])*Math.PI*2
+  const radius=tracks[band]*orbitWidth
+  el.style.transform='translate(-50%,-50%) translate('+Math.cos(angle)*radius+'px,'+Math.sin(angle)*radius*.695+'px)'
+ })
+}
 const universeEl=$('#universe')
 function rebuildOrbits(width){
  if(!width||Math.abs(width-orbitWidth)<1)return
  orbitWidth=width
- const elapsed=flights[0]?.currentTime||0
+ const elapsed=flights[0]?.currentTime??orbitTime
  flights.splice(0).forEach(a=>a.cancel())
+ orbitTime=elapsed
+ if(flatOrbit()){
+  placePlanets()
+  kickOrbit()
+  return
+ }
  worlds.slice(1).forEach((el,i)=>{
   const band=i<4?0:i<12?1:2
   const phase=(i-[0,4,12][band])*360/[4,8,12][band]+band*14
   const radius=tracks[band]*width
+  el.style.removeProperty('transform')
   const frame=angle=>({transform:'rotateX(46deg) rotateZ('+angle+'deg) translateX('+radius+'px) rotateZ('+(-angle)+'deg) rotateX(-46deg) translate(-50%,-50%)'})
   const a=el.animate([frame(phase),frame(phase+(band===1?-360:360))],{
-   duration:[34000,51000,74000][band],iterations:Infinity,easing:'linear'
+   duration:periods[band],iterations:Infinity,easing:'linear'
   })
   a.currentTime=elapsed
   flights.push(a)
@@ -79,7 +103,8 @@ function rebuildOrbits(width){
  kickOrbit()
 }
 function kickOrbit(){
- const run=universeEl.classList.contains('front')&&!orbitPaused&&!$('#techFocus').open&&!document.body.classList.contains('stopped')&&!orbitDrag&&!document.hidden
+ $('#orbitPlay').hidden=['eco','off'].includes(document.documentElement.dataset.quality)
+ const run=document.documentElement.dataset.quality!=='eco'&&universeEl.classList.contains('front')&&!orbitPaused&&!$('#techFocus').open&&!document.body.classList.contains('stopped')&&!orbitDrag&&!document.hidden
  for(const animation of flights){
   if(run && animation.playState!=='running')animation.play()
   if(!run && animation.playState!=='paused')animation.pause()
@@ -88,7 +113,7 @@ function kickOrbit(){
 let dragged=false
 solarEl.addEventListener('pointerdown',e=>{
  dragged=false
- orbitDrag={start:e.clientX,time:flights[0]?.currentTime||0}
+ orbitDrag={start:e.clientX,time:flights[0]?.currentTime??orbitTime}
  kickOrbit()
 })
 solarEl.addEventListener('pointermove',e=>{
@@ -98,7 +123,10 @@ solarEl.addEventListener('pointermove',e=>{
  if(dragged){
   const time=orbitDrag.time+d*34000/Math.max(orbitWidth,300)
   const positive=time<0?time+3774000:time
-  for(const animation of flights)animation.currentTime=positive
+  if(flatOrbit()){
+   orbitTime=positive
+   if(!flatFrame)flatFrame=requestAnimationFrame(placePlanets)
+  }else for(const animation of flights)animation.currentTime=positive
  }
 })
 function releaseOrbit(){if(orbitDrag){orbitDrag=null;kickOrbit();setTimeout(()=>dragged=false,50)}}
@@ -116,15 +144,18 @@ $('#orbitPlay').onclick=()=>{
 new ResizeObserver(([entry])=>rebuildOrbits(entry.contentRect.width)).observe(solarEl)
 document.addEventListener('visibilitychange',kickOrbit)
 new MutationObserver(()=>{if(universeEl.classList.contains('front'))rebuildOrbits(solarEl.clientWidth);kickOrbit()}).observe($('#universe'),{attributes:true,attributeFilter:['class']})
-$('#pause').addEventListener('click',kickOrbit)
-chooseTech(0)
+window.addEventListener('qualitychange',()=>{
+ orbitWidth=0
+ if(universeEl.classList.contains('front'))rebuildOrbits(solarEl.clientWidth)
+ kickOrbit()
+})
 
 const stages=[
  [['Consultation','සාකච්ඡාව','ஆலோசனை'],['Tell us who will use the product and what they need to do. We agree on scope, cost and a delivery plan.','භාවිත කරන්නන් හා අවශ්‍යතා හඳුනාගෙන වැඩ පරාසය, මිල හා කාලසටහන සැලසුම් කරමු.','பயனர்களையும் தேவைகளையும் அறிந்து செலவு, பணிவரம்பு மற்றும் கால அட்டவணையைத் தீர்மானிப்போம்.']],
  [['Design','සැලසුම','வடிவமைப்பு'],['Review the main screens and test a prototype before development begins.','සංවර්ධනයට පෙර තිර හා ක්‍රියාකාරී ආදර්ශ පරීක්ෂා කරන්න.','உருவாக்கத்திற்கு முன்பு திரைகளையும் மாதிரியையும் சோதிக்கலாம்.']],
- [['Development','සංවර්ධනය','உருவாக்கம்'],['We build the interface, connect data and integrate the tools your team uses.','අතුරුමුහුණත් සාදා දත්ත සහ ඔබේ මෙවලම් සම්බන්ධ කරමු.','இடைமுகத்தை உருவாக்கி தரவையும் உங்கள் கருவிகளையும் இணைப்போம்.']],
+ [['Development','සංවර්ධනය','உருவாக்கம்'],['We build the screens you reviewed and connect them to the tools you already use.','අතුරුමුහුණත් සාදා දත්ත සහ ඔබේ මෙවලම් සම්බන්ධ කරමු.','இடைமுகத்தை உருவாக்கி தரவையும் உங்கள் கருவிகளையும் இணைப்போம்.']],
  [['Testing','පරීක්ෂාව','சோதனை'],['We check key tasks across devices and fix issues before release.','විවිධ උපාංග මත ක්‍රියාකාරීත්වය පරීක්ෂා කර දෝෂ නිවැරදි කරමු.','பல சாதனங்களில் சோதித்து பிழைகளைச் சரிசெய்வோம்.']],
- [['Launch','දියත් කිරීම','வெளியீடு'],['We deploy the product, verify the live experience and guide your team through it.','පද්ධතිය දියත් කර පරීක්ෂා කර ඔබේ කණ්ඩායමට මඟ පෙන්වමු.','வெளியீட்டிற்குப் பின் செயல்பாட்டைச் சரிபார்த்து உங்கள் குழுவை வழிநடத்துவோம்.']],
+ [['Launch','දියත් කිරීම','வெளியீடு'],['We put it live, check that everything works and walk your team through it.','පද්ධතිය දියත් කර පරීක්ෂා කර ඔබේ කණ්ඩායමට මඟ පෙන්වමු.','வெளியீட்டிற்குப் பின் செயல்பாட்டைச் சரிபார்த்து உங்கள் குழுவை வழிநடத்துவோம்.']],
  [['Maintenance','නඩත්තුව','பராமரிப்பு'],['After launch, we monitor performance, handle updates and help resolve issues.','දියත් කිරීමෙන් පසු කාර්යසාධනය බලා යාවත්කාලීන සහ සහාය ලබා දෙමු.','வெளியீட்டிற்குப் பிறகு செயல்திறனைக் கண்காணித்து புதுப்பிப்புகளையும் ஆதரவையும் வழங்குவோம்.']]
 ]
 let step=0
@@ -193,20 +224,24 @@ showCase(0)
 
 
 // Buttons lean slightly towards the mouse.
-let magnet
+let magnet,magnetFrame=0
 function resetCursor(){
+ cancelAnimationFrame(magnetFrame)
  if(magnet)magnet.style.removeProperty('translate')
  magnet=null
 }
 document.addEventListener('pointermove',e=>{
- if(e.pointerType!=='mouse'||document.body.classList.contains('stopped')||document.querySelector("dialog[open]")||e.target.closest('input,textarea,select'))return resetCursor()
+ if(document.documentElement.dataset.quality!=='full'||e.pointerType!=='mouse'||document.body.classList.contains('stopped')||document.querySelector("dialog[open]")||e.target.closest('input,textarea,select'))return resetCursor()
  const hit=e.target.closest('a,button,summary,canvas')
  const button=hit?.matches('button:not(.world,.card,#menu),.btn')?hit:null
  if(button!==magnet)resetCursor()
  magnet=button
  if(button){
-  const r=button.getBoundingClientRect()
-  button.style.translate=(e.clientX-r.x-r.width/2)*.08+'px '+(e.clientY-r.y-r.height/2)*.13+'px'
+  cancelAnimationFrame(magnetFrame)
+  magnetFrame=requestAnimationFrame(()=>{
+   const r=button.getBoundingClientRect()
+   button.style.translate=(e.clientX-r.x-r.width/2)*.08+'px '+(e.clientY-r.y-r.height/2)*.13+'px'
+  })
  }
 })
 document.documentElement.addEventListener('pointerleave',resetCursor)
@@ -215,14 +250,18 @@ function switchLanguage(code){
  try{localStorage.setItem('esystemlk-language',code)}catch{}
  document.documentElement.lang=code
  $('#locale').value=code
- translate(document.body)
- render()
+ if(code!=='en'||document.body.dataset.translated)translate(document.body)
+ document.body.dataset.translated=code
+ if($('#systems').classList.contains('front'))render()
  chooseTech(selectedTech)
  stages.forEach(([name],i)=>$('.pathway').children[i].querySelector('span').textContent=local(...name))
  showStep(step)
  showCase(storyIndex)
  document.fonts.ready.then(()=>{if(typeof alignLine==='function')alignLine()})
- if(!document.body.classList.contains('stopped'))$('main').animate([{opacity:.35},{opacity:1}],{duration:275})
+ if(document.documentElement.classList.contains('cinema')&&!document.body.classList.contains('stopped'))$('main').animate([{opacity:.35},{opacity:1}],{duration:275})
 }
 $('#locale').onchange=e=>switchLanguage(e.target.value)
+stack.forEach(([,name],i)=>$('#techList').add(new Option(name,String(i))))
+$('#techList').onchange=e=>openPlanet(Number(e.target.value))
+$('#techDemo').onclick=()=>closePlanet(true)
 switchLanguage(language)

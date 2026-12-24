@@ -248,7 +248,7 @@ function Orders({ onChange }: { onChange: () => void }) {
         >
           <input
             className={`${inputCls} w-56 py-1.5`}
-            placeholder="Order, name or email"
+            placeholder="Search by order number, name or email"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -360,7 +360,7 @@ function Keys({ onChange }: { onChange: () => void }) {
         >
           <input
             className={`${inputCls} w-72 py-1.5`}
-            placeholder="Key, note or customer email"
+            placeholder="Search keys, notes or customer emails"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />

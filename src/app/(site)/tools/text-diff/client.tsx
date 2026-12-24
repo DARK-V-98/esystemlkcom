@@ -61,7 +61,7 @@ export default function TextDiffPage() {
   return (
     <ToolLayout
       title="Text Diff Checker"
-      description="Compare two blocks of text and highlight what was added or removed. Runs in your browser."
+      description="Paste two drafts to see which words changed."
       article={<ToolArticle title="Text Diff Checker" data={TOOL_ARTICLES["text-diff"]} />}
     >
       <div className="space-y-6">

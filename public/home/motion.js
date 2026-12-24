@@ -1,6 +1,6 @@
 document.querySelectorAll('.grid').forEach(grid=>{
  grid.addEventListener('pointermove',event=>{
-  if(noMotion() || event.pointerType!=='mouse')return
+  if(economy() || noMotion() || event.pointerType!=='mouse')return
   const card=event.target.closest('.card')
   if(!card)return
   const rect=card.getBoundingClientRect()
@@ -54,13 +54,13 @@ function animateNode(el,frames,ms,delay=0,repeat=false){
  a.onfinish=()=>ownMotion.delete(a)
  return a
 }
-function playName(){
- if(noMotion())return
+function playName(initial=false){
+ if(noMotion()||economy()||document.documentElement.dataset.quality!=='full')return
  letters.forEach((letter,i)=>{
   const [from,rest]=glyphMotion[i]
   const delay=[90,280,170,400,0,360,210,320,120][i]
-  animateNode(letter,[{opacity:0,transform:from},{opacity:1,transform:rest,offset:.79},{opacity:1,transform:'none'}],1000,delay)
-  animateNode(letter,[{transform:'none'},{transform:rest}],1750+i*140,delay+1000,true)
+  animateNode(letter,[{opacity:initial?1:0,transform:initial?'none':from},{opacity:1,transform:rest,offset:.79},{opacity:1,transform:'none'}],1000,delay)
+  if(document.documentElement.dataset.quality==='full')animateNode(letter,[{transform:'none'},{transform:rest}],1750+i*140,delay+1000,true)
  })
 }
 function focalPoint(i){
@@ -104,7 +104,7 @@ function connectLine(from,to,go){
  if(!start&&!target)return
  const now=performance.now()
  function paint(t){
-  const raw=Math.min(1,(t-now)/1185)
+  const raw=Math.min(1,(t-now)/(document.documentElement.dataset.quality==='full'?450:260))
   const k=raw*raw*(3-2*raw)
   stroke.style.opacity=start&&target?1:start?Math.max(0,1-2*k):Math.max(0,2*k-1)
   if(start&&target){
@@ -123,18 +123,47 @@ document.querySelectorAll('.bars').forEach(el=>{
  el.innerHTML=heights.map((h,i)=>'<i style="height:'+h+'%;--i:'+i+'"></i>').join('')
 })
 let index=-1,busy=false
+let warmup
+function prepareNext(scene){
+ clearTimeout(warmup)
+ for(const p of panels)p.classList.remove('prepared')
+ if(!serviceScene(scene+1)||navigator.connection?.saveData)return
+ const next=panels[scene+1]
+ const prepare=()=>{
+  if(index!==scene||document.hidden)return
+  next.classList.add('prepared')
+  document.fonts.load('500 42px Hand').catch(()=>{})
+ }
+ // At the landing page, wait for navigation intent before loading service artwork.
+ if(scene===0)return
+ warmup=setTimeout(()=> {
+  if(window.requestIdleCallback)requestIdleCallback(prepare,{timeout:400})
+  else prepare()
+ },300)
+}
+function prepareServices(){
+ if(index===0 && !navigator.connection?.saveData)panels[1].classList.add('prepared')
+}
+for(const target of [positions[1],$('#nav a[href="#services"]')]){
+ target.addEventListener('pointerenter',prepareServices)
+ target.addEventListener('focus',prepareServices)
+}
+$('#home').addEventListener('touchstart',prepareServices,{passive:true})
 function changeScene(next,historyMode='push'){
  if(next<0||next>=panels.length||next===index)return
  const previous=index
  const leaving=panels[previous],entering=panels[next]
  const backwards=next<previous
- const moving=previous>=0&&!noMotion()
+ const moving=previous>=0&&!noMotion()&&!economy()
  const reverse=backwards?-1:1
  const name='#'+entering.id
  if(historyMode!=='none'&&location.hash!==name)history[historyMode+'State'](null,'',name)
  toggle(false)
  index=next
- const currentLetters=letters.map(l=>getComputedStyle(l).transform)
+ if(entering.id==="systems")render()
+ document.documentElement.style.setProperty('--progress-page', (next+1)/panels.length)
+ measureScene()
+ const currentLetters=moving&&previous===0&&document.documentElement.dataset.quality==='full'?letters.map(l=>getComputedStyle(l).transform):[]
  ownMotion.forEach(a=>a.cancel())
  ownMotion.clear()
  panels.forEach((el,n)=>{
@@ -153,19 +182,21 @@ function changeScene(next,historyMode='push'){
  busy=moving
  connectLine(previous,next,moving)
  if(moving){
-  const a=focalPoint(previous),b=focalPoint(next)
-  const middle={x:innerWidth*.5,y:innerHeight*.51,d:Math.min(innerHeight*.86,innerWidth*.9)}
-  if(!(serviceScene(previous)&&serviceScene(next))) animateNode(ring,[circleFrame(a,0,0),{...circleFrame(a,.7,25*reverse),offset:.16},{...circleFrame(middle,.85,115*reverse),offset:.51},circleFrame(b,0,235*reverse)],1200)
-  const from=previous===0?2.45:1.52
-  const out=animateNode(leaving,[{opacity:1,transform:'none'},{opacity:0,transform:'scale('+(backwards?.52:from)+') rotate('+(-2*reverse)+'deg)'}],840)
+  const full=document.documentElement.dataset.quality==='full'
+  if(full && !(serviceScene(previous)&&serviceScene(next))){
+   const a=focalPoint(previous),b=focalPoint(next)
+   animateNode(ring,[circleFrame(a,0,0),circleFrame(a,.65,30*reverse),circleFrame(b,0,140*reverse)],480)
+  }
+  // Keep both scenes at native resolution to avoid rasterising oversized textures.
+  const out=animateNode(leaving,[{opacity:1},{opacity:0}],full?250:155)
   out.addEventListener('finish',()=>leaving.classList.remove('retiring'))
-  const intro=animateNode(entering,[{opacity:0,transform:'scale('+(backwards?1.65:.51)+') rotate('+(reverse*2)+'deg)'},{opacity:1,transform:'none'}],1000,185)
+  const intro=animateNode(entering,[{opacity:0,transform:'translateY('+(reverse*(full?26:10))+'px)'},{opacity:1,transform:'none'}],full?450:260)
   intro.addEventListener('finish',()=>{busy=false;alignLine()})
-  if(previous===0)letters.forEach((l,i)=>animateNode(l,[{transform:currentLetters[i],opacity:1},{transform:glyphMotion[i][0],opacity:0}],610,i*15))
-  const cards=entering.querySelectorAll('.card,.projects a,.contacts>div,.script-copy,.story,.network,[data-stage] > div,[data-stage] > article')
-  cards.forEach((el,i)=>animateNode(el,[{opacity:0,transform:'perspective(950px) translateZ(-190px) rotateY('+(i%2?16:-16)+'deg)'},{opacity:1,transform:'none'}],650,350+i*40))
+  if(full && previous===0)letters.forEach((l,i)=>animateNode(l,[{transform:currentLetters[i],opacity:1},{transform:glyphMotion[i][0],opacity:0}],200,i*5))
+  if(full)Array.from(entering.querySelectorAll('.card,.contacts>div,.script-copy,.story')).slice(0,5).forEach((el,i)=>animateNode(el,[{opacity:0,transform:'translateY(15px)'},{opacity:1,transform:'none'}],290,60+i*27))
  }
- if(next===0)playName()
+ prepareNext(next)
+ if(next===0)playName(previous<0)
 }
 function byLocation(){
  if(focusDialog.open)closePlanet(true)
@@ -178,9 +209,9 @@ function settle(){
  ownMotion.clear()
  panels.forEach(panel=>panel.classList.remove('retiring'))
  busy=false
- if(!noMotion()&&index===0)playName()
+ if(!noMotion()&&index===0)playName(true)
 }
-$('#pause').addEventListener('click',settle)
+window.addEventListener('qualitychange',settle)
 window.addEventListener('hashchange',byLocation)
 document.addEventListener('click',e=>{
  const link=e.target.closest('a[href^="#"]')
@@ -198,11 +229,12 @@ let pressure=0,lastWheel=0
 window.addEventListener('wheel',e=>{
  if(document.querySelector("dialog[open]")||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.target.closest('select,textarea,[data-lenis-prevent]'))return
  const dir=Math.sign(e.deltaY)
- if(canReadMore(dir)&&!busy)return
+ if(dir>0&&index===0&&Math.abs(e.deltaY)<42)prepareServices()
+ if(canReadMore(dir))return
  e.preventDefault()
  const now=performance.now(),gap=now-lastWheel
  lastWheel=now
- if(busy){pressure=0;return}
+ if(busy && gap<100){pressure=0;return}
  if(gap>170||Math.sign(pressure)!==dir)pressure=0
  pressure+=e.deltaY*(e.deltaMode?32:1)
  if(Math.abs(pressure)>42){changeScene(index+dir,'replace');pressure=0}
@@ -215,12 +247,12 @@ function scrollSpot(){
 }
 window.addEventListener('touchstart',e=>{
  if(document.querySelector("dialog[open]")||e.touches.length!==1||e.target.closest('input,textarea,select,#solar,#globe,[data-lenis-prevent]')){startTouch=null;return}
- startTouch={y:e.touches[0].clientY,top:scrollSpot()}
+ startTouch={x:e.touches[0].clientX,y:e.touches[0].clientY,top:scrollSpot()}
 },{passive:true})
 window.addEventListener('touchend',e=>{
- if(!startTouch||busy||document.querySelector("dialog[open]"))return
+ if(!startTouch||document.querySelector("dialog[open]"))return
  const delta=startTouch.y-e.changedTouches[0].clientY,dir=Math.sign(delta)
- if(Math.abs(delta)>46&&Math.abs(startTouch.top-scrollSpot())<3&&!canReadMore(dir))changeScene(index+dir,'replace')
+ if(Math.abs(delta)>Math.abs(startTouch.x-e.changedTouches[0].clientX)&&Math.abs(delta)>46&&Math.abs(startTouch.top-scrollSpot())<3&&!canReadMore(dir))changeScene(index+dir,'replace')
  startTouch=null
 },{passive:true})
 window.addEventListener('keydown',e=>{
@@ -245,4 +277,7 @@ function alignLine(){
 }
 window.addEventListener('resize',alignLine)
 document.fonts.ready.then(alignLine)
-panels.forEach(panel=>panel.addEventListener('scroll',alignLine,{passive:true}))
+let lineFrame=0
+panels.forEach(panel=>panel.addEventListener('scroll',()=>{
+ if(!lineFrame&&serviceScene(index))lineFrame=requestAnimationFrame(()=>{lineFrame=0;alignLine()})
+},{passive:true}))

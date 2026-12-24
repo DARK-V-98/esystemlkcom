@@ -34,7 +34,7 @@ export default function BmiCalculatorPage() {
   return (
     <ToolLayout
       title="BMI Calculator"
-      description="Calculate your Body Mass Index in metric or imperial units and see your category."
+      description="Enter your height and weight in metric or imperial units to calculate BMI."
       article={<ToolArticle title="BMI Calculator" data={TOOL_ARTICLES["bmi-calculator"]} />}
     >
       <div className="space-y-6">

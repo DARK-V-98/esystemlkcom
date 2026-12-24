@@ -1,61 +1,51 @@
-const glyphs={
- E:'M68 6H5V56H68M5 31H56',
- S:'M68 6H18C0 6 0 31 18 31H53C72 31 72 56 53 56H3',
- Y:'M2 4L35 33L68 4M35 33V60',
- T:'M0 6H70M35 6V60',
- M:'M4 60V6L37 41L70 6V60',
- L:'M5 2V56H68',
- K:'M6 2V60M68 3L31 31L68 59M5 31H31'
-}
-$('#wordmark').innerHTML=[...'ESYSTEMLK'].map((c,i)=>`<g transform="translate(${i*131} 0)"><path d="${glyphs[c]}" style="--n:${i}"/></g>`).join('')
 for(const host of [$('.sky'),...document.querySelectorAll('.chapter'),$('#work'),$('#universe'),$('#journey'),$('#systems'),$('#about')]){
+ if(host.matches('.sky')&&matchMedia('(pointer:coarse)').matches)continue
  const field=document.createElement('div')
  field.className='stars'
  field.setAttribute('aria-hidden','true')
- field.innerHTML=Array.from({length:host.matches('.sky')?70:46},()=>`<i style="left:${100*Math.random()}%;top:${100*Math.random()}%;scale:${.3+Math.random()*.7};animation-delay:-${Math.random()*10}s"></i>`).join('')
+ const populate=()=>field.innerHTML=Array.from({length:host.matches('.sky')?42:25},()=>`<i style="left:${100*Math.random()}%;top:${100*Math.random()}%;scale:${.3+Math.random()*.7};animation-delay:-${Math.random()*10}s"></i>`).join('')
+ if(host.matches('.sky'))populate()
+ else {
+  const observer=new MutationObserver(()=>{
+   if(!host.classList.contains('front'))return
+   observer.disconnect()
+   populate()
+  })
+  observer.observe(host,{attributes:true,attributeFilter:['class']})
+ }
  host.append(field)
 }
 const globeEl=$('#globe'),ctx=globeEl.getContext('2d')
 const calm=matchMedia('(prefers-reduced-motion: reduce)')
 // Build a geographic land mask once, then project its dots and coastline together.
 const rad=Math.PI/180
-function buildEarth(){
- const mask=document.createElement('canvas')
- mask.width=2160;mask.height=1080
- const pen=mask.getContext('2d')
- const shore=[]
- pen.beginPath()
- for(const ring of coasts){
-  const edge=[]
-  for(let j=0;j<ring.length;j+=2){
-   const lng=ring[j]/100,lat=ring[j+1]/100
-   const x=(180+lng)*6,y=(90-lat)*6
-   if(!j)pen.moveTo(x,y)
-   else pen.lineTo(x,y)
-   const point=vector(lat,lng)
-   if(!edge.length||Math.hypot(...point.map((v,k)=>v-edge.at(-1)[k]))>.008)edge.push(point)
-  }
-  pen.closePath()
-  if(edge.length>2)shore.push(edge)
- }
- pen.fill('evenodd')
- const maskData=pen.getImageData(0,0,2160,1080).data
- const land=[]
- for(let row=0;row<164;row++){
-  const lat=row*1.1-89.8
-  const step=1.1/Math.cos(lat*rad)
-  for(let lng=-180;lng<180;lng+=step){
-   const offset=Math.floor((90-lat)*6)*2160+Math.floor((lng+180)*6)
-   if(maskData[offset*4+3]>100)land.push(vector(lat,lng))
-  }
- }
- return {land,shore}
-}
 function vector(lat,lng){
  const radius=Math.cos(lat*rad)
  return [radius*Math.sin(lng*rad),Math.sin(lat*rad),radius*Math.cos(lng*rad)]
 }
-const earth=buildEarth()
+let earth,mapPending=false
+function loadMap(){
+ if(mapPending)return
+ mapPending=true
+ function complete(result){
+  earth=result
+  mapPending=false
+  redraw()
+ }
+ function fallback(){
+  const script=document.createElement('script')
+  script.src=typeof coasts==='undefined'?'/home/world-map.js':'/home/earth.js'
+  script.onload=()=>typeof buildEarth==='undefined'?fallback():complete(buildEarth())
+  script.onerror=()=>{mapPending=false}
+  document.head.append(script)
+ }
+ if(typeof Worker==='undefined'||typeof OffscreenCanvas==='undefined')return fallback()
+ try{
+  const worker=new Worker('/home/earth.js')
+  worker.onmessage=event=>{worker.terminate();complete(event.data)}
+  worker.onerror=()=>{worker.terminate();fallback()}
+ }catch{fallback()}
+}
 // Pixel offsets keep multiple pins at one location distinguishable.
 const pins=[
  [6.9271,79.8612,-13,9],[6.9271,79.8612,0,18],[6.9271,79.8612,0,0],
@@ -143,9 +133,10 @@ ocean.addColorStop(.94,'#15104d')
 ocean.addColorStop(1,'#5742b2')
 function drawGlobe(t){
  loop=0
- if(!visible)return
- const playing=!document.body.classList.contains('stopped')
- if(!t||t-last>=40){
+ if(!visible || document.hidden)return
+ if(!earth){loadMap();return}
+ const playing=document.documentElement.dataset.quality!=='eco'&&!document.body.classList.contains('stopped')
+ if(!t||t-last>=(document.documentElement.dataset.quality==='full'?40:67)){
   const delta=t&&last?Math.min(90,t-last):0
   last=t
   if(playing){
@@ -184,7 +175,9 @@ function drawGlobe(t){
   }
   ctx.strokeStyle='#9488efac';ctx.lineWidth=1.25;ctx.stroke()
   ctx.fillStyle='#9482ff'
-  for(const point of earth.land){
+  const stride=document.documentElement.dataset.quality==='full'?1:2
+  for(let i=0;i<earth.land.length;i+=stride){
+   const point=earth.land[i]
    if(!project(point))continue
    const r=1.1+.75*z
    ctx.fillRect(x-r,y-r,r*2,r*2)
@@ -224,7 +217,8 @@ globeEl.addEventListener('pointerdown',e=>{
 globeEl.addEventListener('pointermove',e=>{
  if(!drag)return
  longitude=drag.lon-(e.clientX-drag.x)*170/globeEl.clientWidth
- redraw()
+ cancelAnimationFrame(loop)
+ loop=requestAnimationFrame(()=>drawGlobe(0))
 })
 globeEl.onlostpointercapture=()=>{drag=null;hold=performance.now()+2200}
 globeEl.addEventListener('keydown',e=>{
@@ -238,10 +232,9 @@ globeEl.addEventListener('keydown',e=>{
 function setStopped(stopped){
  document.body.classList.toggle('stopped',stopped)
  document.documentElement.classList.toggle('play',!stopped)
- try{localStorage.setItem('motion',stopped?'off':'on')}catch{}
  $('#pause').setAttribute('aria-label',stopped?'Resume motion':'Pause motion')
  $('#pause path').setAttribute('d',stopped?'M8 5L19 12L8 19Z':'M9 6V18M15 6V18')
  redraw()
 }
-$('#pause').onclick=()=>setStopped(!document.body.classList.contains('stopped'))
-if(calm.matches&&!document.documentElement.classList.contains('play'))setStopped(true)
+
+document.addEventListener('visibilitychange',redraw)

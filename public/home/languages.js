@@ -143,3 +143,38 @@ Resize a photo to suit your website or campaign.|ඔබේ වෙබ් අඩ�
 Add a watermark to a PDF.|PDF ගොනුවකට දිය සලකුණක් එක් කරන්න.|PDF இல் நீர்க்குறி சேர்க்கவும்.
 Mark a document before sharing it with a client or colleague.|ලිපිගොනුව බෙදා ගැනීමට පෙර සලකුණක් එක් කරන්න.|பகிரும் முன்பு ஆவணத்தில் குறி சேர்க்கவும்.
 `)
+phrases(`
+We build websites, apps and software for everyday work.|අපි ඔබේ දෛනික වැඩට ගැළපෙන වෙබ් අඩවි, යෙදුම් සහ මෘදුකාංග හදනවා.|உங்கள் அன்றாட வேலைக்கான இணையதளங்கள், செயலிகள், மென்பொருளை உருவாக்குகிறோம்.
+See our work|අපේ වැඩ බලන්න|எங்கள் பணிகள்
+Tell us your idea|ඔබේ අදහස කියන්න|உங்கள் யோசனை
+Motion|චලනය|இயக்கம்
+Automatic|ස්වයංක්‍රීය|தானியங்கி
+Full|සම්පූර්ණ|முழு
+Balanced|සමබර|சமநிலை
+Eco|අවම|சிக்கனம்
+Off|අක්‍රියයි|நிறுத்து
+Try a sale ↗|විකිණීමක් කර බලන්න ↗|விற்றுப் பாருங்கள் ↗
+Book a visit ↗|වේලාවක් වෙන් කරන්න ↗|நேரம் ஒதுக்குங்கள் ↗
+Track an order ↗|ඇණවුම බලන්න ↗|ஆர்டரைப் பாருங்கள் ↗
+Try a budget ↗|වියදම ගණන් බලන්න ↗|செலவைக் கணக்கிடுங்கள் ↗
+Try a demo ↗|අත්හදා බලන්න ↗|முயன்று பாருங்கள் ↗
+Ring up a sale and see what’s left on the shelf. Your stock and sales report update together.|විකිණීමක් කළ විට ඉතිරි තොගයත් විකුණුම් වාර්තාවත් එකවර යාවත්කාලීන වෙනවා.|விற்பனையைப் பதிவு செய்தவுடன் இருப்பும் விற்பனை அறிக்கையும் புதுப்பிக்கப்படும்.
+Let customers pick a time, book a visit and change their plans from their Android phone.|ඔබේ ගනුදෙනුකරුවන්ට Android දුරකථනයෙන් වේලාවක් වෙන් කරගන්නත් එය වෙනස් කරන්නත් පුළුවන්.|வாடிக்கையாளர்கள் தங்கள் Android கைபேசியில் நேரத்தைத் தேர்வு செய்து முன்பதிவு செய்யலாம், மாற்றவும் செய்யலாம்.
+Show iPhone customers when their order leaves the shop and when to expect it.|ඇණවුම වෙළඳසැලෙන් පිටත් වූ වේලාවත් ලැබෙන වේලාවත් iPhone එකෙන් බලන්න පුළුවන්.|ஆர்டர் எப்போது கடையிலிருந்து கிளம்பியது, எப்போது வந்து சேரும் என iPhone பயனர்களுக்குக் காட்டுங்கள்.
+Find out which ads lead to enquiries and how much each one costs.|විමසීම් ලැබෙන්නේ කුමන දැන්වීම්වලින්ද, ඒ සඳහා කොපමණ වැය වෙනවාද කියලා බලන්න.|எந்த விளம்பரத்திலிருந்து விசாரணைகள் வருகின்றன, ஒவ்வொன்றுக்கும் எவ்வளவு செலவாகிறது எனப் பாருங்கள்.
+How much will it cost?|කීයක් වැය වේවිද?|எவ்வளவு செலவாகும்?
+Can we start with my current website?|දැනට තියෙන වෙබ් අඩවියෙන් පටන් ගන්න පුළුවන්ද?|இப்போதுள்ள இணையதளத்திலிருந்து தொடங்கலாமா?
+What happens after launch?|දියත් කළ පසු මොකද වෙන්නේ?|வெளியிட்ட பிறகு என்ன நடக்கும்?
+Send us the link and one thing you’d like to change. That gives us a starting point for your free consultation.|වෙබ් ලිපිනයත් ඔබට වෙනස් කරන්න අවශ්‍ය දෙයක් ගැනත් එවන්න. අපේ නොමිලේ සාකච්ඡාව එතැනින් පටන් ගනිමු.|இணைப்பையும் நீங்கள் மாற்ற விரும்பும் ஒரு விஷயத்தையும் அனுப்புங்கள். இலவச ஆலோசனையை அங்கிருந்து தொடங்கலாம்.
+We’ll show your team how to use the software. Ask us about ongoing support if you’d like help with updates.|මෘදුකාංගය භාවිතා කරන හැටි අපි ඔබේ කණ්ඩායමට පෙන්වන්නම්. යාවත්කාලීන කිරීම් සඳහා සහාය අවශ්‍ය නම් අපෙන් අහන්න.|மென்பொருளைப் பயன்படுத்த உங்கள் குழுவுக்குக் கற்றுத் தருவோம். புதுப்பிப்புகளுக்கு உதவி தேவைப்பட்டால் எங்களிடம் கேளுங்கள்.
+`)
+
+phrases(`
+Meet ESYSTEMLK|අපි ESYSTEMLK|நாங்கள் ESYSTEMLK
+We’re a remote team of developers, designers and marketers in Sri Lanka. Since 2018, we’ve worked with more than 25 businesses here and overseas. Your first conversation with us is free, and we’re here to help after launch.|2018 සිට ESYSTEMLK ව්‍යාපාර 25කට අධික සංඛ්‍යාවක් සමඟ වැඩ කර ඇත. අපේ කණ්ඩායම ශ්‍රී ලංකාවේ සිට ලොව පුරා සේවය කරයි. මුල් සාකච්ඡාව නොමිලේ. දියත් කිරීමෙන් පසුවත් සහාය ලබා දේ.|2018 முதல் ESYSTEMLK 25க்கும் மேற்பட்ட நிறுவனங்களுடன் பணியாற்றியுள்ளது. எங்கள் குழு இலங்கையிலிருந்து உலகம் முழுவதும் சேவை வழங்குகிறது. ஆரம்ப ஆலோசனை இலவசம். வெளியீட்டிற்குப் பிறகும் ஆதரவு உண்டு.
+Compare our|අපේ|எங்கள்
+packages|මිල සැලසුම්|தொகுப்புகளை ஒப்பிடுங்கள்
+or|බලන්න හෝ|அல்லது
+build an estimate|ඇස්තමේන්තුවක් සකසන්න|ஒரு மதிப்பீட்டை உருவாக்குங்கள்
+in rupees or US dollars. If you need something custom, tell us how it should work.|රුපියල් හෝ ඇමෙරිකානු ඩොලර්වලින්. වෙනත් අවශ්‍යතාවක් තිබේ නම් අපට කියන්න.|ரூபாய் அல்லது அமெரிக்க டாலரில். தனிப்பட்ட தேவைகள் இருந்தால் எங்களிடம் சொல்லுங்கள்.
+`)

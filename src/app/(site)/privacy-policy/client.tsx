@@ -7,9 +7,7 @@ export default function PrivacyPolicyPage() {
     <PolicyLayout title="Privacy Policy" lastUpdated="June 11, 2026">
       <PolicySection title="Introduction">
         <p>
-          At ESYSTEMLK, we are committed to protecting the privacy and security of our customers'
-          personal information. This Privacy Policy outlines how we collect, use and safeguard your
-          information when you visit <strong>www.esystemlk.com</strong>, contact us, or purchase our
+          This policy explains how ESYSTEMLK collects, uses and protects your personal information when you visit <strong>www.esystemlk.com</strong>, contact us, or purchase our
           services. By using our website, you consent to the practices described in this policy.
         </p>
       </PolicySection>

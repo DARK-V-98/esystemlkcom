@@ -63,7 +63,7 @@ export default function ImageResizerPage() {
   return (
     <ToolLayout
       title="Image Resizer"
-      description="Resize any image to exact pixel dimensions. Optionally lock aspect ratio."
+      description="Enter a width or height in pixels. Lock the proportions to keep the picture from stretching."
       article={<ToolArticle title="Image Resizer" data={TOOL_ARTICLES["image-resizer"]} />}
     >
       <div className="space-y-6">

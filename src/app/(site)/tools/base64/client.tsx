@@ -19,7 +19,7 @@ export default function Base64Page() {
     try {
       setOutput(btoa(unescape(encodeURIComponent(input))));
     } catch {
-      setError("Failed to encode. Make sure the text is valid.");
+      setError("We couldn’t encode that text. Try pasting it again as plain text.");
     }
   };
 
@@ -28,7 +28,7 @@ export default function Base64Page() {
     try {
       setOutput(decodeURIComponent(escape(atob(input.trim()))));
     } catch {
-      setError("Invalid Base64 input. Make sure the string is valid.");
+      setError("Check that you copied the entire Base64 string, including any = signs at the end.");
     }
   };
 
@@ -53,7 +53,7 @@ export default function Base64Page() {
   return (
     <ToolLayout
       title="Base64 Encoder / Decoder"
-      description="Encode or decode Base64 strings. Also encode files to Base64 data URLs."
+      description="Convert text or a file to Base64, or turn Base64 back into its original form."
       article={<ToolArticle title="Base64 Encoder / Decoder" data={TOOL_ARTICLES.base64} />}
     >
       <div className="space-y-6">

@@ -77,7 +77,7 @@ export default function ImageCropperPage() {
   return (
     <ToolLayout
       title="Image Cropper"
-      description="Crop images to any size, or make a perfect circular crop. Works entirely in your browser."
+      description="Cut out a rectangle or a circle and save the result as a PNG."
       article={<ToolArticle title="Image Cropper" data={TOOL_ARTICLES["image-cropper"]} />}
     >
       <style dangerouslySetInnerHTML={{ __html: CROP_CSS }} />

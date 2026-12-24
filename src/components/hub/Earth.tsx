@@ -1,4 +1,5 @@
 "use client";
+import { prefersStill } from "@/lib/motion";
 import { useEffect, useRef, useState } from "react";
 import s from "./hub.module.css";
 
@@ -30,7 +31,7 @@ export default function Earth() {
     const tick = () => time(fmt.format(new Date()));
     tick();
     const timer = setInterval(tick, 15000);
-    const stop = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const stop = prefersStill();
     const controller = new AbortController();
     fetch("/hub-earth.json", { signal: controller.signal })
       .then((r) => r.json())

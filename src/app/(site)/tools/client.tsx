@@ -16,7 +16,7 @@ export default function ToolsIndex() {
               Free Tools
             </span>
             <h1 className="font-display font-black text-4xl lg:text-5xl tracking-tight text-foreground">
-              Tools that actually{" "}
+              What do you need{" "}
               <span
                 style={{
                   background: "linear-gradient(90deg,#7138e6,#aca1ff)",
@@ -25,12 +25,11 @@ export default function ToolsIndex() {
                   backgroundClip: "text",
                 }}
               >
-                save you time
+                to do?
               </span>
             </h1>
             <p className="mt-4 text-text-secondary max-w-xl mx-auto">
-              All tools run in your browser — nothing is uploaded to any server. Free, private, no
-              account needed.
+              Pick a tool and start straight away. Your files stay in your browser, and you don’t need an account.
             </p>
           </div>
 

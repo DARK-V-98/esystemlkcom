@@ -64,7 +64,6 @@ function render(){
  translate($('#results'))
 }
 search.oninput=category.onchange=render
-render()
 $('.close').onclick=()=>dialog.close()
 document.querySelectorAll('[data-contact]').forEach(b=>b.onclick=()=>openContact())
 function toggle(open){

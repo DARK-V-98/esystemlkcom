@@ -30,7 +30,7 @@ export const PRICE_GROUPS: { id: string; label: string; tiers: Tier[] }[] = [
       {
         t: "Business Website",
         price: { usd: 210, lkr: 48000 },
-        blurb: "Perfect for small businesses",
+        blurb: "Introduce your business and give customers a way to reach you",
         popular: false,
         features: [
           "Responsive Design",
@@ -45,7 +45,7 @@ export const PRICE_GROUPS: { id: string; label: string; tiers: Tier[] }[] = [
       {
         t: "Pro Website",
         price: { usd: 240, lkr: 55000 },
-        blurb: "More pages, more polish, better SEO",
+        blurb: "Add more pages and help customers find them in search",
         popular: false,
         features: [
           "Everything in Business Website",
@@ -132,7 +132,7 @@ export const PRICE_GROUPS: { id: string; label: string; tiers: Tier[] }[] = [
       {
         t: "Basic Logo",
         price: { usd: 20, lkr: 5000 },
-        blurb: "Budget-friendly starter logo",
+        blurb: "A first logo for a new business",
         popular: false,
         features: ["1 Simple Logo Concept", "PNG Files", "1 Revision", "Fast Delivery"],
       },
@@ -153,7 +153,7 @@ export const PRICE_GROUPS: { id: string; label: string; tiers: Tier[] }[] = [
       {
         t: "Standard Logo Pack",
         price: { usd: 199, lkr: 59500 },
-        blurb: "Full brand essentials",
+        blurb: "A logo and the everyday materials to go with it",
         popular: true,
         features: [
           "5 Logo Concepts",
@@ -166,7 +166,7 @@ export const PRICE_GROUPS: { id: string; label: string; tiers: Tier[] }[] = [
       {
         t: "Advanced Branding Suite",
         price: { usd: 499, lkr: 149500 },
-        blurb: "Complete branding system",
+        blurb: "A consistent look across print and digital channels",
         popular: false,
         features: [
           "Full Brand Identity",
