@@ -7,7 +7,7 @@ import { dirname, join } from "node:path";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://www.esystemlk.com";
 
-const STATIC = ["/", "/services", "/projects", "/quote", "/playground", "/pricing", "/tools", "/store", "/mirra", "/privacy-policy", "/terms", "/refund-policy"];
+const STATIC = ["/", "/services", "/projects", "/quote", "/playground", "/pricing", "/tools", "/store", "/mirra", "/kinolayer", "/privacy-policy", "/terms", "/refund-policy"];
 
 const services = [...readFileSync(join(root, "src/data/services.ts"), "utf8").matchAll(/slug: "([^"]+)"/g)].map(
   (m) => `/services/${m[1]}`,

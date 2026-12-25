@@ -81,6 +81,23 @@ export const STORE_ITEMS: StoreItem[] = [
     ],
   },
   {
+    id: "kinolayer",
+    category: "software",
+    name: "Kinolayer",
+    tagline: "Live wallpapers for Windows that freeze while you play",
+    description:
+      "Use videos, GIFs, pictures, HTML pages or built-in scenes as your desktop wallpaper. When a full-screen game starts, Kinolayer freezes the picture and frees its memory. Beta, with 64-bit and 32-bit versions.",
+    tags: ["Wallpaper", "Desktop", "Windows"],
+    downloadUrl: "/kinolayer",
+    premiumUrl: "",
+    price: "Free",
+    premiumPrice: "",
+    platforms: ["Windows 10 / 11"],
+    version: "v0.3.1",
+    features: [],
+    premiumFeatures: [],
+  },
+  {
     id: "crosscore",
     category: "software",
     name: "CrossCore",
