@@ -337,21 +337,32 @@ export default function HomePage() {
             <h2>
               Our Products<span>.</span>
             </h2>
-            <a className="product" href="/kinolayer">
-              <img
-                src="/kinolayer/aurora.webp"
-                alt=""
-                width={1280}
-                height={720}
-                loading="lazy"
-              />
-              <div>
-                <h3>Kinolayer</h3>
-                <p className="product-kind">Free app for Windows 10 and 11</p>
-                <p>Live wallpapers that freeze and free their memory while you play games.</p>
-                <span className="btn">See Kinolayer</span>
-              </div>
-            </a>
+            <div className="products">
+              <a className="product" href="/kinolayer">
+                <img src="/kinolayer/aurora.webp" alt="" width={1280} height={720} loading="lazy" />
+                <div>
+                  <h3>Kinolayer</h3>
+                  <p className="product-kind">Free app for Windows 10 and 11</p>
+                  <p>Live wallpapers that freeze and free their memory while you play games.</p>
+                  <span className="btn">See Kinolayer</span>
+                </div>
+              </a>
+              <a className="product" href="/kinotill">
+                <img
+                  src="/kinotill/bill-en.webp"
+                  alt=""
+                  width={2208}
+                  height={1442}
+                  loading="lazy"
+                />
+                <div>
+                  <h3>Kinotill</h3>
+                  <p className="product-kind">Free app for Windows 10 and 11</p>
+                  <p>Billing, customer credit and stock for small shops. Works without internet.</p>
+                  <span className="btn">See Kinotill</span>
+                </div>
+              </a>
+            </div>
           </div>
         </section>
         <section id="playground" aria-label="Software playground" data-studio="">

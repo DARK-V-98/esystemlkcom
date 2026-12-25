@@ -53,6 +53,8 @@ Our Products|අපේ නිෂ්පාදන|எங்கள் தயார�
 Free app for Windows 10 and 11|Windows 10 සහ 11 සඳහා නොමිලේ|Windows 10 மற்றும் 11 க்கான இலவச செயலி
 Live wallpapers that freeze and free their memory while you play games.|ඔබ ක්‍රීඩා කරන විට නවතින, මතකය නිදහස් කරන සජීවී බිතුපත්.|நீங்கள் விளையாடும்போது நின்று, நினைவகத்தை விடுவிக்கும் நேரடி வால்பேப்பர்கள்.
 See Kinolayer|Kinolayer බලන්න|Kinolayer பார்க்க
+Billing, customer credit and stock for small shops. Works without internet.|කුඩා කඩ සඳහා බිල්, පාරිභෝගික ණය සහ තොග. අන්තර්ජාලය අවශ්‍ය නැත.|சிறு கடைகளுக்கான பில், வாடிக்கையாளர் கடன், இருப்பு. இணையம் தேவையில்லை.
+See Kinotill|Kinotill බලන්න|Kinotill பார்க்க
 Business|ව්‍යාපාර|வணிகம்
 Desktop|පරිගණක|கணினி
 Client portfolio|අපේ ව්‍යාපෘති|வாடிக்கையாளர் திட்டங்கள்

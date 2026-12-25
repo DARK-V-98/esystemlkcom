@@ -542,12 +542,16 @@ html:not(.cinema) #thread {
 }
 
 /* Our Products */
+.products {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 1080px;
+  margin: 4dvh auto 0;
+}
 .product {
   display: grid;
-  grid-template-columns: 3fr 2fr;
-  align-items: center;
-  max-width: 980px;
-  margin: 4dvh auto 0;
+  grid-template-rows: auto 1fr;
   overflow: hidden;
   border: 1px solid #382c63;
   border-radius: 21px;
@@ -562,9 +566,9 @@ html:not(.cinema) #thread {
 .product img {
   display: block;
   width: 100%;
-  height: 100%;
-  max-height: 52dvh;
+  height: min(34dvh, 300px);
   object-fit: cover;
+  object-position: top;
 }
 .product > div {
   padding: clamp(18px, 3vw, 36px);
@@ -586,10 +590,26 @@ html:not(.cinema) #thread {
   margin-top: 22px;
 }
 @media (max-width: 760px) {
-  .product {
+  .products {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .product {
+    grid-template: 1fr / 104px 1fr;
   }
   .product img {
-    max-height: 30dvh;
+    height: 100%;
+    max-height: 230px;
+    object-position: 0 0;
+  }
+  .product > div {
+    padding: 16px;
+  }
+  .cinema #systems .product p {
+    font-size: 15px;
+  }
+  .product .btn {
+    margin-top: 12px;
+    padding: 10px 18px;
   }
 }

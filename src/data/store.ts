@@ -81,6 +81,23 @@ export const STORE_ITEMS: StoreItem[] = [
     ],
   },
   {
+    id: "kinotill",
+    category: "software",
+    name: "Kinotill",
+    tagline: "Free billing for small shops",
+    description:
+      "Bill by barcode, name or weight, keep customer credit, count stock and close the day on an ordinary Windows PC. In English, Sinhala and Tamil, without the internet. Beta.",
+    tags: ["Billing", "Shop", "Windows"],
+    downloadUrl: "/kinotill",
+    premiumUrl: "",
+    price: "Free",
+    premiumPrice: "",
+    platforms: ["Windows 10 / 11"],
+    version: "v0.3.0",
+    features: [],
+    premiumFeatures: [],
+  },
+  {
     id: "kinolayer",
     category: "software",
     name: "Kinolayer",
