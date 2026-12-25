@@ -45,7 +45,7 @@ export default function HomePage() {
             <a href="#services">Services</a>
             <a href="#universe">Universe</a>
             <a href="#journey">Process</a>
-            <a href="#systems">Systems</a>
+            <a href="#systems">Products</a>
             <a href="/pricing">Pricing</a>
             <a href="#quote">Quote</a>
             <a href="#portfolio">Work</a>
@@ -334,20 +334,24 @@ export default function HomePage() {
         <section id="systems">
           <div className="wrap">
             <div className="planet" aria-hidden="true" />
-            <div className="label">Product catalog</div>
             <h2>
-              Our Systems<span>.</span>
+              Our Products<span>.</span>
             </h2>
-            <p>
-              <a href="#playground">Try the software playground ↗</a>
-            </p>
-            <div className="filters">
-              <input type="search" placeholder="Search systems" aria-label="Search systems" />
-              <select aria-label="Category">
-                <option value="">All categories</option>
-              </select>
-            </div>
-            <div className="grid" id="results" aria-live="polite" />
+            <a className="product" href="/kinolayer">
+              <img
+                src="/kinolayer/aurora.webp"
+                alt=""
+                width={1280}
+                height={720}
+                loading="lazy"
+              />
+              <div>
+                <h3>Kinolayer</h3>
+                <p className="product-kind">Free app for Windows 10 and 11</p>
+                <p>Live wallpapers that freeze and free their memory while you play games.</p>
+                <span className="btn">See Kinolayer</span>
+              </div>
+            </a>
           </div>
         </section>
         <section id="playground" aria-label="Software playground" data-studio="">

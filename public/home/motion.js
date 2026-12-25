@@ -27,7 +27,7 @@ const glyphMotion=[
  ['translateX(180px) scaleX(.1)','translateX(8px) scaleX(1.06)']
 ]
 const panels=[...document.querySelectorAll('main > div.hero,main > section')]
-const names=['Home','Software','Android apps','iOS apps','Digital marketing','Universe','Process','Systems','Playground','Client stories','Portfolio','Build a quote','About','Contact']
+const names=['Home','Software','Android apps','iOS apps','Digital marketing','Universe','Process','Products','Playground','Client stories','Portfolio','Build a quote','About','Contact']
 const controls=document.createElement('div')
 controls.className='scene-control'
 controls.setAttribute('role','navigation')
@@ -160,7 +160,6 @@ function changeScene(next,historyMode='push'){
  if(historyMode!=='none'&&location.hash!==name)history[historyMode+'State'](null,'',name)
  toggle(false)
  index=next
- if(entering.id==="systems")render()
  document.documentElement.style.setProperty('--progress-page', (next+1)/panels.length)
  measureScene()
  const currentLetters=moving&&previous===0&&document.documentElement.dataset.quality==='full'?letters.map(l=>getComputedStyle(l).transform):[]

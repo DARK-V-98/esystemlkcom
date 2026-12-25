@@ -252,7 +252,6 @@ function switchLanguage(code){
  $('#locale').value=code
  if(code!=='en'||document.body.dataset.translated)translate(document.body)
  document.body.dataset.translated=code
- if($('#systems').classList.contains('front'))render()
  chooseTech(selectedTech)
  stages.forEach(([name],i)=>$('.pathway').children[i].querySelector('span').textContent=local(...name))
  showStep(step)

@@ -3,7 +3,7 @@ export const NAV = [
   ["Services", "/#services"],
   ["Playground", "/playground"],
   ["Process", "/#journey"],
-  ["Systems", "/#systems"],
+  ["Products", "/#systems"],
   ["Pricing", "/pricing"],
   ["Work", "/projects"],
   ["About", "/#about"],

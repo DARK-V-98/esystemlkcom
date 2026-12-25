@@ -12,7 +12,7 @@ phrases(`
 Services|සේවා|சேவைகள்
 Universe|තාක්ෂණය|தொழில்நுட்பம்
 Process|ක්‍රියාවලිය|செயல்முறை
-Systems|පද්ධති|அமைப்புகள்
+Products|නිෂ්පාදන|தயாரிப்புகள்
 Pricing|මිල ගණන්|விலைகள்
 Work|ව්‍යාපෘති|திட்டங்கள்
 About|අප ගැන|எங்களைப் பற்றி
@@ -49,16 +49,12 @@ in orbit.|ලෝකය|உலகம்
 Drag to rotate · Select a planet to explore|කරකවන්න ඇදගෙන යන්න · ග්‍රහලෝකයක් තෝරන්න|சுழற்ற இழுக்கவும் · கோளைத் தேர்ந்தெடுக்கவும்
 How we work|අපි වැඩ කරන ආකාරය|எங்கள் செயல்முறை
 From idea to launch|අදහසේ සිට දියත් කිරීම දක්වා|யோசனை முதல் வெளியீடு வரை
-Product catalog|නිෂ්පාදන ලැයිස්තුව|தயாரிப்புகள்
-Our Systems|අපේ පද්ධති|எங்கள் அமைப்புகள்
-Explore our desktop software, business platforms and web tools.|අපේ මෘදුකාංග, ව්‍යාපාර පද්ධති හා වෙබ් මෙවලම් බලන්න.|எங்கள் மென்பொருள், வணிகத் தளங்கள் மற்றும் இணையக் கருவிகளைப் பாருங்கள்.
-Search systems|පද්ධති සොයන්න|தேடுங்கள்
-All categories|සියලු වර්ග|அனைத்தும்
+Our Products|අපේ නිෂ්පාදන|எங்கள் தயாரிப்புகள்
+Free app for Windows 10 and 11|Windows 10 සහ 11 සඳහා නොමිලේ|Windows 10 மற்றும் 11 க்கான இலவச செயலி
+Live wallpapers that freeze and free their memory while you play games.|ඔබ ක්‍රීඩා කරන විට නවතින, මතකය නිදහස් කරන සජීවී බිතුපත්.|நீங்கள் விளையாடும்போது நின்று, நினைவகத்தை விடுவிக்கும் நேரடி வால்பேப்பர்கள்.
+See Kinolayer|Kinolayer බලන්න|Kinolayer பார்க்க
 Business|ව්‍යාපාර|வணிகம்
 Desktop|පරිගණක|கணினி
-Education|අධ්‍යාපන|கல்வி
-Web tools|වෙබ් මෙවලම්|இணையக் கருவிகள்
-No matches. Try another search or category.|ගැළපීමක් නැත. වෙනත් වචනයක් හෝ වර්ගයක් උත්සාහ කරන්න.|பொருத்தம் இல்லை. வேறு சொல் அல்லது வகையை முயலவும்.
 Client portfolio|අපේ ව්‍යාපෘති|வாடிக்கையாளர் திட்டங்கள்
 Full portfolio ↗|සියලු ව්‍යාපෘති ↗|அனைத்துத் திட்டங்களும் ↗
 Visit website ↗|වෙබ් අඩවිය බලන්න ↗|இணையதளம் ↗
