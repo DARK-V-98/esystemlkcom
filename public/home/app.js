@@ -5,6 +5,7 @@ const serviceRows = [
  ['mobile','iOS Apps','Custom apps for iPhone and iPad.','Connect your ordering system to an iOS app with live order tracking, customer accounts and push notifications.'],
  ['ads','Digital Marketing','Social campaigns, SEO, analytics and paid advertising.','Plan a content calendar, reach the right audience and measure which campaigns generate inquiries.'],
  ['code','Websites & Web Apps','Responsive business websites and interactive web applications.','We design the interface, prototype the main screens and build a site that works across phones and desktops.'],
+ ['mobile','Game Development','Games for phones, PCs and the browser.','We start with a playable prototype, then build the levels, art and sound and help you release the game.'],
  ['mobile','UI/UX Design','Research, wireframes and interactive prototypes.','Test how customers navigate your website or app before development begins.'],
  ['code','Cloud Hosting','Hosting, SSL setup and performance tuning.','We configure hosting, caching and monitoring to keep your website responsive.'],
  ['code','Maintenance & Support','Updates, security monitoring and bug fixes.','We troubleshoot issues, review performance and maintain your software after launch.'],
@@ -33,7 +34,7 @@ document.querySelectorAll('[data-service]').forEach(button=>{
  button.onclick=()=>openService(serviceRows[Number(button.dataset.service)])
 })
 $('#extras').onclick=()=>{
- show('<h2>More services</h2>'+serviceRows.slice(4).map(([,name,summary,details],i)=>'<details><summary><i class="pack '+["desktop","software","cloud","tools"][i]+'" aria-hidden="true"></i>'+name+'</summary><p>'+summary+' '+details+'</p></details>').join('')+'<button id="ask">Start a project</button>')
+ show('<h2>More services</h2>'+serviceRows.slice(4).map(([,name,summary,details],i)=>'<details><summary><i class="pack '+["desktop","android","software","cloud","tools"][i]+'" aria-hidden="true"></i>'+name+'</summary><p>'+summary+' '+details+'</p></details>').join('')+'<button id="ask">Start a project</button>')
  $('#ask').onclick=()=>openContact()
 }
 $('.close').onclick=()=>dialog.close()

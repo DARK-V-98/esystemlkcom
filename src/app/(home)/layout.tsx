@@ -5,7 +5,7 @@ import { JsonLd, LD_ORGANIZATION, LD_WEBSITE, SITE, pageMeta } from "@/lib/seo";
 
 const TITLE = "ESYSTEMLK — Software, Mobile Apps & Digital Marketing";
 const DESCRIPTION =
-  "ESYSTEMLK is a Sri Lankan software studio building custom systems, mobile apps, websites and digital campaigns.";
+  "ESYSTEMLK is a Sri Lankan software studio building custom systems, mobile apps, games, websites and digital campaigns.";
 
 export const metadata = pageMeta({
   title: TITLE,

@@ -23,7 +23,7 @@ export function PolicyLayout({
         <div className="mt-14 card-neon rounded-2xl p-6">
           <h2 className="font-display font-bold text-lg text-foreground">Contact Us</h2>
           <p className="mt-2 text-sm text-text-secondary leading-relaxed">
-            If you have any questions about this {title}, please contact us:
+            Questions about this page, an order or a payment? Contact us:
           </p>
           <ul className="mt-3 space-y-1 text-sm text-text-secondary">
             <li>
@@ -51,9 +51,17 @@ export function PolicyLayout({
   );
 }
 
-export function PolicySection({ title, children }: { title: string; children: React.ReactNode }) {
+export function PolicySection({
+  id,
+  title,
+  children,
+}: {
+  id?: string;
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
-    <section>
+    <section id={id} className="scroll-mt-32">
       <h2 className="font-display font-bold text-2xl text-foreground">{title}</h2>
       <div className="mt-3 text-text-secondary leading-relaxed space-y-3 text-[15px]">
         {children}

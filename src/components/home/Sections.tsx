@@ -271,7 +271,7 @@ export function Footer() {
               <span className="ml-1 inline-block w-2 h-2 rounded-full align-middle mb-1 bg-gradient-to-br from-[#aca1ff] to-[#a78bfa]" />
             </a>
             <p className="mt-4 text-white/60 text-sm leading-relaxed max-w-xs">
-              We build and maintain websites, apps and business software from Sri Lanka for clients around the world.
+              We build and maintain websites, apps, games and business software from Sri Lanka for clients around the world.
             </p>
             <div className="flex gap-3 mt-6">
               {[
@@ -356,15 +356,18 @@ export function Footer() {
 
         <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/50">
           <div>© 2018–{new Date().getFullYear()} ESYSTEMLK. All rights reserved.</div>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             <a href="/privacy-policy" className="hover:text-white transition">
-              Privacy
+              Privacy Policy
             </a>
             <a href="/terms" className="hover:text-white transition">
-              Terms
+              Terms & Conditions
+            </a>
+            <a href="/terms#delivery" className="hover:text-white transition">
+              Delivery
             </a>
             <a href="/refund-policy" className="hover:text-white transition">
-              Refunds
+              Refunds & Cancellation
             </a>
           </div>
         </div>

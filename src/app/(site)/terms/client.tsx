@@ -3,37 +3,39 @@
 import { PolicyLayout, PolicySection, PolicyList } from "@/components/home/PolicyLayout";
 import { EXTRA_COSTS } from "@/data/pricing";
 
+const link = "text-neon font-semibold";
+
 export default function TermsPage() {
   return (
-    <PolicyLayout title="Terms & Conditions" lastUpdated="December 19, 2026">
-      <PolicySection title="Welcome">
+    <PolicyLayout title="Terms & Conditions" lastUpdated="December 28, 2026">
+      <PolicySection title="1. About these terms">
         <p>
-          These terms apply when you use our website (
-          <strong>www.esystemlk.com</strong>) or purchase our services, including website
-          development, web applications, software systems, logo design, branding, hosting and
-          maintenance. By accessing our website or placing an order, you agree to comply with these
-          terms. Please read them carefully before proceeding with any transaction.
+          These terms apply when you use <strong>www.esystemlk.com</strong> or buy services from
+          ESYSTEMLK (“we”, “us”, “our”), based in Rajagiriya, Sri Lanka. We provide websites, custom
+          software, web and mobile apps, game development, design, hosting and maintenance. By placing
+          an order you agree to these terms and to your written quotation. If the two differ, the
+          quotation applies.
         </p>
       </PolicySection>
 
-      <PolicySection title="1. Use of the Website">
+      <PolicySection title="2. Using our website">
         <PolicyList
           items={[
-            "You must be at least 18 years old to purchase services from our website.",
-            "You agree to provide accurate and current information when contacting us or placing an order.",
-            "You may not use our website or our free browser tools for any unlawful or unauthorized purpose.",
-            "You are responsible for maintaining the confidentiality of any account or dashboard credentials we provide to you.",
+            "You must be at least 18 years old to buy from us.",
+            "Please give accurate and current information when you contact us or place an order.",
+            "Do not use our website or free tools for anything unlawful, or try to disrupt or break into them.",
+            "Keep any passwords we give you private, and tell us quickly if you think someone else has them.",
           ]}
         />
       </PolicySection>
 
-      <PolicySection title="2. Services, Quotations & Pricing">
+      <PolicySection title="3. Quotations and prices">
         <PolicyList
           items={[
-            "All prices displayed on our website are starting prices; the final cost depends on the scope and complexity of your project and will be confirmed in a written quotation before work begins.",
-            "Prices may be quoted in LKR or USD and are subject to change without notice. A confirmed quotation remains valid for the period stated on it.",
-            "Promotions and discounts are valid for a limited time and may be subject to additional terms.",
-            "Package prices cover design and development only. The items below are not included and are charged separately, if your project needs them. Basic security patches stay free as part of lifetime maintenance.",
+            "Prices on our website are starting prices. Your final price depends on what your project needs and is confirmed in a written quotation before work begins.",
+            "Prices are in Sri Lankan Rupees (LKR). Where a US dollar price is shown, it is for clients outside Sri Lanka.",
+            "A quotation stays valid for the period stated on it. Website prices can change, but a quotation you have accepted does not.",
+            "Package prices cover design and development only. The items below are charged separately if your project needs them. Basic security patches stay free as part of lifetime maintenance.",
           ]}
         />
         {/* Same list as the pricing page, so the two can never disagree. */}
@@ -45,92 +47,126 @@ export default function TermsPage() {
         ))}
       </PolicySection>
 
-      <PolicySection title="3. Orders & Payments">
+      <PolicySection title="4. Orders and payments">
         <PolicyList
           items={[
-            "By confirming a quotation or placing an order, you are making an offer to purchase the selected services.",
-            "We reserve the right to refuse or cancel any order for any reason, including errors in pricing, scope conflicts or suspected fraudulent activity.",
-            "Projects typically require an advance payment to begin, with the balance payable on agreed milestones or on delivery.",
-            "You agree to provide valid payment information and authorize us to charge the agreed amounts to your chosen payment method.",
-            "We use trusted third-party payment processors (such as PayHere) to handle online payments securely. We do not store or have access to your full card details.",
+            "Your order is confirmed when you accept the quotation and we receive the advance payment stated in it. The balance is due at the agreed milestones or before final handover.",
+            "You can pay by bank transfer or, where offered, by card online.",
+            <>
+              Online card payments are handled by a separate payment provider over an SSL/TLS encrypted
+              connection. The provider’s name is always shown before you pay. We never collect or store your card number, CVV/CVC,
+              expiry date, PIN or OTP. Our{" "}
+              <a href="/privacy-policy#payments" className={link}>
+                Privacy Policy
+              </a>{" "}
+              explains this in more detail.
+            </>,
+            "If a payment is late, we may pause work until it arrives and move the delivery date.",
+            "We may refuse or cancel an order if a price is clearly wrong or we suspect fraud. Any payment for work not delivered is refunded.",
           ]}
         />
       </PolicySection>
 
-      <PolicySection title="4. Project Delivery">
+      <PolicySection title="5. Monthly and yearly services">
         <PolicyList
           items={[
-            "We will make reasonable efforts to deliver projects within the agreed timeline. Typical websites are delivered in 2–4 weeks; larger systems in 6–10 weeks depending on scope.",
-            "Delivery timelines are estimates and may vary based on project complexity and how promptly you provide required content, feedback and approvals.",
-            "Design approval is required before development begins. Delays in client feedback may extend the delivery date accordingly.",
+            "Hosting, maintenance plans and similar services are billed for the period stated in your quotation or invoice.",
+            "We will not charge your card automatically unless you first agree in writing to the amount, how often it is charged and for how long.",
+            "You can cancel at any time by emailing info@esystemlk.com. The service continues until the end of the period you have paid for.",
+            "Timed MIRRA licences do not renew by themselves. You choose whether to buy again.",
           ]}
         />
       </PolicySection>
 
-      <PolicySection title="5. Maintenance & Support">
+      <PolicySection id="delivery" title="6. Delivery">
         <PolicyList
           items={[
-            "All packages include lifetime free maintenance covering bug fixes, security patches, small content updates and uptime monitoring, for as long as you remain our client.",
-            "New features or major changes outside the original scope will be quoted separately.",
-            "Hosting and domains managed by us are transferable to you at any time on request.",
+            "Everything we sell is delivered digitally: a live website or system, a download link, an app store release, a licence key or files sent by email. We do not ship physical goods, so there are no shipping charges.",
+            "Typical websites take 2–4 weeks and larger systems 6–10 weeks. App and game timelines depend on the scope. Your quotation gives the estimate for your project.",
+            "Licence keys for paid software appear on your order page after payment is confirmed. For bank transfers, this is after we have checked your slip.",
+            "Delivery dates depend on receiving your content, feedback and approvals on time. We will tell you if a date needs to change.",
+            "App stores and other platforms decide for themselves when to approve an app or game, so we cannot promise their approval or timing.",
+            "We deliver to clients in Sri Lanka and other countries, except where the law does not allow it.",
           ]}
         />
       </PolicySection>
 
-      <PolicySection title="6. Refunds & Cancellations">
+      <PolicySection title="7. Approval and revisions">
+        <PolicyList
+          items={[
+            "You approve the design before development begins.",
+            "The number of later revision rounds is stated in your quotation. Extra rounds or new features are quoted separately.",
+            "We tell you by email or WhatsApp when each delivery is ready. Please approve it or send your changes within 7 days. If we hear nothing, we will send a reminder, and the delivery counts as accepted 7 days after that.",
+          ]}
+        />
+      </PolicySection>
+
+      <PolicySection title="8. Maintenance and support">
+        <PolicyList
+          items={[
+            "Our packages include free lifetime maintenance covering bug fixes, security patches, small content updates and uptime monitoring, for as long as you remain our client.",
+            "New features and major changes outside the original scope are quoted separately.",
+            "Hosting and domains we manage for you can be transferred to you whenever you ask.",
+          ]}
+        />
+      </PolicySection>
+
+      <PolicySection title="9. Cancellations and refunds">
         <p>
-          Cancellations and refunds are governed by our{" "}
-          <a href="/refund-policy" className="text-neon font-semibold">
-            Refund Policy
-          </a>
-          . Please refer to it for full details on when refunds are available and how they are
-          processed.
+          Our{" "}
+          <a href="/refund-policy" className={link}>
+            Refund & Cancellation Policy
+          </a>{" "}
+          explains how to cancel, when you can get a refund and how long it takes. It is part of these
+          terms.
         </p>
       </PolicySection>
 
-      <PolicySection title="7. Intellectual Property">
+      <PolicySection title="10. Who owns the work">
         <PolicyList
           items={[
-            "Upon full payment, ownership of the final deliverables (website, application, designs) created specifically for you is transferred to you, unless otherwise agreed in writing.",
-            "ESYSTEMLK retains the right to display completed work in our portfolio unless you request otherwise (NDA available on request).",
-            "All content and materials on www.esystemlk.com — including text, images, logos and graphics — are the property of ESYSTEMLK or its licensors and may not be used, reproduced or modified without our prior written consent.",
-            "Third-party components, libraries and licenses used in your project remain subject to their respective license terms.",
+            "Once you have paid in full, the final work made specially for you belongs to you, unless we agree otherwise in writing.",
+            "Open-source code, game engines, fonts, stock images and other third-party items stay under their own licences.",
+            "We may keep and reuse our general tools and code that are not specific to your project.",
+            "We may show finished work in our portfolio unless you ask us not to.",
+            "The text, images, logos and software on our website belong to ESYSTEMLK or its licensors. Our own software products, such as Kinolayer, Kinotill and MIRRA, are licensed to you, not sold.",
           ]}
         />
       </PolicySection>
 
-      <PolicySection title="8. Client Responsibilities">
+      <PolicySection title="11. Your responsibilities">
         <PolicyList
           items={[
-            "You confirm that any content, images or materials you provide for your project do not infringe the rights of any third party.",
-            "You are responsible for the legality of the business activities conducted through any website or system we build for you.",
+            "You confirm that you have the right to use the content, images and other materials you give us.",
+            "You are responsible for running your business, website, app or game lawfully.",
+            "Please keep your own copies of important files and data.",
           ]}
         />
       </PolicySection>
 
-      <PolicySection title="9. Limitation of Liability">
+      <PolicySection title="12. Limits on our responsibility">
         <PolicyList
           items={[
-            "In no event shall ESYSTEMLK, its directors, employees or affiliates be liable for any indirect, incidental, special or consequential damages arising out of or in connection with your use of our website or services.",
-            "Our total liability for any claim shall not exceed the amount you paid for the specific service giving rise to the claim.",
-            "While we maintain a strong uptime record, we are not liable for downtime or data loss caused by third-party hosting providers, force majeure events or factors beyond our reasonable control.",
+            "We are not responsible for indirect losses, such as lost profit or lost business.",
+            "Our total responsibility for any claim is limited to the amount you paid for the service it relates to.",
+            "We are not responsible for downtime, delays or data loss caused by third-party providers or events outside our reasonable control.",
+            "Nothing in these terms limits a right or responsibility that the law does not allow us to limit.",
           ]}
         />
       </PolicySection>
 
-      <PolicySection title="10. Governing Law">
+      <PolicySection title="13. Law and disputes">
         <p>
-          These Terms and Conditions are governed by and construed in accordance with the laws of
-          the Democratic Socialist Republic of Sri Lanka, and any disputes shall be subject to the
-          exclusive jurisdiction of the courts of Sri Lanka.
+          Please contact us first if you have a problem, so we can try to put it right. These terms
+          follow the laws of Sri Lanka, and any dispute we cannot settle together goes to the courts of
+          Sri Lanka.
         </p>
       </PolicySection>
 
-      <PolicySection title="11. Amendments">
+      <PolicySection title="14. Changes to these terms">
         <p>
-          We reserve the right to modify, update or terminate these Terms and Conditions at any time
-          without prior notice. Changes will be posted on this page with a revised "last updated"
-          date. It is your responsibility to review these terms periodically.
+          We may update these terms and will post the new version here with a new “last updated” date.
+          An order is covered by the terms in place on the day you placed it.
         </p>
       </PolicySection>
     </PolicyLayout>

@@ -82,6 +82,14 @@ export const SERVICES: Service[] = [
     tech: ["React", "Firebase", "Android"],
   },
   {
+    slug: "game-development",
+    icon: Gamepad2,
+    title: "Game Development",
+    summary: "Turn a game idea into something people can play, from a first prototype to release.",
+    points: ["Mobile, PC & browser games", "Playable prototypes", "Release & update support"],
+    tech: ["Android", "Windows", "Web"],
+  },
+  {
     slug: "whatsapp-automation",
     icon: MessageSquare,
     title: "WhatsApp Automation",

@@ -613,3 +613,19 @@ html:not(.cinema) #thread {
     padding: 10px 18px;
   }
 }
+
+#contact footer .legal {
+  display: flex;
+  gap: 16px;
+}
+@media (max-width: 700px) {
+  .cinema #contact footer {
+    flex-wrap: wrap;
+    padding-bottom: 34px;
+  }
+  #contact footer .legal {
+    order: -1;
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+}

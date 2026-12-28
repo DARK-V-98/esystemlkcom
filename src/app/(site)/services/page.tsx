@@ -7,7 +7,7 @@ const SITE = "https://www.esystemlk.com";
 const TITLE = "Software & Web Development Services in Sri Lanka | ESYSTEMLK";
 
 const DESCRIPTION =
-  "Websites, e-commerce, web apps, custom software, mobile apps, WhatsApp automation, branding, hosting and SEO — built and maintained by ESYSTEMLK in Sri Lanka.";
+  "Websites, e-commerce, web apps, custom software, mobile apps, games, WhatsApp automation, branding, hosting and SEO — built and maintained by ESYSTEMLK in Sri Lanka.";
 
 const LD = JSON.stringify([
   {

@@ -81,6 +81,10 @@ iOS Apps|iOS යෙදුම්|iOS செயலிகள்
 Digital Marketing|ඩිජිටල් අලෙවිකරණය|டிஜிட்டல் சந்தைப்படுத்தல்
 Websites & Web Apps|වෙබ් අඩවි හා යෙදුම්|இணையதளங்கள் மற்றும் செயலிகள்
 UI/UX Design|UI/UX නිර්මාණ|UI/UX வடிவமைப்பு
+Game Development|ක්‍රීඩා සංවර්ධනය|விளையாட்டு உருவாக்கம்
+Privacy|පෞද්ගලිකත්වය|தனியுரிமை
+Terms|කොන්දේසි|விதிமுறைகள்
+Refunds|මුදල් ආපසු ගෙවීම්|பணம் திரும்பப் பெறுதல்
 Cloud Hosting|ක්ලවුඩ් හොස්ටින්|மேக ஹோஸ்டிங்
 Maintenance & Support|නඩත්තු හා සහාය|பராமரிப்பு மற்றும் ஆதரவு
 `)
@@ -120,6 +124,7 @@ We design, develop and test Android apps for phones and tablets, including booki
 Connect your ordering system to an iOS app with live order tracking, customer accounts and push notifications.|සජීවී ඇණවුම් තොරතුරු, පාරිභෝගික ගිණුම් සහ දැනුම්දීම් සහිත iOS යෙදුමක් ඇණවුම් පද්ධතියට සම්බන්ධ කරන්න.|நேரடிக் கண்காணிப்பு, பயனர் கணக்குகள் மற்றும் அறிவிப்புகளுடன் iOS செயலியை ஆர்டர் அமைப்பில் இணைக்கலாம்.
 Plan a content calendar, reach the right audience and measure which campaigns generate inquiries.|අන්තර්ගතය සැලසුම් කර, ඉලක්කගත පිරිස වෙත ළඟා වී විමසීම් ලැබෙන දැන්වීම් හඳුනාගන්න.|உள்ளடக்கத்தைத் திட்டமிட்டு, சரியான பார்வையாளர்களை அடைந்து, விசாரணை தரும் விளம்பரங்களை அளவிடுங்கள்.
 Responsive business websites and interactive web applications. We design the interface, prototype the main screens and build a site that works across phones and desktops.|අතුරුමුහුණත සහ ප්‍රධාන තිර සැලසුම් කර දුරකථන හා පරිගණකවලට ගැළපෙන වෙබ් අඩවි සහ යෙදුම් නිර්මාණය කරමු.|முக்கிய திரைகளை வடிவமைத்து கணினி மற்றும் கைப்பேசியில் இயங்கும் தளங்களையும் செயலிகளையும் உருவாக்குகிறோம்.
+Games for phones, PCs and the browser. We start with a playable prototype, then build the levels, art and sound and help you release the game.|දුරකථන, පරිගණක සහ බ්‍රවුසරය සඳහා ක්‍රීඩා. මුලින්ම ක්‍රීඩා කළ හැකි ආදර්ශයක් සාදා, පසුව අදියර, චිත්‍ර සහ ශබ්ද එකතු කර ක්‍රීඩාව නිකුත් කිරීමට උදව් කරමු.|கைப்பேசி, கணினி மற்றும் உலாவிக்கான விளையாட்டுகள். முதலில் விளையாடக்கூடிய மாதிரியை உருவாக்கி, பிறகு நிலைகள், ஓவியம், ஒலி சேர்த்து வெளியிட உதவுகிறோம்.
 Research, wireframes and interactive prototypes. Test how customers navigate your website or app before development begins.|යෙදුම සෑදීමට පෙර ආදර්ශ හරහා පාරිභෝගිකයන් එය භාවිත කරන ආකාරය පරීක්ෂා කරන්න.|உருவாக்கத்திற்கு முன்பே மாதிரிகள் மூலம் பயனர் அனுபவத்தைச் சோதிக்கலாம்.
 Hosting, SSL setup and performance tuning. We configure hosting, caching and monitoring to keep your website responsive.|වේගවත් වෙබ් අඩවියක් සඳහා හොස්ටින්, SSL, තාවකාලික ගබඩා සහ අධීක්ෂණය සකසමු.|தளம் வேகமாக இயங்க ஹோஸ்டிங், SSL, தற்காலிக சேமிப்பு, கண்காணிப்பை அமைக்கிறோம்.
 Updates, security monitoring and bug fixes. We troubleshoot issues, review performance and maintain your software after launch.|දියත් කිරීමෙන් පසු මෘදුකාංගය යාවත්කාලීන කර දෝෂ නිවැරදි කර කාර්යසාධනය සහ ආරක්ෂාව අධීක්ෂණය කරමු.|வெளியீட்டிற்குப் பிறகு மென்பொருளைப் புதுப்பித்து, பிழைகளைச் சரிசெய்து செயல்திறனையும் பாதுகாப்பையும் கண்காணிக்கிறோம்.

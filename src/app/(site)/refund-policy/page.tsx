@@ -2,10 +2,10 @@ import { pageMeta } from "@/lib/seo";
 import RefundPolicyPage from "./client";
 
 export const metadata = pageMeta({
-  title: "Refund Policy | ESYSTEMLK",
+  title: "Refund & Cancellation Policy | ESYSTEMLK",
   description:
-    "Refund Policy of ESYSTEMLK — how refunds, cancellations and revisions work for our web development, software and design services.",
-  ogTitle: "Refund Policy | ESYSTEMLK",
+    "Refund Policy of ESYSTEMLK — how refunds, cancellations and revisions work for our websites, software, apps, games and design services.",
+  ogTitle: "Refund & Cancellation Policy | ESYSTEMLK",
   url: "https://www.esystemlk.com/refund-policy",
 });
 

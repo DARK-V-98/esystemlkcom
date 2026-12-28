@@ -498,6 +498,11 @@ export default function HomePage() {
             </div>
             <footer>
               {"© ESYSTEMLK "}
+              <span className="legal">
+                <a href="/privacy-policy">Privacy</a>
+                <a href="/terms">Terms</a>
+                <a href="/refund-policy">Refunds</a>
+              </span>
               <a href="#home">Back to top ↑</a>
             </footer>
           </div>

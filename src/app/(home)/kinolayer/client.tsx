@@ -298,6 +298,7 @@ export default function KinolayerPage() {
             <a href="/store">Store</a>
             <a href="/privacy-policy">Privacy</a>
             <a href="/terms">Terms</a>
+            <a href="/refund-policy">Refunds</a>
           </span>
         </footer>
       </main>

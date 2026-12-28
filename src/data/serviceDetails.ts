@@ -148,6 +148,31 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     related: ["web-apps", "software", "design-branding"],
   },
 
+  "game-development": {
+    seoTitle: "Game Development in Sri Lanka | ESYSTEMLK",
+    metaDescription: "Game development in Sri Lanka for mobile, PC and the browser, from a playable prototype to release and updates.",
+    h1: "Game development in Sri Lanka",
+    intro: [
+      "A game idea is hard to judge on paper. You learn far more from ten minutes with a rough version in your hands.",
+      "So we start with a small playable prototype. Once the main part of the game feels right, we agree the levels, art, sound and features, then build towards release.",
+    ],
+    includes: [
+      { title: "Playable prototype", desc: "Try the main idea early, before paying for the full game." },
+      { title: "Gameplay programming", desc: "Controls, rules, levels, scoring and saved progress." },
+      { title: "Menus & interface", desc: "Clear screens that suit a phone, a PC or a browser." },
+      { title: "Art & sound", desc: "We add your own artwork and audio, or include them in the quotation." },
+      { title: "Testing", desc: "We check play, speed and bugs on the devices agreed with you." },
+      { title: "Release support", desc: "Help with store listings, builds and updates after launch." },
+    ],
+    idealFor: ["People with an original game idea", "Brands that want a promotional game", "Schools and trainers who teach through play", "Studios that need extra development help"],
+    faqs: [
+      { q: "How much does a game cost?", a: "It depends on the platform, the art and how much there is to play. Tell us the idea and we'll send a written quotation, usually starting with a prototype." },
+      { q: "How long does a game take?", a: "A small prototype is much quicker than a finished game. Your quotation gives a timeline for each stage." },
+      { q: "Will the game belong to me?", a: "Yes. Once you've paid in full, the work made specially for you is yours. Game engines and bought assets stay under their own licences." },
+    ],
+    related: ["mobile-apps", "design-branding", "web-apps"],
+  },
+
   "whatsapp-automation": {
     seoTitle: "WhatsApp Automation for Business Sri Lanka | EBOT",
     metaDescription: "EBOT WhatsApp automation: instant auto-replies, QR linking, a business dashboard, scheduling and analytics. Built by ESYSTEMLK in Sri Lanka.",
