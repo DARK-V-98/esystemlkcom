@@ -629,3 +629,11 @@ html:not(.cinema) #thread {
     justify-content: space-between;
   }
 }
+@media (max-width: 900px) and (min-height: 741px) {
+  #home .intro small {
+    display: block;
+    max-width: 300px;
+    margin: 16px auto 0;
+    line-height: 1.5;
+  }
+}

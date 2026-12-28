@@ -11,6 +11,7 @@ import {
   Instagram,
 } from "lucide-react";
 import { Section, SectionHeader, FadeIn } from "./Section";
+import { WHERE_WE_WORK } from "@/data/contact";
 import { SERVICES } from "@/data/services";
 import { WHATSAPP } from "@/data/contact";
 
@@ -271,7 +272,7 @@ export function Footer() {
               <span className="ml-1 inline-block w-2 h-2 rounded-full align-middle mb-1 bg-gradient-to-br from-[#aca1ff] to-[#a78bfa]" />
             </a>
             <p className="mt-4 text-white/60 text-sm leading-relaxed max-w-xs">
-              We build and maintain websites, apps, games and business software from Sri Lanka for clients around the world.
+              We build and maintain websites, apps, games and business software.
             </p>
             <div className="flex gap-3 mt-6">
               {[
@@ -348,7 +349,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#aca1ff] shrink-0 mt-0.5" />
-                No 618, 6th Floor, Jana Jaya City Mall, Rajagiriya, Sri Lanka
+                {WHERE_WE_WORK}
               </li>
             </ul>
           </div>

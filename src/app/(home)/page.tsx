@@ -103,7 +103,7 @@ export default function HomePage() {
             <a className="idea" href="#quote">
               Tell us your idea
             </a>
-            <small>Remote team in Sri Lanka · Working worldwide</small>
+            <small>Working remotely from Sri Lanka for clients in the USA, UK, Australia, Dubai, India and Europe</small>
           </div>
           <label className="quality">
             <span>Motion</span>

@@ -11,7 +11,7 @@ export default function TermsPage() {
       <PolicySection title="1. About these terms">
         <p>
           These terms apply when you use <strong>www.esystemlk.com</strong> or buy services from
-          ESYSTEMLK (“we”, “us”, “our”), based in Rajagiriya, Sri Lanka. We provide websites, custom
+          ESYSTEMLK (“we”, “us”, “our”), working remotely from Sri Lanka. We provide websites, custom
           software, web and mobile apps, game development, design, hosting and maintenance. By placing
           an order you agree to these terms and to your written quotation. If the two differ, the
           quotation applies.

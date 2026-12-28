@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/home/Navbar";
 import { Footer } from "@/components/home/Sections";
+import { WHERE_WE_WORK } from "@/data/contact";
 
 export function PolicyLayout({
   title,
@@ -29,7 +30,7 @@ export function PolicyLayout({
             <li>
               <span className="font-semibold text-foreground">ESYSTEMLK</span>
             </li>
-            <li>No 618, 6th Floor, Jana Jaya City Mall, Rajagiriya, Sri Lanka</li>
+            <li>{WHERE_WE_WORK}</li>
             <li>
               Email:{" "}
               <a href="mailto:info@esystemlk.com" className="text-neon font-semibold">

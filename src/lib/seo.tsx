@@ -53,29 +53,25 @@ export function pageMeta(m: PageMeta): Metadata {
       ],
       apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
     },
-    other: { "geo.region": "LK", "geo.placename": "Rajagiriya, Sri Lanka", language: "English" },
+    other: { "geo.region": "LK", "geo.placename": "Sri Lanka", language: "English" },
   };
 }
 
 export const LD_ORGANIZATION = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": "Organization",
   "@id": "https://www.esystemlk.com/#organization",
   name: "ESYSTEMLK",
   url: "https://www.esystemlk.com",
   logo: "https://www.esystemlk.com/logo.png",
   image: "https://www.esystemlk.com/og-image.png",
   telephone: "+94-76-571-1396",
-  priceRange: "Rs 5,000 – Rs 350,000",
   sameAs: ["https://www.facebook.com/esystemlk/", "https://www.instagram.com/esystemlk.dev/"],
   description:
-    "Sri Lanka's custom software, web app and website development company. Lifetime free maintenance, 24/7 support, based in Rajagiriya.",
+    "Sri Lanka's custom software, web app and website development company. Lifetime free maintenance, 24/7 support, working remotely for clients worldwide.",
   foundingDate: "2018",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "No 618, 6th Floor, Jana Jaya City Mall",
-    addressLocality: "Rajagiriya",
-    addressRegion: "Western Province",
     addressCountry: "LK",
   },
   contactPoint: [
@@ -88,7 +84,15 @@ export const LD_ORGANIZATION = JSON.stringify({
     { "@type": "ContactPoint", telephone: "+94-77-581-1396", contactType: "customer service" },
   ],
   email: "info@esystemlk.com",
-  areaServed: ["Sri Lanka", "Global"],
+  areaServed: [
+    "Sri Lanka",
+    "United States",
+    "United Kingdom",
+    "Australia",
+    "United Arab Emirates",
+    "India",
+    "Europe",
+  ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Software & Web Development Services",
